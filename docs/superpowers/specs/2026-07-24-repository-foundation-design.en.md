@@ -94,7 +94,7 @@ ESLint remains responsible for code quality and Next.js rules. Prettier becomes 
 - `audit`: audit production dependencies.
 - `check`: compose required quality commands in a locally reproducible order.
 
-Prettier ignores `.next`, Playwright reports, test results, and other generated directories. Its configuration only establishes stable output and does not add a class-sorting plugin.
+Prettier ignores `.next`, Playwright reports, test results, and other generated directories. Normative documents under `docs/` continue to use bilingual-pair, relative-link, placeholder, and `git diff --check` validation so a formatter does not rewrite the existing specification set. Formatting establishes stable output for application, test, and configuration files only and does not add a class-sorting plugin.
 
 ## 7. Test Design
 
