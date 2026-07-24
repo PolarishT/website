@@ -180,8 +180,8 @@ Any CI failure during installation, lint, formatting, typechecking, tests, E2E, 
 Implementation stays in four single-purpose commits:
 
 1. Pin the runtime and repair the dependency-security baseline.
-2. Write regression tests first, then correct layout, Analytics, and metadata.
-3. Establish formatting, Vitest, RTL, Playwright, and axe.
+2. Establish formatting, Vitest, RTL, Playwright, axe, and their minimal test configuration.
+3. Write failing layout regression tests, then correct layout, Analytics, and metadata and add home-page smoke tests.
 4. Establish CI, Dependabot, bilingual maintenance documentation, and the Phase 1 completion status.
 
 Each commit MUST pass verification proportional to its scope before the next commit begins. Security overrides, application corrections, test tooling, and CI can be reverted independently. Unrelated page design MUST NOT enter a rollback unit.

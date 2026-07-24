@@ -180,8 +180,8 @@ CI 中安装、lint、format、typecheck、test、E2E、build 或 audit 任一�
 实施保持四个单一目的提交：
 
 1. 固定运行时并修复依赖安全基线。
-2. 先写回归测试，再修正 layout、Analytics 与 metadata。
-3. 建立格式化、Vitest、RTL、Playwright 和 axe 工具链。
+2. 建立格式化、Vitest、RTL、Playwright 和 axe 工具链及最小测试配置。
+3. 先写失败的 layout 回归测试，再修正 layout、Analytics 与 metadata，并加入首页 smoke tests。
 4. 建立 CI、Dependabot、双语维护文档与 Phase 1 收口状态。
 
 每个提交都必须在进入下一提交前通过与其范围相称的验证。安全 override、应用修正、测试工具和 CI 可以分别回退，不得把无关页面设计混入回滚单元。
