@@ -19,7 +19,7 @@ The Blueprint and ADRs explain “why,” the Engineering Handbook defines “ho
 
 ## Current Status
 
-- Phase 0 — Architecture Baseline: in progress
+- Phase 0 — Architecture Baseline: complete
 - Application implementation: unchanged by this phase
 
 ## Reading Paths
@@ -27,4 +27,3 @@ The Blueprint and ADRs explain “why,” the Engineering Handbook defines “ho
 - New contributors: Blueprint → Handbook → Roadmap
 - Architecture reviewers: Blueprint → ADR index → relevant ADRs
 - Implementers: Roadmap → Handbook → relevant ADRs
-

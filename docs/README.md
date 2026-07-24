@@ -19,7 +19,7 @@ Blueprint 与 ADR 解释“为什么”，Engineering Handbook 规定“必须�
 
 ## 当前状态
 
-- Phase 0 — Architecture Baseline：进行中
+- Phase 0 — Architecture Baseline：已完成
 - 应用实现：尚未由本阶段修改
 
 ## 读者路径
@@ -27,4 +27,3 @@ Blueprint 与 ADR 解释“为什么”，Engineering Handbook 规定“必须�
 - 新贡献者：Blueprint → Handbook → Roadmap
 - 架构评审者：Blueprint → ADR 索引 → 相关 ADR
 - 实施者：Roadmap → Handbook → 相关 ADR
-

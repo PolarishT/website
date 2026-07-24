@@ -8,7 +8,7 @@ This Roadmap advances through verifiable exit criteria rather than unsupported c
 
 ## Phase 0 — Architecture Baseline
 
-**Status:** In progress
+**Status:** Complete
 
 ### Goal
 

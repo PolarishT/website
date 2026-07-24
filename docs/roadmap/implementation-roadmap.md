@@ -8,7 +8,7 @@
 
 ## Phase 0 — Architecture Baseline
 
-**状态：** In progress
+**状态：** Complete
 
 ### 目标
 
