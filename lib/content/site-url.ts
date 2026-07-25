@@ -17,6 +17,18 @@ export function getSiteUrl(
   } catch {
     throwSiteUrl(raw, "Site URL must be absolute");
   }
+  if (
+    !/^https?:\/\//i.test(raw) ||
+    (url.protocol !== "http:" && url.protocol !== "https:") ||
+    !url.hostname ||
+    url.username ||
+    url.password ||
+    url.pathname !== "/" ||
+    url.search ||
+    url.hash
+  ) {
+    throwSiteUrl(raw, "Site URL must be an HTTP(S) origin");
+  }
   if (environment.VERCEL_ENV === "production" && url.protocol !== "https:") {
     throwSiteUrl(raw, "Vercel production site URL must use HTTPS");
   }

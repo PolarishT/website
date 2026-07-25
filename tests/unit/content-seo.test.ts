@@ -27,6 +27,36 @@ describe("content SEO", () => {
     ).toBe("https://example.com/");
   });
 
+  it.each([
+    "https://example.com/path",
+    "https://example.com?preview=true",
+    "https://example.com#content",
+    "https://user@example.com",
+    "https://:password@example.com",
+    "https://https://example.com",
+    "https:example.com",
+    "ftp://example.com",
+    "https://",
+  ])("rejects a site URL that is not an HTTP(S) origin: %s", (siteUrl) => {
+    expect(() =>
+      getSiteUrl({
+        NEXT_PUBLIC_SITE_URL: siteUrl,
+      }),
+    ).toThrow("SITE_URL_INVALID");
+  });
+
+  it.each([
+    ["https://example.com/", "https://example.com/"],
+    ["https://example.com:443", "https://example.com/"],
+  ])("accepts and normalizes HTTPS origin %s", (siteUrl, normalized) => {
+    expect(
+      getSiteUrl({
+        VERCEL_ENV: "production",
+        NEXT_PUBLIC_SITE_URL: siteUrl,
+      }).href,
+    ).toBe(normalized);
+  });
+
   it("builds locale-specific canonical and bidirectional alternates", () => {
     const metadata = buildContentMetadata(
       localizedArticle("en"),
