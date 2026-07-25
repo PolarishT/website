@@ -1,4 +1,18 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
+
+const applicationControlSelector =
+  "body > a[href], header a[href], header button, main a[href], main button, footer a[href], footer button";
+
+async function expectVisibleApplicationControlsToMeetTouchTarget(page: Page) {
+  const controls = page.locator(applicationControlSelector);
+  for (let index = 0; index < (await controls.count()); index += 1) {
+    const control = controls.nth(index);
+    if (!(await control.isVisible())) continue;
+    const box = await control.boundingBox();
+    expect(box?.width).toBeGreaterThanOrEqual(44);
+    expect(box?.height).toBeGreaterThanOrEqual(44);
+  }
+}
 
 test("skip link moves keyboard focus to main content", async ({ page }) => {
   await page.goto("/");
@@ -33,20 +47,18 @@ test("mobile menu supports button, selection, and Escape", async ({ page }) => {
   await expect(page).toHaveURL(/#engineering$/);
 });
 
-test("visible home-page controls meet the minimum touch target", async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/");
+for (const viewport of [
+  { name: "mobile", width: 390, height: 844 },
+  { name: "desktop navigation", width: 1440, height: 1000 },
+]) {
+  test(`visible application controls meet the minimum touch target at ${viewport.name}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
 
-  const controls = page.locator(
-    "body > a[href], header a[href], header button, main a[href], main button, footer a[href], footer button",
-  );
-  for (let index = 0; index < (await controls.count()); index += 1) {
-    const control = controls.nth(index);
-    if (!(await control.isVisible())) continue;
-    const box = await control.boundingBox();
-    expect(box?.width).toBeGreaterThanOrEqual(44);
-    expect(box?.height).toBeGreaterThanOrEqual(44);
-  }
-});
+    for (const path of ["/", "/design-system"]) {
+      await page.goto(path);
+      await expectVisibleApplicationControlsToMeetTouchTarget(page);
+    }
+  });
+}

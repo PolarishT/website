@@ -28,13 +28,19 @@ const domains = [
 
 const products = [
   {
-    name: "RAG 企业知识助手",
-    englishName: "Enterprise Knowledge Assistant",
+    key: "rag-enterprise-knowledge-assistant",
+    name: (
+      <>
+        <span lang="en">RAG</span> 企业知识助手
+      </>
+    ),
+    supportingName: <span lang="en">Enterprise Knowledge Assistant</span>,
     description: "面向企业知识检索与可信回答的独立产品方向。",
   },
   {
-    name: "Sales Agent",
-    englishName: "销售智能体",
+    key: "sales-agent",
+    name: <span lang="en">Sales Agent</span>,
+    supportingName: "销售智能体",
     description: "面向销售工作流理解与辅助执行的独立产品方向。",
   },
 ] as const;
@@ -45,7 +51,10 @@ export default function Home() {
       <section className="relative overflow-hidden py-[var(--space-section)]">
         <Container className="relative grid gap-12 lg:grid-cols-[minmax(0,1.3fr)_minmax(18rem,0.7fr)] lg:items-end">
           <div className="space-y-8">
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent-text">
+            <p
+              lang="en"
+              className="font-mono text-xs uppercase tracking-[0.18em] text-accent-text"
+            >
               Polaris / Personal Technology Platform
             </p>
             <div className="space-y-4">
@@ -70,7 +79,7 @@ export default function Home() {
                 href="https://github.com/PolarishT"
                 variant="secondary"
               >
-                查看 GitHub
+                查看 <span lang="en">GitHub</span>
               </ButtonLink>
             </div>
           </div>
@@ -83,7 +92,10 @@ export default function Home() {
               aria-hidden="true"
               className="absolute bottom-10 left-8 h-24 w-40 border border-border bg-canvas shadow-[var(--shadow-offset)]"
             />
-            <p className="absolute bottom-6 right-6 max-w-40 text-right font-mono text-xs leading-5 text-muted">
+            <p
+              lang="en"
+              className="absolute bottom-6 right-6 max-w-40 text-right font-mono text-xs leading-5 text-muted"
+            >
               SYSTEMS / EVIDENCE / WORKING FORM
             </p>
           </Surface>
@@ -98,7 +110,10 @@ export default function Home() {
         <Container>
           <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="font-mono text-xs uppercase tracking-[0.16em] text-accent-text">
+              <p
+                lang="en"
+                className="font-mono text-xs uppercase tracking-[0.16em] text-accent-text"
+              >
                 Platform Directions
               </p>
               <h2
@@ -126,7 +141,7 @@ export default function Home() {
                     {domain.index}
                   </span>
                   <span className="rounded-full border border-border px-3 py-1 font-mono text-[0.68rem] text-muted">
-                    基础建设中 / Foundation
+                    基础建设中 / <span lang="en">Foundation</span>
                   </span>
                 </div>
                 <div>
@@ -149,7 +164,10 @@ export default function Home() {
         className="py-[var(--space-section)]"
       >
         <Container>
-          <p className="font-mono text-xs uppercase tracking-[0.16em] text-accent-text">
+          <p
+            lang="en"
+            className="font-mono text-xs uppercase tracking-[0.16em] text-accent-text"
+          >
             In the Workshop
           </p>
           <h2
@@ -160,16 +178,17 @@ export default function Home() {
           </h2>
           <div className="mt-10 grid gap-5 md:grid-cols-2">
             {products.map((product) => (
-              <Surface key={product.name} as="article" className="p-6 sm:p-8">
+              <Surface key={product.key} as="article" className="p-6 sm:p-8">
                 <p className="font-mono text-xs text-muted">
-                  {product.englishName}
+                  {product.supportingName}
                 </p>
                 <h3 className="mt-4 font-display text-3xl">{product.name}</h3>
                 <p className="mt-4 max-w-[52ch] leading-7 text-muted">
                   {product.description}
                 </p>
                 <p className="mt-8 border-t border-border pt-4 font-mono text-xs text-accent-text">
-                  独立产品边界 / Independent product boundary
+                  独立产品边界 /{" "}
+                  <span lang="en">Independent product boundary</span>
                 </p>
               </Surface>
             ))}
@@ -184,14 +203,17 @@ export default function Home() {
       >
         <Container className="grid gap-8 lg:grid-cols-[0.7fr_1.3fr]">
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.16em] text-accent-text">
+            <p
+              lang="en"
+              className="font-mono text-xs uppercase tracking-[0.16em] text-accent-text"
+            >
               About
             </p>
             <h2
               id="about-title"
               className="mt-3 font-display text-4xl sm:text-5xl"
             >
-              关于 Polaris
+              关于 <span lang="en">Polaris</span>
             </h2>
           </div>
           <div className="space-y-6">
@@ -200,7 +222,7 @@ export default function Home() {
               它让工程实践、研究证据与产品判断在同一套系统中形成联系。
             </p>
             <ButtonLink href="https://github.com/PolarishT" variant="quiet">
-              在 GitHub 查看公开工作
+              在 <span lang="en">GitHub</span> 查看公开工作
             </ButtonLink>
           </div>
         </Container>

@@ -88,8 +88,8 @@ body {
 }
 
 ::selection {
-  background: var(--accent);
-  color: var(--palette-light-surface);
+  background: var(--accent-text);
+  color: var(--canvas);
 }
 
 :where(a, button):focus-visible {

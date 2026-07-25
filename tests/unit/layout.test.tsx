@@ -25,6 +25,7 @@ describe("RootLayout", () => {
     const markup = renderToStaticMarkup(<RootLayout>page-content</RootLayout>);
 
     expect(markup).toContain('<html lang="zh-CN"');
+    expect(markup).toContain("--font-newsreader");
     const skip = markup.indexOf('href="#main-content"');
     const header = markup.indexOf("<header");
     const main = markup.indexOf('<main id="main-content"');
