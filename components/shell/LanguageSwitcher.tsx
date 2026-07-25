@@ -15,7 +15,7 @@ export function LanguageSwitcher({ locale }: { locale: SiteLocale }) {
       href={href}
       hrefLang={target === "zh" ? "zh-CN" : "en"}
       aria-label={siteCopy[locale].language.targetLabel}
-      className="inline-flex min-h-11 items-center rounded-full border border-border px-3 font-mono text-xs"
+      className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-border px-3 font-mono text-xs"
     >
       {target === "zh" ? "中文" : "EN"}
     </Link>

@@ -2,9 +2,14 @@ import { expect, test, type Page } from "@playwright/test";
 
 const applicationControlSelector =
   "body > a[href], header a[href], header button, main a[href], main button, footer a[href], footer button";
+const shellControlSelector =
+  "body > a[href], header a[href], header button, footer a[href], footer button";
 
-async function expectVisibleApplicationControlsToMeetTouchTarget(page: Page) {
-  const controls = page.locator(applicationControlSelector);
+async function expectVisibleControlsToMeetTouchTarget(
+  page: Page,
+  selector: string,
+) {
+  const controls = page.locator(selector);
   for (let index = 0; index < (await controls.count()); index += 1) {
     const control = controls.nth(index);
     if (!(await control.isVisible())) continue;
@@ -26,7 +31,7 @@ test("skip link moves keyboard focus to main content", async ({ page }) => {
 
 test("mobile menu supports button, selection, and Escape", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/");
+  await page.goto("/zh/engineering/validated-content-graph");
 
   const trigger = page.getByRole("button", { name: "打开导航" });
   await trigger.click();
@@ -37,14 +42,18 @@ test("mobile menu supports button, selection, and Escape", async ({ page }) => {
   await expect(trigger).toBeFocused();
 
   await trigger.click();
-  await page
+  const engineeringLink = page
     .getByRole("navigation", { name: "移动导航" })
     .getByRole("link", {
       name: "工程",
-    })
-    .click();
+    });
+  await expect(engineeringLink).toHaveAttribute("href", "/zh/engineering");
+  await engineeringLink.evaluate((element) => {
+    element.addEventListener("click", (event) => event.preventDefault());
+  });
+  await engineeringLink.click();
   await expect(trigger).toHaveAttribute("aria-expanded", "false");
-  await expect(page).toHaveURL(/#engineering$/);
+  await expect(page).toHaveURL("/zh/engineering/validated-content-graph");
 });
 
 for (const viewport of [
@@ -58,7 +67,12 @@ for (const viewport of [
 
     for (const path of ["/", "/design-system"]) {
       await page.goto(path);
-      await expectVisibleApplicationControlsToMeetTouchTarget(page);
+      await expectVisibleControlsToMeetTouchTarget(
+        page,
+        applicationControlSelector,
+      );
     }
+    await page.goto("/zh/engineering/validated-content-graph");
+    await expectVisibleControlsToMeetTouchTarget(page, shellControlSelector);
   });
 }

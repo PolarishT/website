@@ -1,6 +1,14 @@
+import type { Metadata } from "next";
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import { Surface } from "@/components/ui/Surface";
 import { Container } from "@/components/ui/Container";
+import { Surface } from "@/components/ui/Surface";
+import { getSiteUrl } from "@/lib/content";
+
+export const metadata: Metadata = {
+  metadataBase: getSiteUrl(),
+  title: "Polaris｜工程、研究与产品",
+  description: "Polaris 的个人技术平台，记录工程实践、研究探索与产品构建。",
+};
 
 const domains = [
   {
