@@ -22,7 +22,7 @@ export function SiteFooter() {
               <li key={item.href}>
                 <a
                   aria-label={item.label}
-                  className="inline-flex min-h-11 items-center text-sm text-muted hover:text-foreground"
+                  className="inline-flex min-h-11 min-w-11 items-center text-sm text-muted hover:text-foreground"
                   href={item.href}
                 >
                   {item.label}
