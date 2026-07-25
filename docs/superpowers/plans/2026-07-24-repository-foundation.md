@@ -53,7 +53,7 @@ Expected:
 
 - Node reports `v22.22.0` in the current local shell.
 - pnpm reports `11.17.0`.
-- Audit exits non-zero and reports Sharp `<0.35.0` plus PostCSS `<=8.5.11`.
+- Audit exits non-zero and reports Sharp `<0.35.0` plus PostCSS `<=8.5.17`.
 
 - [ ] **Step 2: Add the runtime version files**
 
@@ -859,7 +859,7 @@ Create `docs/engineering/dependency-maintenance.md`:
 | Package | Override | 原因 | 移除条件 |
 | --- | --- | --- | --- |
 | `sharp` | `0.35.3` | Next.js 路径解析到 `0.34.5`，受 GHSA-f88m-g3jw-g9cj 影响 | Next.js 自身解析到 `>=0.35.0` 且完整质量链通过 |
-| `postcss` | `8.5.22` | Next.js 固定 `8.4.31`，受 GHSA-6g55-p6wh-862q 与 GHSA-qx2v-qp2m-jg93 影响 | Next.js 自身解析到 `>=8.5.12` 且完整质量链通过 |
+| `postcss` | `8.5.22` | Next.js 固定 `8.4.31`，受 GHSA-6g55-p6wh-862q、GHSA-r28c-9q8g-f849 与 GHSA-qx2v-qp2m-jg93 影响 | Next.js 自身解析到 `>=8.5.18` 且完整质量链通过 |
 
 Overrides 位于 `pnpm-workspace.yaml`。升级 Next.js 时必须先尝试删除对应 override，再运行 frozen install、lint、format check、typecheck、tests、build 和 audit；只有全部通过才提交删除。
 
@@ -908,7 +908,7 @@ This document implements the dependency admission, security update, and CI rules
 | Package | Override | Reason | Removal condition |
 | --- | --- | --- | --- |
 | `sharp` | `0.35.3` | The Next.js path resolves `0.34.5`, affected by GHSA-f88m-g3jw-g9cj | Next.js resolves `>=0.35.0` itself and the complete quality chain passes |
-| `postcss` | `8.5.22` | Next.js pins `8.4.31`, affected by GHSA-6g55-p6wh-862q and GHSA-qx2v-qp2m-jg93 | Next.js resolves `>=8.5.12` itself and the complete quality chain passes |
+| `postcss` | `8.5.22` | Next.js pins `8.4.31`, affected by GHSA-6g55-p6wh-862q, GHSA-r28c-9q8g-f849, and GHSA-qx2v-qp2m-jg93 | Next.js resolves `>=8.5.18` itself and the complete quality chain passes |
 
 Overrides live in `pnpm-workspace.yaml`. A Next.js upgrade MUST first try removing the relevant override, then run frozen install, lint, format check, typecheck, tests, build, and audit. Only a completely passing result may commit the removal.
 

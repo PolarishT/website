@@ -17,7 +17,7 @@ Repository state confirmed during design:
 - The repository is a GitHub-hosted, single Next.js 16 application using TypeScript, React 19, Tailwind CSS 4, and pnpm.
 - The local baseline is Node.js `22.22.0` and pnpm `11.17.0`; the maintainer approved migration to Node.js `24.18.0` LTS.
 - The repository only has `lint` and `build` quality commands. It has no format, typecheck, test, E2E, or CI baseline.
-- The production dependency audit reports two High and one Moderate findings: Sharp `<0.35.0` and PostCSS `<=8.5.11`.
+- The production dependency audit on 2026-07-25 reports three High and one Moderate findings: Sharp `<0.35.0` and PostCSS `<=8.5.17`.
 - Next.js `16.2.11` still pins PostCSS `8.4.31` and resolves Sharp `0.34.5`, so upgrading Next.js alone cannot clear the current findings.
 - `app/layout.tsx` mounts Analytics outside `<body>` and still uses starter metadata and `lang="en"`.
 - `pnpm-workspace.yaml` both allows and ignores the same native build dependencies; it must use one explicit allowlist.

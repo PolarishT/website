@@ -17,7 +17,7 @@ Phase 0 已建立双语 Blueprint、ADR、Engineering Handbook 和 Roadmap。Pha
 - 仓库是托管在 GitHub 的单体 Next.js 16 应用，使用 TypeScript、React 19、Tailwind CSS 4 和 pnpm。
 - 本地基线为 Node.js `22.22.0`、pnpm `11.17.0`；维护者已批准迁移到 Node.js `24.18.0` LTS。
 - 仓库只有 `lint` 和 `build` 质量命令，没有 format、typecheck、test、E2E 或 CI。
-- 生产依赖审计报告 2 个 High 和 1 个 Moderate：Sharp `<0.35.0` 与 PostCSS `<=8.5.11`。
+- 2026-07-25 的生产依赖审计报告 3 个 High 和 1 个 Moderate：Sharp `<0.35.0` 与 PostCSS `<=8.5.17`。
 - Next.js `16.2.11` 仍固定 PostCSS `8.4.31`，并解析 Sharp `0.34.5`，因此仅升级 Next.js 不能解除当前告警。
 - `app/layout.tsx` 将 Analytics 放在 `<body>` 外，仍使用 starter metadata 和 `lang="en"`。
 - `pnpm-workspace.yaml` 同时允许并忽略相同 native build 依赖，需要统一为显式允许列表。
