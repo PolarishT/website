@@ -1,7 +1,10 @@
 import { notFound } from "next/navigation";
-import { ContentDetail } from "@/components/content/ContentDetail";
 import { JsonLd } from "@/components/content/JsonLd";
-import { getResearchBySlug, loadResearchBody } from "@/features/research";
+import {
+  getResearchBySlug,
+  loadResearchBody,
+  ResearchDetail,
+} from "@/features/research";
 import {
   buildContentMetadata,
   buildStructuredData,
@@ -9,6 +12,7 @@ import {
   getRelatedContent,
   getSiteUrl,
   getStaticContentParams,
+  getTagOptions,
   parseContentLocale,
 } from "@/lib/content";
 
@@ -31,7 +35,7 @@ export async function generateMetadata({ params }: RouteProps) {
   return buildContentMetadata(entry, getSiteUrl());
 }
 
-export default async function ResearchDetail({ params }: RouteProps) {
+export default async function ResearchDetailPage({ params }: RouteProps) {
   const { locale: localeParam, slug } = await params;
   const locale = parseContentLocale(localeParam);
   if (!locale) notFound();
@@ -42,10 +46,21 @@ export default async function ResearchDetail({ params }: RouteProps) {
     loadResearchBody(slug, locale),
     Promise.resolve(getRelatedContent(repository, entry.meta.id, locale)),
   ]);
+  const tagMap = new Map(
+    getTagOptions(repository, locale).map((option) => [
+      option.id,
+      option.label,
+    ]),
+  );
   return (
     <>
       <JsonLd data={buildStructuredData(entry, getSiteUrl())} />
-      <ContentDetail entry={entry} related={related} Body={Body} />
+      <ResearchDetail
+        entry={entry}
+        related={related}
+        tags={entry.meta.tags.map((id) => tagMap.get(id) ?? id)}
+        Body={Body}
+      />
     </>
   );
 }

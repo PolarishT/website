@@ -2,6 +2,7 @@ import { mkdir, mkdtemp, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import type { ArticleMeta } from "@/features/engineering";
+import type { ResearchMeta } from "@/features/research";
 import { localizeEntry } from "@/lib/content/queries";
 import type {
   ContentLocale,
@@ -261,10 +262,48 @@ function baseEntry(
       : kind === "research"
         ? {
             stage: "active",
-            timeline: [],
-            experiments: [],
-            references: [],
-            conclusions: { zh: [], en: [] },
+            timeline: [
+              {
+                id: "baseline-defined",
+                date: "2026-07-24",
+                title: {
+                  zh: "定义评估基线",
+                  en: "Define the evaluation baseline",
+                },
+                summary: {
+                  zh: "建立一个可重复的小型评估示例。",
+                  en: "Establish a small, repeatable evaluation example.",
+                },
+              },
+            ],
+            experiments: [
+              {
+                id: "small-query-set",
+                status: "inconclusive",
+                startedAt: "2026-07-24",
+                endedAt: "2026-07-25",
+                title: { zh: "小型查询集", en: "Small query set" },
+                method: { zh: "比较候选结果。", en: "Compare candidates." },
+                result: {
+                  zh: "样本不足。",
+                  en: "The sample is insufficient.",
+                },
+              },
+            ],
+            references: [
+              {
+                id: "schema",
+                url: "https://schema.org/ScholarlyArticle",
+                title: {
+                  zh: "Schema.org 学术文章",
+                  en: "Schema.org ScholarlyArticle",
+                },
+              },
+            ],
+            conclusions: {
+              zh: ["继续测量。"],
+              en: ["Continue measuring."],
+            },
           }
         : {
             stage: "alpha",
@@ -318,3 +357,13 @@ export function localizedArticle(locale: ContentLocale) {
 }
 
 export const localizedArticleFixture = localizedArticle;
+
+export function localizedResearchFixture(locale: ContentLocale) {
+  const entry = validRepository().publicEntries.find(
+    (candidate) => candidate.kind === "research",
+  );
+  if (!entry) throw new Error("Research fixture is missing");
+  return localizeEntry(entry, locale) as ReturnType<typeof localizeEntry> & {
+    meta: ResearchMeta;
+  };
+}

@@ -156,3 +156,19 @@ test("Engineering listing filters by a shareable tag", async ({ page }) => {
     page.getByRole("heading", { name: "No matching content" }),
   ).toBeVisible();
 });
+
+test("Research supports shareable stage filtering and a real timeline", async ({
+  page,
+}) => {
+  await page.goto("/en/research?stage=active");
+  await expect(
+    page.getByRole("link", { name: "Evaluating Retrieval Quality" }),
+  ).toBeVisible();
+  await page
+    .getByRole("link", { name: "Evaluating Retrieval Quality" })
+    .click();
+  await expect(
+    page.getByRole("list", { name: "Research timeline" }),
+  ).toBeVisible();
+  await expect(page.getByText("Inconclusive")).toBeVisible();
+});
