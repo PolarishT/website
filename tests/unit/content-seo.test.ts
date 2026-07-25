@@ -143,6 +143,11 @@ describe("content SEO", () => {
       publishedTime: "2026-07-25",
       modifiedTime: "2026-07-25",
     });
+    expect(metadata.twitter).toEqual({
+      card: "summary",
+      title: "内容关系图",
+      description: "搜索摘要",
+    });
   });
 
   it("maps localized Product fields to exact website Open Graph metadata", () => {
@@ -157,6 +162,11 @@ describe("content SEO", () => {
       description: "Localized product search summary",
       url: "https://example.com/en/products/bilingual-content-platform",
       locale: "en",
+    });
+    expect(metadata.twitter).toEqual({
+      card: "summary",
+      title: "Bilingual Content Platform",
+      description: "Localized product search summary",
     });
   });
 

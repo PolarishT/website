@@ -111,6 +111,20 @@ test("sitemap contains public alternates and no draft", async ({ request }) => {
     return matches[0]!;
   };
 
+  for (const path of [
+    "/",
+    "/zh",
+    "/en",
+    "/zh/engineering",
+    "/en/engineering",
+    "/zh/research",
+    "/en/research",
+    "/zh/products",
+    "/en/products",
+  ]) {
+    entryFor(path);
+  }
+
   for (const [zhPath, enPath] of [
     [
       "/zh/engineering/validated-content-graph",
@@ -137,6 +151,7 @@ test("sitemap contains public alternates and no draft", async ({ request }) => {
   }
 
   expect(xml).not.toContain("draft-validation-notes");
+  expect(xml).not.toContain("/design-system");
 });
 
 test("Engineering listing filters by a shareable tag", async ({ page }) => {

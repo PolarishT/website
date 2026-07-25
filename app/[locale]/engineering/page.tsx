@@ -8,16 +8,37 @@ import {
 } from "@/features/engineering";
 import {
   getProjectContentRepository,
+  getSiteUrl,
   getTagOptions,
   resolveListingFilters,
   type RawSearchParams,
 } from "@/lib/content";
 import { parseSiteLocale } from "@/lib/i18n";
+import { buildLocalizedPageMetadata } from "@/lib/site-seo";
 
 type ListingRouteProps = {
   params: Promise<{ locale: string }>;
   searchParams: Promise<RawSearchParams>;
 };
+
+export async function generateMetadata({ params }: ListingRouteProps) {
+  const locale = parseSiteLocale((await params).locale);
+  if (!locale) notFound();
+  const path = `/${locale}/engineering`;
+  return buildLocalizedPageMetadata(
+    {
+      locale,
+      path,
+      alternatePath: `/${locale === "zh" ? "en" : "zh"}/engineering`,
+      title: locale === "zh" ? "工程｜Polaris" : "Engineering | Polaris",
+      description:
+        locale === "zh"
+          ? "架构、可靠性、开发工具与可复用实践。"
+          : "Architecture, reliability, developer tooling, and reusable practice.",
+    },
+    getSiteUrl(),
+  );
+}
 
 export default async function EngineeringListing({
   params,

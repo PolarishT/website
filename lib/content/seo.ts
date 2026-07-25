@@ -49,6 +49,11 @@ export function buildContentMetadata(
             publishedTime: entry.meta.createdAt,
             modifiedTime: entry.meta.updatedAt,
           },
+    twitter: {
+      card: "summary",
+      title: entry.frontmatter.seo.title,
+      description: entry.frontmatter.seo.description,
+    },
   };
 }
 

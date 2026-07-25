@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { TrackedLink } from "@/components/analytics/TrackedLink";
 import type { FilterOption, ListingFilters } from "@/lib/content";
 import { buildListingHref } from "@/lib/content";
 import type { SiteLocale } from "@/lib/i18n";
@@ -25,6 +25,8 @@ export function FilterBar({
     locale === "zh"
       ? { label: "筛选内容", tags: "标签", stages: "阶段" }
       : { label: "Filter content", tags: "Tags", stages: "Stages" };
+  const domain = basePath.split("/").at(-1) as
+    "engineering" | "research" | "products";
 
   return (
     <nav aria-label={copy.label} className="grid gap-4">
@@ -37,17 +39,19 @@ export function FilterBar({
             {tagOptions.map((option) => {
               const selected = filters.tag === option.id;
               return (
-                <Link
+                <TrackedLink
                   key={option.id}
                   href={buildListingHref(basePath, {
                     ...filters,
                     tag: selected ? undefined : option.id,
                   })}
                   aria-current={selected ? "true" : undefined}
+                  eventName="listing_filter"
+                  eventProperties={{ locale, domain, filterId: option.id }}
                   className="filter-chip"
                 >
                   {option.label}
-                </Link>
+                </TrackedLink>
               );
             })}
           </div>
@@ -62,17 +66,19 @@ export function FilterBar({
             {stageOptions.map((option) => {
               const selected = filters.stage === option.id;
               return (
-                <Link
+                <TrackedLink
                   key={option.id}
                   href={buildListingHref(basePath, {
                     ...filters,
                     stage: selected ? undefined : option.id,
                   })}
                   aria-current={selected ? "true" : undefined}
+                  eventName="listing_filter"
+                  eventProperties={{ locale, domain, filterId: option.id }}
                   className="filter-chip"
                 >
                   {option.label}
-                </Link>
+                </TrackedLink>
               );
             })}
           </div>

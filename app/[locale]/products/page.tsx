@@ -9,11 +9,13 @@ import {
 } from "@/features/products";
 import {
   getProjectContentRepository,
+  getSiteUrl,
   getTagOptions,
   resolveListingFilters,
   type RawSearchParams,
 } from "@/lib/content";
 import { parseSiteLocale } from "@/lib/i18n";
+import { buildLocalizedPageMetadata } from "@/lib/site-seo";
 
 const productStages = [
   "concept",
@@ -28,6 +30,25 @@ type ListingRouteProps = {
   params: Promise<{ locale: string }>;
   searchParams: Promise<RawSearchParams>;
 };
+
+export async function generateMetadata({ params }: ListingRouteProps) {
+  const locale = parseSiteLocale((await params).locale);
+  if (!locale) notFound();
+  const path = `/${locale}/products`;
+  return buildLocalizedPageMetadata(
+    {
+      locale,
+      path,
+      alternatePath: `/${locale === "zh" ? "en" : "zh"}/products`,
+      title: locale === "zh" ? "产品｜Polaris" : "Products | Polaris",
+      description:
+        locale === "zh"
+          ? "版本化的架构、能力、限制与真实可用边界。"
+          : "Versioned architecture, capabilities, limitations, and honest availability boundaries.",
+    },
+    getSiteUrl(),
+  );
+}
 
 export default async function ProductsListing({
   params,

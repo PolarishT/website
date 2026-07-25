@@ -9,11 +9,13 @@ import {
 } from "@/features/research";
 import {
   getProjectContentRepository,
+  getSiteUrl,
   getTagOptions,
   resolveListingFilters,
   type RawSearchParams,
 } from "@/lib/content";
 import { parseSiteLocale } from "@/lib/i18n";
+import { buildLocalizedPageMetadata } from "@/lib/site-seo";
 
 const researchStages = ["planned", "active", "paused", "completed"] as const;
 
@@ -21,6 +23,25 @@ type ListingRouteProps = {
   params: Promise<{ locale: string }>;
   searchParams: Promise<RawSearchParams>;
 };
+
+export async function generateMetadata({ params }: ListingRouteProps) {
+  const locale = parseSiteLocale((await params).locale);
+  if (!locale) notFound();
+  const path = `/${locale}/research`;
+  return buildLocalizedPageMetadata(
+    {
+      locale,
+      path,
+      alternatePath: `/${locale === "zh" ? "en" : "zh"}/research`,
+      title: locale === "zh" ? "研究｜Polaris" : "Research | Polaris",
+      description:
+        locale === "zh"
+          ? "问题、方法、实验、证据限制与阶段性结论。"
+          : "Questions, methods, experiments, evidence limits, and interim conclusions.",
+    },
+    getSiteUrl(),
+  );
+}
 
 export default async function ResearchListing({
   params,

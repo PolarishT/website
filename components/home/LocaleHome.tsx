@@ -1,4 +1,5 @@
 import { ButtonLink } from "@/components/ui/ButtonLink";
+import { TrackedLink } from "@/components/analytics/TrackedLink";
 import { Container } from "@/components/ui/Container";
 import { StatusPanel } from "@/components/ui/StatusPanel";
 import { Surface } from "@/components/ui/Surface";
@@ -165,13 +166,14 @@ export function LocaleHome({
                   <p className="mt-4 leading-7 text-muted">
                     {track.description[locale]}
                   </p>
-                  <ButtonLink
+                  <TrackedLink
                     href={`/${locale}/${track.id}`}
-                    variant="quiet"
-                    className="mt-6"
+                    eventName="home_track_entry"
+                    eventProperties={{ locale, domain: track.id }}
+                    className="button-link button-link--quiet mt-6"
                   >
                     {copy.trackActions[track.id]}
-                  </ButtonLink>
+                  </TrackedLink>
                 </div>
               </Surface>
             ))}

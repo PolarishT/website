@@ -1,4 +1,4 @@
-import { ButtonLink } from "@/components/ui/ButtonLink";
+import { TrackedLink } from "@/components/analytics/TrackedLink";
 import { Container } from "@/components/ui/Container";
 import { Surface } from "@/components/ui/Surface";
 
@@ -34,10 +34,23 @@ export function LandingPage() {
             className="flex flex-wrap gap-3"
             aria-label="选择站点语言"
           >
-            <ButtonLink href="/zh">进入中文站</ButtonLink>
-            <ButtonLink href="/en" variant="secondary" lang="en">
+            <TrackedLink
+              href="/zh"
+              eventName="landing_locale_entry"
+              eventProperties={{ locale: "zh" }}
+              className="button-link button-link--primary"
+            >
+              进入中文站
+            </TrackedLink>
+            <TrackedLink
+              href="/en"
+              eventName="landing_locale_entry"
+              eventProperties={{ locale: "en" }}
+              className="button-link button-link--secondary"
+              lang="en"
+            >
               Enter English Site
-            </ButtonLink>
+            </TrackedLink>
           </div>
         </div>
         <Surface

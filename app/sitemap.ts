@@ -4,16 +4,12 @@ import {
   getProjectContentRepository,
   getSiteUrl,
 } from "@/lib/content";
+import { buildPlatformSitemapEntries } from "@/lib/site-seo";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const repository = await getProjectContentRepository();
   return [
-    {
-      url: getSiteUrl().href,
-      lastModified: new Date("2026-07-25"),
-      changeFrequency: "monthly",
-      priority: 1,
-    },
+    ...buildPlatformSitemapEntries(getSiteUrl()),
     ...buildSitemapEntries(repository, getSiteUrl()),
   ];
 }

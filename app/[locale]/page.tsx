@@ -2,13 +2,33 @@ import { notFound } from "next/navigation";
 import { LocaleHome } from "@/components/home/LocaleHome";
 import { getSelectedHomeContent } from "@/features/home";
 import { parseSiteLocale } from "@/lib/i18n";
-import { getProjectContentRepository } from "@/lib/content";
+import { getProjectContentRepository, getSiteUrl } from "@/lib/content";
+import { buildLocalizedPageMetadata } from "@/lib/site-seo";
 
-export default async function LocaleHomePage({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
+type HomePageProps = { params: Promise<{ locale: string }> };
+
+export async function generateMetadata({ params }: HomePageProps) {
+  const locale = parseSiteLocale((await params).locale);
+  if (!locale) notFound();
+  return buildLocalizedPageMetadata(
+    {
+      locale,
+      path: `/${locale}`,
+      alternatePath: `/${locale === "zh" ? "en" : "zh"}`,
+      title:
+        locale === "zh"
+          ? "Polaris｜工程、研究与产品"
+          : "Polaris | Engineering, Research, and Products",
+      description:
+        locale === "zh"
+          ? "连接工程实践、研究证据与产品构建。"
+          : "Connecting engineering practice, research evidence, and product building.",
+    },
+    getSiteUrl(),
+  );
+}
+
+export default async function LocaleHomePage({ params }: HomePageProps) {
   const locale = parseSiteLocale((await params).locale);
   if (!locale) notFound();
 
