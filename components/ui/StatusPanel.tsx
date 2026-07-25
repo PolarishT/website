@@ -1,7 +1,8 @@
 import { useId, type ReactNode } from "react";
 import { Surface } from "@/components/ui/Surface";
 
-export type StatusKind = "loading" | "empty" | "error" | "not-found";
+export type StatusKind =
+  "loading" | "empty" | "no-results" | "unavailable" | "error" | "not-found";
 
 type StatusPanelProps = {
   kind: StatusKind;
@@ -15,6 +16,8 @@ type StatusPanelProps = {
 const roleByKind = {
   loading: "status",
   empty: "region",
+  "no-results": "region",
+  unavailable: "status",
   error: "alert",
   "not-found": "region",
 } as const;

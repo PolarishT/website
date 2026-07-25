@@ -1,7 +1,10 @@
 import { notFound } from "next/navigation";
-import { ContentDetail } from "@/components/content/ContentDetail";
 import { JsonLd } from "@/components/content/JsonLd";
-import { getArticleBySlug, loadArticleBody } from "@/features/engineering";
+import {
+  ArticleDetail,
+  getArticleBySlug,
+  loadArticleBody,
+} from "@/features/engineering";
 import {
   buildContentMetadata,
   buildStructuredData,
@@ -9,6 +12,7 @@ import {
   getRelatedContent,
   getSiteUrl,
   getStaticContentParams,
+  getTagOptions,
   parseContentLocale,
 } from "@/lib/content";
 
@@ -44,10 +48,21 @@ export default async function EngineeringDetail({ params }: RouteProps) {
     loadArticleBody(slug, locale),
     Promise.resolve(getRelatedContent(repository, entry.meta.id, locale)),
   ]);
+  const tagMap = new Map(
+    getTagOptions(repository, locale).map((option) => [
+      option.id,
+      option.label,
+    ]),
+  );
   return (
     <>
       <JsonLd data={buildStructuredData(entry, getSiteUrl())} />
-      <ContentDetail entry={entry} related={related} Body={Body} />
+      <ArticleDetail
+        entry={entry}
+        related={related}
+        tags={entry.meta.tags.map((id) => tagMap.get(id) ?? id)}
+        Body={Body}
+      />
     </>
   );
 }

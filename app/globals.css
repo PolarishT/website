@@ -153,6 +153,51 @@ body {
   opacity: 0.5;
 }
 
+.filter-chip {
+  display: inline-flex;
+  min-height: 2.5rem;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  padding: 0.55rem 0.9rem;
+  color: var(--text);
+  font-size: 0.875rem;
+  text-decoration: none;
+  transition:
+    color var(--motion-fast) ease,
+    background-color var(--motion-fast) ease,
+    border-color var(--motion-fast) ease,
+    transform var(--motion-fast) ease;
+}
+
+.filter-chip:hover {
+  transform: translate(-1px, -1px);
+}
+
+.filter-chip[aria-current="true"] {
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--canvas);
+}
+
+.status-pill[data-tone="accent"] {
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.content-card {
+  transition:
+    border-color var(--motion-fast) ease,
+    transform var(--motion-fast) ease,
+    box-shadow var(--motion-fast) ease;
+}
+
+.content-card:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 var(--border);
+}
+
 .landing-foyer::before {
   position: absolute;
   z-index: -1;
@@ -349,6 +394,11 @@ body {
   }
 
   .button-link:hover:not([aria-disabled="true"]) {
+    transform: none;
+  }
+
+  .filter-chip:hover,
+  .content-card:hover {
     transform: none;
   }
 

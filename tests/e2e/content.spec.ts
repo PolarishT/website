@@ -138,3 +138,21 @@ test("sitemap contains public alternates and no draft", async ({ request }) => {
 
   expect(xml).not.toContain("draft-validation-notes");
 });
+
+test("Engineering listing filters by a shareable tag", async ({ page }) => {
+  await page.goto("/en/engineering?tag=content-platform");
+  await expect(page).toHaveURL("/en/engineering?tag=content-platform");
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Engineering" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", {
+      name: "Building a Validated Content Graph",
+    }),
+  ).toBeVisible();
+
+  await page.goto("/en/engineering?tag=retrieval");
+  await expect(
+    page.getByRole("heading", { name: "No matching content" }),
+  ).toBeVisible();
+});

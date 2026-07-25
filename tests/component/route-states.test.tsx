@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import ErrorPage from "@/app/(landing)/error";
 import Loading from "@/app/(landing)/loading";
 import { GlobalNotFoundContent } from "@/components/states/GlobalNotFoundContent";
+import { StatusPanel } from "@/components/ui/StatusPanel";
 
 describe("route states", () => {
   it("announces loading without an invented percentage", () => {
@@ -41,5 +42,31 @@ describe("route states", () => {
       "href",
       "/",
     );
+  });
+
+  it("uses distinct semantics for no results and unavailable states", () => {
+    const { rerender } = render(
+      <StatusPanel
+        kind="no-results"
+        eyebrow="No results"
+        title="No matching content"
+        description="Try another filter."
+      />,
+    );
+    expect(
+      screen.getByRole("region", { name: "No matching content" }),
+    ).toBeInTheDocument();
+
+    rerender(
+      <StatusPanel
+        kind="unavailable"
+        eyebrow="Unavailable"
+        title="Demo unavailable"
+        description="Try again later."
+      />,
+    );
+    expect(
+      screen.getByRole("status", { name: "Demo unavailable" }),
+    ).toBeInTheDocument();
   });
 });

@@ -316,3 +316,5 @@ export function localizedArticle(locale: ContentLocale) {
     typeof localizeEntry
   > & { meta: ArticleMeta };
 }
+
+export const localizedArticleFixture = localizedArticle;
