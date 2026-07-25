@@ -18,7 +18,7 @@ export function getSiteUrl(
     throwSiteUrl(raw, "Site URL must be absolute");
   }
   if (
-    !/^https?:\/\//i.test(raw) ||
+    !/^https?:\/\/[^/?#]+\/?$/i.test(raw) ||
     (url.protocol !== "http:" && url.protocol !== "https:") ||
     !url.hostname ||
     url.username ||

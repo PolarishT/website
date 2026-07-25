@@ -30,7 +30,12 @@ describe("content SEO", () => {
   it.each([
     "https://example.com/path",
     "https://example.com?preview=true",
+    "https://example.com?",
     "https://example.com#content",
+    "https://example.com#",
+    "https://example.com/foo/..",
+    "https://example.com/%2e%2e/",
+    "https://example.com//",
     "https://user@example.com",
     "https://:password@example.com",
     "https://https://example.com",
@@ -48,6 +53,7 @@ describe("content SEO", () => {
   it.each([
     ["https://example.com/", "https://example.com/"],
     ["https://example.com:443", "https://example.com/"],
+    ["https://[::1]:8443/", "https://[::1]:8443/"],
   ])("accepts and normalizes HTTPS origin %s", (siteUrl, normalized) => {
     expect(
       getSiteUrl({
