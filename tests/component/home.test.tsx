@@ -21,4 +21,17 @@ describe("Home", () => {
       expect.stringContaining("nextjs.org/docs"),
     );
   });
+
+  it("preserves the Vercel logomark aspect ratio", () => {
+    render(<Home />);
+
+    expect(screen.getByAltText("Vercel logomark")).toHaveAttribute(
+      "width",
+      "16",
+    );
+    expect(screen.getByAltText("Vercel logomark")).toHaveAttribute(
+      "height",
+      "14",
+    );
+  });
 });
