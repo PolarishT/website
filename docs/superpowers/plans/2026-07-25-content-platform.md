@@ -374,7 +374,7 @@ Expected: the shared-schema test passes; typecheck and lint exit 0.
 - [ ] **Step 7: Commit the content foundation**
 
 ```bash
-git add package.json pnpm-lock.yaml lib/content/types.ts lib/content/base-schema.ts tests/unit/content-base-schema.test.ts
+git add package.json pnpm-lock.yaml pnpm-workspace.yaml lib/content/types.ts lib/content/base-schema.ts tests/unit/content-base-schema.test.ts
 git commit -m "feat: add content platform contracts"
 ```
 
