@@ -108,7 +108,7 @@ pnpm audit --prod
 
 ## Phase 2 — Design System and Application Shell
 
-**状态：** Not started
+**状态：** In progress
 
 ### 目标
 

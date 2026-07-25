@@ -108,7 +108,7 @@ pnpm audit --prod
 
 ## Phase 2 — Design System and Application Shell
 
-**Status:** Not started
+**Status:** In progress
 
 ### Goal
 
