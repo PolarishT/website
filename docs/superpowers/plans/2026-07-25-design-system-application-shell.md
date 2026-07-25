@@ -589,14 +589,14 @@ pnpm exec prettier --write app/globals.css components/ui tests/component/ui-prim
 pnpm test -- tests/component/ui-primitives.test.tsx
 pnpm lint
 pnpm typecheck
-rg -n '#[0-9a-fA-F]{3,8}' components app --glob '*.tsx'
+rg -n '#[0-9a-fA-F]{3,8}' components/ui --glob '*.tsx'
 git diff --check
 ```
 
 Expected:
 
 - Primitive tests、lint、typecheck、diff check exit 0。
-- Hex scan has no output; all application raw colors remain in `app/globals.css`.
+- Hex scan has no output in the new UI primitives. The starter page is replaced in Task 4, where the scan expands to all application TSX.
 
 - [ ] **Step 7: Commit the visual foundation**
 
@@ -1509,10 +1509,11 @@ pnpm exec prettier --write app/page.tsx tests/component/home.test.tsx
 pnpm test -- tests/component/home.test.tsx
 pnpm lint
 pnpm typecheck
+rg -n '#[0-9a-fA-F]{3,8}' components app --glob '*.tsx'
 git diff --check
 ```
 
-Expected: 3 home tests pass and all static checks exit 0.
+Expected: 3 home tests pass, all static checks exit 0, and the full TSX hex scan has no output.
 
 - [ ] **Step 5: Commit the real home page**
 
