@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "article:draft-validation-notes",
+  "slug": "draft-validation-notes",
+  "status": "draft",
+  "createdAt": "2026-07-25",
+  "updatedAt": "2026-07-25",
+  "tags": ["content-platform"],
+  "relatedIds": ["article:validated-content-graph"],
+  "category": "platform",
+  "readingMinutes": 3,
+  "technologies": ["TypeScript"],
+  "technicalContext": {
+    "zh": "这个完整双语草稿用于证明草稿过滤，而不是待补全内容。",
+    "en": "This complete bilingual draft proves draft filtering rather than representing incomplete content."
+  }
+}

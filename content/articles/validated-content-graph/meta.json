@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "article:validated-content-graph",
+  "slug": "validated-content-graph",
+  "status": "published",
+  "createdAt": "2026-07-25",
+  "updatedAt": "2026-07-25",
+  "tags": ["architecture", "content-platform", "bilingual"],
+  "relatedIds": ["research:retrieval-quality-evaluation"],
+  "category": "architecture",
+  "readingMinutes": 8,
+  "technologies": ["Next.js", "TypeScript", "Zod"],
+  "technicalContext": {
+    "zh": "这个示例展示文件发现、schema 校验与稳定 ID 关联如何组成构建期内容边界。",
+    "en": "This example shows how file discovery, schema validation, and stable-ID relations form a build-time content boundary."
+  }
+}

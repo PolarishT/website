@@ -2,6 +2,7 @@
   "name": "website",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "engines": {
     "node": ">=24.18.0 <25",
     "pnpm": ">=11.17.0 <12"
@@ -9,8 +10,9 @@
   "packageManager": "pnpm@11.17.0",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "pnpm content:check && next build",
     "start": "next start",
+    "content:check": "tsx scripts/check-content.ts",
     "lint": "eslint",
     "format": "prettier --write --ignore-unknown .",
     "format:check": "prettier --check --ignore-unknown .",
@@ -20,7 +22,7 @@
     "test:e2e": "playwright test",
     "audit": "pnpm audit --prod",
     "evidence:phase2": "node scripts/capture-phase-2-evidence.mjs",
-    "check": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm test && pnpm test:e2e && pnpm build && pnpm run audit"
+    "check": "pnpm content:check && pnpm lint && pnpm format:check && pnpm typecheck && pnpm test && pnpm test:e2e && pnpm build && pnpm run audit"
   },
   "dependencies": {
     "@mdx-js/loader": "3.1.1",

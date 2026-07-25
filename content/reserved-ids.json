@@ -1,0 +1,14 @@
+[
+  {
+    "id": "product:enterprise-rag-assistant",
+    "kind": "product",
+    "slug": "enterprise-rag-assistant",
+    "label": "RAG Enterprise Knowledge Assistant"
+  },
+  {
+    "id": "product:sales-agent",
+    "kind": "product",
+    "slug": "sales-agent",
+    "label": "Sales Agent"
+  }
+]

@@ -1,0 +1,10 @@
+[
+  { "id": "architecture", "label": { "zh": "架构", "en": "Architecture" } },
+  { "id": "bilingual", "label": { "zh": "双语", "en": "Bilingual" } },
+  {
+    "id": "content-platform",
+    "label": { "zh": "内容平台", "en": "Content platform" }
+  },
+  { "id": "evaluation", "label": { "zh": "评估", "en": "Evaluation" } },
+  { "id": "retrieval", "label": { "zh": "检索", "en": "Retrieval" } }
+]

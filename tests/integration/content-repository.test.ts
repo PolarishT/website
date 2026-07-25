@@ -4,6 +4,13 @@ import { articleContentDefinition } from "@/features/engineering";
 import { productContentDefinition } from "@/features/products";
 import { researchContentDefinition } from "@/features/research";
 import { ContentValidationError } from "@/lib/content/errors";
+import { getProjectContentRepository } from "@/lib/content/project-repository";
+import {
+  getAllContent,
+  getContentBySlug,
+  getRelatedContent,
+  getStaticContentParams,
+} from "@/lib/content/queries";
 import { loadContentRepository } from "@/lib/content/repository";
 import {
   createValidCycleEntries,
@@ -309,4 +316,30 @@ describe("content repository", () => {
   ] as const)("rejects %s", async (_, entries, code) => {
     await expectCode(await writeContentFixture({ entries }), code);
   });
+});
+
+it("loads the checked-in content and excludes the complete bilingual draft", async () => {
+  const repository = await getProjectContentRepository();
+  expect(repository.all).toHaveLength(4);
+  expect(repository.publicEntries).toHaveLength(3);
+  expect(getAllContent(repository, "zh")).toHaveLength(3);
+  expect(
+    getContentBySlug(repository, "article", "draft-validation-notes", "zh"),
+  ).toBeNull();
+  expect(getStaticContentParams(repository)).toHaveLength(6);
+});
+
+it("projects locale-specific fields and resolves the public cycle", async () => {
+  const repository = await getProjectContentRepository();
+  const article = getContentBySlug(
+    repository,
+    "article",
+    "validated-content-graph",
+    "en",
+  );
+  expect(article?.frontmatter.title).toBe("Building a Validated Content Graph");
+  expect(article?.href).toBe("/en/engineering/validated-content-graph");
+  expect(getRelatedContent(repository, article!.meta.id, "en")[0]?.kind).toBe(
+    "research",
+  );
 });

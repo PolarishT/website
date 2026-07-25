@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "id": "research:retrieval-quality-evaluation",
+  "slug": "retrieval-quality-evaluation",
+  "status": "published",
+  "createdAt": "2026-07-25",
+  "updatedAt": "2026-07-25",
+  "tags": ["evaluation", "retrieval"],
+  "relatedIds": ["product:bilingual-content-platform"],
+  "stage": "active",
+  "timeline": [
+    {
+      "id": "baseline-defined",
+      "date": "2026-07-25",
+      "title": { "zh": "定义评估基线", "en": "Define the evaluation baseline" },
+      "summary": {
+        "zh": "建立一个可重复的小型检索评估示例。",
+        "en": "Establish a small, repeatable retrieval-evaluation example."
+      }
+    }
+  ],
+  "experiments": [
+    {
+      "id": "small-query-set",
+      "status": "inconclusive",
+      "startedAt": "2026-07-25",
+      "endedAt": "2026-07-25",
+      "title": { "zh": "小型查询集", "en": "Small query set" },
+      "method": {
+        "zh": "比较少量示例查询的候选结果。",
+        "en": "Compare candidate results for a small example query set."
+      },
+      "result": {
+        "zh": "样本不足，结果不用于推断真实性能。",
+        "en": "The sample is insufficient and does not support a real performance claim."
+      }
+    }
+  ],
+  "references": [
+    {
+      "id": "schema-scholarly-article",
+      "url": "https://schema.org/ScholarlyArticle",
+      "title": {
+        "zh": "Schema.org ScholarlyArticle",
+        "en": "Schema.org ScholarlyArticle"
+      }
+    }
+  ],
+  "conclusions": {
+    "zh": ["评估必须记录问题、方法、证据限制和阶段性结论。"],
+    "en": [
+      "Evaluation must record the question, method, evidence limits, and interim conclusion."
+    ]
+  }
+}

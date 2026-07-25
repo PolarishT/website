@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "id": "product:bilingual-content-platform",
+  "slug": "bilingual-content-platform",
+  "status": "published",
+  "createdAt": "2026-07-25",
+  "updatedAt": "2026-07-25",
+  "tags": ["content-platform", "bilingual"],
+  "relatedIds": ["article:validated-content-graph"],
+  "stage": "alpha",
+  "architecture": {
+    "zh": "版本化 JSON 与双语 MDX 经过统一构建期校验，再提供静态查询和渲染数据。",
+    "en": "Versioned JSON and bilingual MDX pass one build-time validator before exposing static query and rendering data."
+  },
+  "versions": [
+    {
+      "version": "foundation-1",
+      "releasedAt": "2026-07-25",
+      "notes": {
+        "zh": "建立共享 schema、双语配对与关系解析参考。",
+        "en": "Establishes the shared-schema, locale-pairing, and relation-resolution reference."
+      }
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "bilingual-validation",
+      "title": { "zh": "双语校验", "en": "Bilingual validation" },
+      "description": {
+        "zh": "中文与英文必须同时完整。",
+        "en": "Chinese and English must both be complete."
+      }
+    },
+    {
+      "id": "relation-resolution",
+      "title": { "zh": "关系解析", "en": "Relation resolution" },
+      "description": {
+        "zh": "使用稳定 ID 解析跨领域关联。",
+        "en": "Resolves cross-domain relations with stable IDs."
+      }
+    }
+  ],
+  "limitations": [
+    {
+      "id": "no-cms",
+      "title": { "zh": "无在线编辑器", "en": "No online editor" },
+      "description": {
+        "zh": "内容通过 Git 与本地命令管理。",
+        "en": "Content is managed through Git and local commands."
+      }
+    },
+    {
+      "id": "reference-only",
+      "title": { "zh": "仅供参考", "en": "Reference only" },
+      "description": {
+        "zh": "该条目不代表独立部署的线上产品。",
+        "en": "This entry does not represent an independently deployed online product."
+      }
+    }
+  ]
+}
