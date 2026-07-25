@@ -1,6 +1,28 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
+test("Landing exposes explicit locale entries without redirecting", async ({
+  page,
+}) => {
+  const response = await page.goto("/");
+
+  expect(response?.status()).toBe(200);
+  await expect(
+    page.getByRole("heading", {
+      level: 1,
+      name: "把复杂想法，做成可用系统。",
+    }),
+  ).toBeVisible();
+  await expect(page).toHaveURL("/");
+  await expect(page.getByRole("link", { name: "进入中文站" })).toHaveAttribute(
+    "href",
+    "/zh",
+  );
+  await expect(
+    page.getByRole("link", { name: "Enter English Site" }),
+  ).toHaveAttribute("href", "/en");
+});
+
 for (const viewport of [
   { name: "mobile", width: 390, height: 844 },
   { name: "tablet", width: 768, height: 1024 },

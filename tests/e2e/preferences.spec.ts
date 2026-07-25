@@ -79,7 +79,7 @@ test("reduced motion removes interactive displacement", async ({ browser }) => {
   const page = await context.newPage();
   await page.goto("/");
 
-  const primaryAction = page.getByRole("link", { name: "浏览方向" });
+  const primaryAction = page.getByRole("link", { name: "进入中文站" });
   await primaryAction.hover();
   const style = await primaryAction.evaluate((element) => {
     const computed = getComputedStyle(element);

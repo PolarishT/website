@@ -153,6 +153,45 @@ body {
   opacity: 0.5;
 }
 
+.landing-foyer::before {
+  position: absolute;
+  z-index: -1;
+  top: clamp(2rem, 8vw, 6rem);
+  right: clamp(-5rem, 5vw, 5rem);
+  width: clamp(12rem, 32vw, 30rem);
+  aspect-ratio: 1;
+  border: clamp(1rem, 3vw, 2.5rem) solid var(--accent);
+  border-radius: 999px;
+  content: "";
+  opacity: 0.14;
+}
+
+.landing-map {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px), var(--surface);
+  background-size: 2.5rem 2.5rem;
+}
+
+.landing-map::after {
+  position: absolute;
+  right: -2rem;
+  bottom: -2rem;
+  width: 7rem;
+  aspect-ratio: 1;
+  border: 1rem solid var(--accent);
+  border-radius: 999px;
+  content: "";
+  opacity: 0.22;
+}
+
+.landing-map > * {
+  position: relative;
+  z-index: 1;
+}
+
 .status-panel {
   display: grid;
   gap: 1rem;

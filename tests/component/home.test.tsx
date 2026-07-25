@@ -1,10 +1,10 @@
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import Home from "@/app/(landing)/page";
+import Landing from "@/app/(landing)/page";
 
-describe("Home", () => {
-  it("presents the approved Chinese title and English supporting line", () => {
-    render(<Home />);
+describe("Landing", () => {
+  it("presents Chinese-primary identity and two explicit locale entries", () => {
+    render(<Landing />);
 
     expect(
       screen.getByRole("heading", {
@@ -16,74 +16,26 @@ describe("Home", () => {
       "lang",
       "en",
     );
-    expect(screen.getByRole("link", { name: "浏览方向" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "进入中文站" })).toHaveAttribute(
       "href",
-      "#directions",
+      "/zh",
     );
-    expect(screen.getByRole("link", { name: "查看 GitHub" })).toHaveAttribute(
-      "href",
-      "https://github.com/PolarishT",
-    );
+    expect(
+      screen.getByRole("link", { name: "Enter English Site" }),
+    ).toHaveAttribute("href", "/en");
+    expect(
+      within(screen.getByRole("group", { name: "选择站点语言" })).getAllByRole(
+        "link",
+      ),
+    ).toHaveLength(2);
   });
 
-  it("marks English-only and mixed-language home copy", () => {
-    render(<Home />);
+  it("does not render the complete platform navigation", () => {
+    render(<Landing />);
 
-    for (const label of [
-      "Polaris / Personal Technology Platform",
-      "SYSTEMS / EVIDENCE / WORKING FORM",
-      "Platform Directions",
-      "In the Workshop",
-      "About",
-      "Enterprise Knowledge Assistant",
-      "Sales Agent",
-    ]) {
-      expect(screen.getByText(label)).toHaveAttribute("lang", "en");
-    }
-
-    expect(screen.getAllByText("Foundation")).toHaveLength(3);
-    for (const foundation of screen.getAllByText("Foundation")) {
-      expect(foundation).toHaveAttribute("lang", "en");
-    }
-    expect(screen.getAllByText("GitHub")).toHaveLength(2);
-    for (const github of screen.getAllByText("GitHub")) {
-      expect(github).toHaveAttribute("lang", "en");
-    }
-    expect(screen.getByText("RAG")).toHaveAttribute("lang", "en");
-    expect(screen.getAllByText("Independent product boundary")).toHaveLength(2);
-    for (const boundary of screen.getAllByText(
-      "Independent product boundary",
-    )) {
-      expect(boundary).toHaveAttribute("lang", "en");
-    }
-  });
-
-  it("renders three truthful domain cards with foundation status", () => {
-    render(<Home />);
-    const directions = screen.getByRole("region", { name: "三个方向" });
-
-    for (const name of ["工程", "研究", "产品"]) {
-      expect(
-        within(directions).getByRole("heading", { name }),
-      ).toBeInTheDocument();
-    }
+    expect(screen.queryByRole("navigation")).not.toBeInTheDocument();
     expect(
-      within(directions).getAllByText((_, element) => {
-        return element?.textContent === "基础建设中 / Foundation";
-      }),
-    ).toHaveLength(3);
-  });
-
-  it("names current products without creating detail links", () => {
-    render(<Home />);
-    const building = screen.getByRole("region", { name: "正在构建" });
-
-    expect(
-      within(building).getByRole("heading", { name: "RAG 企业知识助手" }),
-    ).toBeInTheDocument();
-    expect(
-      within(building).getByRole("heading", { name: "Sales Agent" }),
-    ).toBeInTheDocument();
-    expect(within(building).queryAllByRole("link")).toHaveLength(0);
+      screen.queryByRole("link", { name: "工程" }),
+    ).not.toBeInTheDocument();
   });
 });
