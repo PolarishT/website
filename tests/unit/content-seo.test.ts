@@ -1,14 +1,64 @@
 import { describe, expect, it } from "vitest";
+import type { ProductMeta } from "@/features/products";
 import {
   buildContentMetadata,
   buildSitemapEntries,
   buildStructuredData,
 } from "@/lib/content/seo";
 import { getSiteUrl } from "@/lib/content/site-url";
+import type { LocalizedContentEntry } from "@/lib/content/types";
 import {
   localizedArticle,
   validRepository,
 } from "@/tests/fixtures/content-fixture";
+
+const localizedProduct: LocalizedContentEntry<ProductMeta> = {
+  kind: "product",
+  locale: "en",
+  href: "/en/products/bilingual-content-platform",
+  frontmatter: {
+    title: "Bilingual Content Platform Reference",
+    description: "Reference product summary",
+    seo: {
+      title: "Bilingual Content Platform",
+      description: "Localized product search summary",
+    },
+  },
+  body: "## Reference",
+  meta: {
+    schemaVersion: 1,
+    id: "product:bilingual-content-platform",
+    slug: "bilingual-content-platform",
+    status: "published",
+    createdAt: "2026-06-01",
+    updatedAt: "2026-07-24",
+    tags: ["content-platform"],
+    relatedIds: [],
+    stage: "alpha",
+    architecture: { zh: "静态架构。", en: "Static architecture." },
+    versions: [
+      {
+        version: "foundation-1",
+        releasedAt: "2026-07-24",
+        notes: { zh: "建立基础。", en: "Establishes the foundation." },
+      },
+    ],
+    capabilities: [
+      {
+        id: "validation",
+        title: { zh: "校验", en: "Validation" },
+        description: { zh: "校验内容。", en: "Validates content." },
+      },
+    ],
+    limitations: [
+      {
+        id: "reference-only",
+        title: { zh: "仅供参考", en: "Reference only" },
+        description: { zh: "不是线上服务。", en: "Not an online service." },
+      },
+    ],
+  },
+};
 
 describe("content SEO", () => {
   it("defaults locally and requires HTTPS on Vercel production", () => {
@@ -75,6 +125,38 @@ describe("content SEO", () => {
       "zh-CN": "https://example.com/zh/engineering/validated-content-graph",
       en: "https://example.com/en/engineering/validated-content-graph",
       "x-default": "https://example.com/zh/engineering/validated-content-graph",
+    });
+  });
+
+  it("maps localized Article fields to exact Article Open Graph metadata", () => {
+    const metadata = buildContentMetadata(
+      localizedArticle("zh"),
+      new URL("https://example.com"),
+    );
+
+    expect(metadata.openGraph).toEqual({
+      type: "article",
+      title: "内容关系图",
+      description: "搜索摘要",
+      url: "https://example.com/zh/engineering/validated-content-graph",
+      locale: "zh_CN",
+      publishedTime: "2026-07-25",
+      modifiedTime: "2026-07-25",
+    });
+  });
+
+  it("maps localized Product fields to exact website Open Graph metadata", () => {
+    const metadata = buildContentMetadata(
+      localizedProduct,
+      new URL("https://example.com"),
+    );
+
+    expect(metadata.openGraph).toEqual({
+      type: "website",
+      title: "Bilingual Content Platform",
+      description: "Localized product search summary",
+      url: "https://example.com/en/products/bilingual-content-platform",
+      locale: "en",
     });
   });
 

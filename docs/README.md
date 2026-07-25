@@ -23,7 +23,9 @@ Blueprint 与 ADR 解释“为什么”，Engineering Handbook 规定“必须�
 
 - Phase 0 — Architecture Baseline：已完成
 - Phase 1 — Repository Foundation：已完成
-- 应用实现：保留 starter 内容，仅完成基础修正
+- Phase 2 — Design System and Application Shell：已完成
+- Phase 3 — Content Platform：已完成
+- Phase 4 — Platform Experiences：尚未开始
 
 ## 读者路径
 

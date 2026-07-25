@@ -48,9 +48,21 @@ export const localeFrontmatterSchema = z
   })
   .strict();
 
-export const tagRegistrySchema = z.array(
-  z.object({ id: slug, label: localizedTextSchema }).strict(),
-);
+export const tagRegistrySchema = z
+  .array(z.object({ id: slug, label: localizedTextSchema }).strict())
+  .superRefine((tags, context) => {
+    const seen = new Set<string>();
+    tags.forEach((tag, index) => {
+      if (seen.has(tag.id)) {
+        context.addIssue({
+          code: "custom",
+          path: [index, "id"],
+          message: "Tag ids must be unique",
+        });
+      }
+      seen.add(tag.id);
+    });
+  });
 
 export const reservationRegistrySchema = z.array(
   z

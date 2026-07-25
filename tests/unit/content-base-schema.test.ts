@@ -77,4 +77,19 @@ describe("shared content schemas", () => {
       ]),
     ).toHaveLength(1);
   });
+
+  it("rejects duplicate tag registry ids", () => {
+    expect(
+      tagRegistrySchema.safeParse([
+        {
+          id: "content-platform",
+          label: { zh: "内容平台", en: "Content platform" },
+        },
+        {
+          id: "content-platform",
+          label: { zh: "重复标签", en: "Duplicate tag" },
+        },
+      ]).success,
+    ).toBe(false);
+  });
 });

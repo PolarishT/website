@@ -203,7 +203,7 @@ product:sales-agent
 
 | 错误码 | 具体修正 |
 | --- | --- |
-| `CONTENT_SCHEMA_INVALID` | 打开问题中的文件与字段路径；修复 JSON/YAML 语法，补齐第 3 节字段，删除额外键，并让值满足对应类型、格式、唯一性和枚举。 |
+| `CONTENT_SCHEMA_INVALID` | 打开问题中的文件与字段路径；修复无效 JSON 或元数据结构，补齐第 3 节字段，删除未知字段，并让值满足对应类型、格式、唯一性和枚举。 |
 | `CONTENT_LOCALE_MISSING` | 在同一内容目录补上缺失的 `zh.mdx` 或 `en.mdx`，并填写完整 frontmatter 与非空正文。 |
 | `CONTENT_FRONTMATTER_INVALID` | 把 frontmatter 改为第 7 节的严格结构：仅保留 `title`、`description`、`seo.title`、`seo.description`，并让四个值都非空。 |
 | `CONTENT_BODY_EMPTY` | 在结束 frontmatter 的 `---` 后添加非空、可渲染正文，并从二级标题开始。 |
@@ -214,7 +214,7 @@ product:sales-agent
 | `CONTENT_RELATION_MISSING` | 修正拼错的 `relatedIds` 值，使其指向现有稳定 ID；若目标不应存在，则删除该关联。 |
 | `CONTENT_RELATION_SELF` | 从 `relatedIds` 删除与当前实体自身 `id` 相同的值。 |
 | `CONTENT_RELATION_NOT_PUBLIC` | 从公开实体删除对 `draft` 的关联，或在目标内容实际达到公开条件后把目标 `status` 改为 `published` 或 `archived`。 |
-| `CONTENT_MDX_INVALID` | 修复报告文件中的 MDX/Markdown 语法错误，例如未闭合标签或损坏的 frontmatter 分隔符，然后重新编译检查。 |
+| `CONTENT_MDX_INVALID` | 修复正文的 MDX 编译语法错误，例如未闭合的 JSX 标签，然后重新编译检查。 |
 | `CONTENT_MDX_POLICY` | 删除报告指出的禁止节点、元素、属性、表达式或 URL，并只使用第 8 节的允许子集。 |
 | `CONTENT_RESERVED_CONFLICT` | 为普通内容选择未保留的 `id` 与 `slug`；只有真实保留产品资料完整时，才按第 9 节在同一变更中删除保留并新增完整双语 Product。 |
 | `SITE_URL_INVALID` | 把 `NEXT_PUBLIC_SITE_URL` 设为不含凭据、路径、查询或片段的完整 HTTP(S) origin；`VERCEL_ENV=production` 时必须使用 HTTPS。 |

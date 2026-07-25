@@ -203,7 +203,7 @@ Reservations are not content entities, have no MDX, and do not enter queries, ro
 
 | Error code | Concrete correction |
 | --- | --- |
-| `CONTENT_SCHEMA_INVALID` | Open the reported file and field path. Fix JSON/YAML syntax, add the fields from section 3, remove extra keys, and make values satisfy the required type, format, uniqueness, and enum. |
+| `CONTENT_SCHEMA_INVALID` | Open the reported file and field path. Fix invalid JSON or metadata structure, add the fields from section 3, remove unknown fields, and make values satisfy the required type, format, uniqueness, and enum. |
 | `CONTENT_LOCALE_MISSING` | Add the missing `zh.mdx` or `en.mdx` in the same content directory, with complete frontmatter and a non-empty body. |
 | `CONTENT_FRONTMATTER_INVALID` | Replace frontmatter with the strict section 7 structure: keep only `title`, `description`, `seo.title`, and `seo.description`, and make all four values non-empty. |
 | `CONTENT_BODY_EMPTY` | Add non-empty renderable body content after the frontmatter-closing `---`, beginning headings at level two. |
@@ -214,7 +214,7 @@ Reservations are not content entities, have no MDX, and do not enter queries, ro
 | `CONTENT_RELATION_MISSING` | Correct the mistyped `relatedIds` value so it targets an existing stable ID; if the target should not exist, remove the relation. |
 | `CONTENT_RELATION_SELF` | Remove the value from `relatedIds` that equals the current entity's own `id`. |
 | `CONTENT_RELATION_NOT_PUBLIC` | Remove the public entity's relation to the `draft`, or change the target `status` to `published` or `archived` only after that target is genuinely ready to be public. |
-| `CONTENT_MDX_INVALID` | Repair the reported MDX/Markdown syntax, such as an unclosed tag or broken frontmatter delimiter, then rerun compilation checks. |
+| `CONTENT_MDX_INVALID` | Repair body MDX compilation syntax, such as an unclosed JSX tag, then rerun compilation checks. |
 | `CONTENT_MDX_POLICY` | Remove the reported forbidden node, element, attribute, expression, or URL and use only the allowlist in section 8. |
 | `CONTENT_RESERVED_CONFLICT` | Choose an unreserved `id` and `slug` for ordinary content. Only when the real reserved product material is complete may one change remove its reservation and add the complete bilingual Product described in section 9. |
 | `SITE_URL_INVALID` | Set `NEXT_PUBLIC_SITE_URL` to a complete HTTP(S) origin without credentials, path, query, or fragment; it MUST use HTTPS when `VERCEL_ENV=production`. |

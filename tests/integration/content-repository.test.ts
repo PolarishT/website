@@ -1,3 +1,4 @@
+import { writeFile } from "node:fs/promises";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { articleContentDefinition } from "@/features/engineering";
@@ -54,6 +55,22 @@ const invalidAggregateEntries = mutate((entries) => {
   entries[0].en = null;
   entries[0].meta.tags = ["unknown-tag"];
   entries[1].meta.id = "article:example";
+});
+const duplicateSlugEntries = mutate((entries) => {
+  entries.push({
+    ...structuredClone(entries[0]),
+    slug: "duplicate-example",
+    meta: {
+      ...structuredClone(entries[0].meta),
+      id: "article:duplicate-example",
+      slug: "example",
+      relatedIds: [],
+    },
+  });
+});
+const malformedRegistryAggregateEntries = mutate((entries) => {
+  entries[1].meta.id = "article:example";
+  entries[2].meta.relatedIds = ["research:missing"];
 });
 const invalidFieldAggregateEntries = mutate((entries) => {
   entries[0].meta.createdAt = "not-a-date";
@@ -142,6 +159,54 @@ describe("content repository", () => {
         expect.objectContaining({ code: "CONTENT_TAG_UNKNOWN" }),
       ]),
     });
+  });
+
+  it("reports duplicate slugs on both same-kind metadata files", async () => {
+    const root = await writeContentFixture({ entries: duplicateSlugEntries });
+    const issues = await loadIssues(root);
+
+    expect(
+      issues.filter((issue) => issue.code === "CONTENT_SLUG_DUPLICATE"),
+    ).toEqual([
+      {
+        code: "CONTENT_SLUG_DUPLICATE",
+        file: path.join(root, "articles/duplicate-example/meta.json"),
+        path: "slug",
+        message: 'Content slug "article:example" is duplicated',
+      },
+      {
+        code: "CONTENT_SLUG_DUPLICATE",
+        file: path.join(root, "articles/example/meta.json"),
+        path: "slug",
+        message: 'Content slug "article:example" is duplicated',
+      },
+    ]);
+  });
+
+  it("continues duplicate and relation checks after malformed registry JSON", async () => {
+    const root = await writeContentFixture({
+      entries: malformedRegistryAggregateEntries,
+    });
+    await writeFile(path.join(root, "tags.json"), "{ malformed-json\n");
+    const issues = await loadIssues(root);
+
+    expect(issues).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          code: "CONTENT_SCHEMA_INVALID",
+          file: path.join(root, "tags.json"),
+          path: "tags",
+        }),
+        expect.objectContaining({
+          code: "CONTENT_ID_DUPLICATE",
+          path: "id",
+        }),
+        expect.objectContaining({
+          code: "CONTENT_RELATION_MISSING",
+          path: expect.stringMatching(/^relatedIds\.\d+$/),
+        }),
+      ]),
+    );
   });
 
   it("continues global checks when another metadata field is invalid", async () => {

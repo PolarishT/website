@@ -25,6 +25,17 @@ const entry = {
   },
 };
 
+const zhEntry = {
+  ...entry,
+  locale: "zh" as const,
+  href: "/zh/engineering/example",
+  frontmatter: {
+    title: "示例文章",
+    description: "示例摘要",
+    seo: { title: "示例 SEO", description: "示例搜索摘要" },
+  },
+};
+
 describe("ContentDetail", () => {
   it("renders locale, archive state, dates, body, and related links", () => {
     render(
@@ -50,6 +61,29 @@ describe("ContentDetail", () => {
     expect(
       screen.getByRole("link", { name: "Related research" }),
     ).toHaveAttribute("href", "/en/research/example");
+  });
+
+  it("renders Chinese labels, language, and exact semantic dates", () => {
+    const { container } = render(
+      <ContentDetail entry={zhEntry} related={[]} Body={() => <p>正文</p>} />,
+    );
+
+    expect(screen.getByRole("article")).toHaveAttribute("lang", "zh-CN");
+    expect(screen.getByText("工程文章")).toBeInTheDocument();
+    expect(screen.getByText("已归档")).toBeInTheDocument();
+    expect(screen.getByText("创建")).toBeInTheDocument();
+    expect(screen.getByText("更新")).toBeInTheDocument();
+
+    const times = [...container.querySelectorAll("time")];
+    expect(times).toHaveLength(2);
+    expect(times.map((time) => time.getAttribute("dateTime"))).toEqual([
+      "2026-07-24",
+      "2026-07-25",
+    ]);
+    expect(times.map((time) => time.textContent)).toEqual([
+      "2026-07-24",
+      "2026-07-25",
+    ]);
   });
 
   it("neutralizes script-breaking characters in JSON-LD", () => {

@@ -23,7 +23,9 @@ The Blueprint and ADRs explain “why,” the Engineering Handbook defines “ho
 
 - Phase 0 — Architecture Baseline: complete
 - Phase 1 — Repository Foundation: complete
-- Application implementation: starter content retained with foundation corrections only
+- Phase 2 — Design System and Application Shell: complete
+- Phase 3 — Content Platform: complete
+- Phase 4 — Platform Experiences: not started
 
 ## Reading Paths
 

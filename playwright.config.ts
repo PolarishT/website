@@ -5,6 +5,8 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 2 : 0,
+  // CI was already serialized; local workers also avoid Next dev's confirmed
+  // prerender-manifest race.
   workers: 1,
   reporter: [["html", { open: "never" }]],
   use: {
