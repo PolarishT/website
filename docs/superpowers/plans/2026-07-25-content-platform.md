@@ -83,6 +83,7 @@
 
 - Modify: `package.json`
 - Modify: `pnpm-lock.yaml`
+- Modify: `pnpm-workspace.yaml`
 - Create: `lib/content/types.ts`
 - Create: `lib/content/base-schema.ts`
 - Create: `tests/unit/content-base-schema.test.ts`
@@ -102,7 +103,16 @@ pnpm add @next/mdx@16.2.11 @mdx-js/loader@3.1.1 @mdx-js/mdx@3.1.1 @mdx-js/react@
 pnpm add -D @types/mdx@2.0.14 tsx@4.23.1
 ```
 
-Expected: `package.json` and `pnpm-lock.yaml` change; pnpm reports no unresolved peer dependency.
+Add the reviewed `tsx` transitive build dependency to the existing workspace allowlist:
+
+```yaml
+allowBuilds:
+  esbuild: true
+  sharp: true
+  unrs-resolver: true
+```
+
+Expected: `package.json`, `pnpm-lock.yaml`, and `pnpm-workspace.yaml` change; pnpm reports no unresolved peer dependency, and subsequent package scripts do not stop for an unapproved `esbuild` build.
 
 - [ ] **Step 2: Write the failing shared-schema tests**
 
