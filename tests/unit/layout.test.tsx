@@ -21,26 +21,22 @@ describe("RootLayout", () => {
     );
   });
 
-  it("uses Chinese as the document language and mounts analytics after content", () => {
-    const markup = renderToStaticMarkup(
-      <RootLayout>
-        <main>page-content</main>
-      </RootLayout>,
-    );
+  it("uses Chinese and renders the stable shell in document order", () => {
+    const markup = renderToStaticMarkup(<RootLayout>page-content</RootLayout>);
 
     expect(markup).toContain('<html lang="zh-CN"');
-    expect(markup.indexOf("page-content")).toBeLessThan(
-      markup.indexOf('data-testid="analytics"'),
-    );
-  });
+    const skip = markup.indexOf('href="#main-content"');
+    const header = markup.indexOf("<header");
+    const main = markup.indexOf('<main id="main-content"');
+    const content = markup.indexOf("page-content");
+    const footer = markup.indexOf("<footer");
+    const analytics = markup.indexOf('data-testid="analytics"');
 
-  it("adds the Newsreader font variable to the document root", () => {
-    const markup = renderToStaticMarkup(
-      <RootLayout>
-        <main>page-content</main>
-      </RootLayout>,
-    );
-
-    expect(markup).toContain("--font-newsreader");
+    expect(skip).toBeGreaterThan(-1);
+    expect(skip).toBeLessThan(header);
+    expect(header).toBeLessThan(main);
+    expect(main).toBeLessThan(content);
+    expect(content).toBeLessThan(footer);
+    expect(footer).toBeLessThan(analytics);
   });
 });

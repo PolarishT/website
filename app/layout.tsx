@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Newsreader } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import { SiteFooter } from "@/components/shell/SiteFooter";
+import { SiteHeader } from "@/components/shell/SiteHeader";
+import { SkipLink } from "@/components/shell/SkipLink";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -35,7 +38,16 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} ${newsreader.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
-        {children}
+        <SkipLink />
+        <SiteHeader />
+        <main
+          id="main-content"
+          tabIndex={-1}
+          className="flex-1 focus-visible:outline-[3px] focus-visible:outline-focus focus-visible:outline-offset-[-3px]"
+        >
+          {children}
+        </main>
+        <SiteFooter />
         <Analytics />
       </body>
     </html>
