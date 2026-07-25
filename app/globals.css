@@ -101,6 +101,10 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
+nextjs-portal {
+  display: none;
+}
+
 [id] {
   scroll-margin-top: var(--header-offset);
 }
@@ -214,7 +218,7 @@ body {
     transition-duration: 0s !important;
   }
 
-  .button-link:hover {
+  .button-link:hover:not([aria-disabled="true"]) {
     transform: none;
   }
 

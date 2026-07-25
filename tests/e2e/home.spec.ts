@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-test("home page renders without serious accessibility violations", async ({
+test("home page renders approved content without blocking axe findings", async ({
   page,
 }) => {
   await page.goto("/");
@@ -9,9 +9,10 @@ test("home page renders without serious accessibility violations", async ({
   await expect(
     page.getByRole("heading", {
       level: 1,
-      name: "To get started, edit the page.tsx file.",
+      name: "把复杂想法，做成可用系统。",
     }),
   ).toBeVisible();
+  await expect(page.getByText("Ideas into working form.")).toBeVisible();
 
   const results = await new AxeBuilder({ page }).analyze();
   const blockingViolations = results.violations.filter((violation) =>

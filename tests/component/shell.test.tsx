@@ -52,7 +52,7 @@ describe("application shell", () => {
 
     const trigger = screen.getByRole("button", { name: "打开导航" });
     fireEvent.click(trigger);
-    fireEvent.click(screen.getByRole("button", { name: "关闭导航" }));
+    fireEvent.click(trigger);
     expect(trigger).toHaveAttribute("aria-expanded", "false");
 
     fireEvent.click(trigger);

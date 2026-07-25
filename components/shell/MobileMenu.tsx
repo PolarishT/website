@@ -32,7 +32,7 @@ export function MobileMenu({ items }: MobileMenuProps) {
         type="button"
         aria-expanded={open}
         aria-controls="mobile-navigation"
-        aria-label={open ? "关闭导航" : "打开导航"}
+        aria-label="打开导航"
         className="grid min-h-11 min-w-11 place-items-center rounded-full border border-border bg-surface font-mono text-xs"
         onClick={() => setOpen((current) => !current)}
       >
