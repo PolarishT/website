@@ -101,10 +101,6 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
-nextjs-portal {
-  display: none;
-}
-
 [id] {
   scroll-margin-top: var(--header-offset);
 }

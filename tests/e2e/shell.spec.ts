@@ -16,7 +16,8 @@ test("mobile menu supports button, selection, and Escape", async ({ page }) => {
 
   const trigger = page.getByRole("button", { name: "打开导航" });
   await trigger.click();
-  await expect(trigger).toHaveAttribute("aria-expanded", "true");
+  const closeTrigger = page.getByRole("button", { name: "关闭导航" });
+  await expect(closeTrigger).toHaveAttribute("aria-expanded", "true");
   await page.keyboard.press("Escape");
   await expect(trigger).toHaveAttribute("aria-expanded", "false");
   await expect(trigger).toBeFocused();
@@ -38,7 +39,9 @@ test("visible home-page controls meet the minimum touch target", async ({
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
 
-  const controls = page.locator("a[href], button");
+  const controls = page.locator(
+    "body > a[href], header a[href], header button, main a[href], main button, footer a[href], footer button",
+  );
   for (let index = 0; index < (await controls.count()); index += 1) {
     const control = controls.nth(index);
     if (!(await control.isVisible())) continue;
