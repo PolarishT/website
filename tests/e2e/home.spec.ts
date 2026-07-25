@@ -23,6 +23,24 @@ test("Landing exposes explicit locale entries without redirecting", async ({
   ).toHaveAttribute("href", "/en");
 });
 
+for (const [path, title, track] of [
+  ["/zh", "让判断形成系统。", "探索工程"],
+  ["/en", "Turn judgment into systems.", "Explore Engineering"],
+] as const) {
+  test(`${path} renders a complete locale Home`, async ({ page }) => {
+    await page.goto(path);
+
+    await expect(
+      page.getByRole("heading", { level: 1, name: title }),
+    ).toBeVisible();
+    await expect(page.getByRole("link", { name: track })).toBeVisible();
+    await expect(page.locator("html")).toHaveAttribute(
+      "lang",
+      path === "/zh" ? "zh-CN" : "en",
+    );
+  });
+}
+
 for (const viewport of [
   { name: "mobile", width: 390, height: 844 },
   { name: "tablet", width: 768, height: 1024 },

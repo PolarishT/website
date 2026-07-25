@@ -211,6 +211,29 @@ const articleEntry: ParsedContentEntry<ArticleMeta> = {
   sources: { zh: localeSource("zh"), en: localeSource("en") },
 };
 
+function domainLocaleSource(
+  kind: "research" | "product" | "article",
+  locale: ContentLocale,
+) {
+  if (kind === "article") return localeSource(locale);
+  const source = localeSource(locale);
+  const title =
+    kind === "research"
+      ? locale === "zh"
+        ? "检索质量评估方法"
+        : "Evaluating Retrieval Quality"
+      : locale === "zh"
+        ? "双语内容平台参考实现"
+        : "Bilingual Content Platform Reference";
+  return {
+    ...source,
+    frontmatter: {
+      ...source.frontmatter,
+      title,
+    },
+  };
+}
+
 function baseEntry(
   kind: "research" | "product" | "article",
   id: string,
@@ -231,7 +254,10 @@ function baseEntry(
       tags: ["content-platform"],
       relatedIds: [],
     },
-    sources: { zh: localeSource("zh"), en: localeSource("en") },
+    sources: {
+      zh: domainLocaleSource(kind, "zh"),
+      en: domainLocaleSource(kind, "en"),
+    },
   };
 }
 
@@ -257,6 +283,8 @@ export function validRepository(): ContentRepository {
     ]),
   };
 }
+
+export const createContentRepositoryFixture = validRepository;
 
 export function localizedArticle(locale: ContentLocale) {
   return localizeEntry(articleEntry, locale) as ReturnType<
