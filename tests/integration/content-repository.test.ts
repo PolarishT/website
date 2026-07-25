@@ -1,3 +1,4 @@
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { articleContentDefinition } from "@/features/engineering";
 import { productContentDefinition } from "@/features/products";
@@ -51,6 +52,39 @@ const invalidFieldAggregateEntries = mutate((entries) => {
   entries[0].meta.createdAt = "not-a-date";
   entries[0].meta.tags = ["unknown-tag"];
 });
+const duplicateUnknownTagEntries = mutate((entries) => {
+  entries[0].meta.tags = ["unknown-tag", "unknown-tag"];
+});
+const duplicateInvalidRelationEntries = mutate((entries) => {
+  entries[0].meta.relatedIds = [
+    "article:example",
+    "article:example",
+    "research:missing",
+    "research:missing",
+    "research:example",
+  ];
+  entries[1].meta.status = "draft";
+});
+const validTag = {
+  id: "content-platform",
+  label: { zh: "内容平台", en: "Content platform" },
+};
+const invalidTag = {
+  id: "Invalid Tag",
+  label: { zh: "无效", en: "Invalid" },
+};
+const validExampleReservation = {
+  id: "product:example",
+  kind: "product",
+  slug: "example",
+  label: "Example product",
+};
+const invalidReservation = {
+  id: "invalid-reservation",
+  kind: "product",
+  slug: "invalid-reservation",
+  label: "Invalid reservation",
+};
 
 async function expectCode(
   root: string,
@@ -61,6 +95,19 @@ async function expectCode(
   ).rejects.toMatchObject({
     issues: expect.arrayContaining([expect.objectContaining({ code })]),
   });
+}
+
+async function loadIssues(root: string) {
+  try {
+    await loadContentRepository({ root, definitions });
+  } catch (error) {
+    expect(error).toBeInstanceOf(ContentValidationError);
+    if (error instanceof ContentValidationError) {
+      return error.issues;
+    }
+    throw error;
+  }
+  throw new Error("Expected content validation to fail");
 }
 
 describe("content repository", () => {
@@ -102,6 +149,147 @@ describe("content repository", () => {
         expect.objectContaining({ code: "CONTENT_TAG_UNKNOWN" }),
       ]),
     });
+  });
+
+  it("retains unique valid tag candidates after array refinement failure", async () => {
+    const root = await writeContentFixture({
+      entries: duplicateUnknownTagEntries,
+    });
+    const metaFile = path.join(root, "articles/example/meta.json");
+    const issues = await loadIssues(root);
+
+    expect(issues).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          code: "CONTENT_SCHEMA_INVALID",
+          file: metaFile,
+          path: "tags",
+        }),
+        {
+          code: "CONTENT_TAG_UNKNOWN",
+          file: metaFile,
+          path: "tags.0",
+          message: 'Unknown tag "unknown-tag"',
+        },
+      ]),
+    );
+    expect(
+      issues.filter((issue) => issue.code === "CONTENT_TAG_UNKNOWN"),
+    ).toHaveLength(1);
+  });
+
+  it("retains unique valid relation candidates after array refinement failure", async () => {
+    const root = await writeContentFixture({
+      entries: duplicateInvalidRelationEntries,
+    });
+    const metaFile = path.join(root, "articles/example/meta.json");
+    const issues = await loadIssues(root);
+
+    expect(issues).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          code: "CONTENT_SCHEMA_INVALID",
+          file: metaFile,
+          path: "relatedIds",
+        }),
+        {
+          code: "CONTENT_RELATION_SELF",
+          file: metaFile,
+          path: "relatedIds.0",
+          message: 'Content entry "article:example" must not relate to itself',
+        },
+        {
+          code: "CONTENT_RELATION_MISSING",
+          file: metaFile,
+          path: "relatedIds.2",
+          message: 'Related content "research:missing" does not exist',
+        },
+        {
+          code: "CONTENT_RELATION_NOT_PUBLIC",
+          file: metaFile,
+          path: "relatedIds.4",
+          message:
+            'Public content "article:example" must not reference draft content "research:example"',
+        },
+      ]),
+    );
+    for (const code of [
+      "CONTENT_RELATION_SELF",
+      "CONTENT_RELATION_MISSING",
+      "CONTENT_RELATION_NOT_PUBLIC",
+    ] as const) {
+      expect(issues.filter((issue) => issue.code === code)).toHaveLength(1);
+    }
+  });
+
+  it("uses valid tag registry siblings when another registry item is invalid", async () => {
+    const root = await writeContentFixture({
+      tags: [validTag, invalidTag],
+    });
+    const issues = await loadIssues(root);
+
+    expect(issues).toEqual([
+      expect.objectContaining({
+        code: "CONTENT_SCHEMA_INVALID",
+        file: path.join(root, "tags.json"),
+        path: "1.id",
+      }),
+    ]);
+  });
+
+  it("uses valid reservation registry siblings when another registry item is invalid", async () => {
+    const root = await writeContentFixture({
+      reservations: [validExampleReservation, invalidReservation],
+    });
+    const issues = await loadIssues(root);
+    const registryFile = path.join(root, "reserved-ids.json");
+    const metaFile = path.join(root, "products/example/meta.json");
+
+    expect(issues).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          code: "CONTENT_SCHEMA_INVALID",
+          file: registryFile,
+          path: "1.id",
+        }),
+        {
+          code: "CONTENT_RESERVED_CONFLICT",
+          file: metaFile,
+          path: "id",
+          message: 'Content id "product:example" is reserved',
+        },
+        {
+          code: "CONTENT_RESERVED_CONFLICT",
+          file: metaFile,
+          path: "slug",
+          message: 'Content slug "product:example" is reserved',
+        },
+      ]),
+    );
+    expect(
+      issues.filter((issue) => issue.code === "CONTENT_RESERVED_CONFLICT"),
+    ).toHaveLength(2);
+  });
+
+  it("skips dependent checks when registry top-level shapes are unusable", async () => {
+    const root = await writeContentFixture({
+      tags: { invalid: true },
+      reservations: { invalid: true },
+    });
+    const issues = await loadIssues(root);
+
+    expect(issues).toEqual([
+      expect.objectContaining({
+        code: "CONTENT_SCHEMA_INVALID",
+        file: path.join(root, "reserved-ids.json"),
+        path: "reservations",
+      }),
+      expect.objectContaining({
+        code: "CONTENT_SCHEMA_INVALID",
+        file: path.join(root, "tags.json"),
+        path: "tags",
+      }),
+    ]);
   });
 
   it.each([

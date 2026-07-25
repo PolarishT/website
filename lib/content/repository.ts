@@ -36,12 +36,17 @@ type RegistryTag = {
   label: LocalizedText;
 };
 
+type IndexedCandidate<T> = {
+  index: number;
+  value: T;
+};
+
 type CandidateMeta = Partial<
-  Pick<
-    BaseContentMeta,
-    "id" | "slug" | "status" | "createdAt" | "updatedAt" | "tags" | "relatedIds"
-  >
->;
+  Pick<BaseContentMeta, "id" | "slug" | "status" | "createdAt" | "updatedAt">
+> & {
+  tags?: IndexedCandidate<string>[];
+  relatedIds?: IndexedCandidate<string>[];
+};
 
 type ContentCandidate = {
   kind: ContentDomainDefinition["kind"];
@@ -74,6 +79,20 @@ function zodPath(pathSegments: readonly PropertyKey[], fallback: string) {
   return value || fallback;
 }
 
+function parseCandidateItems<T>(
+  value: unknown,
+  schema: ZodType<T>,
+): IndexedCandidate<T>[] | undefined {
+  if (!Array.isArray(value)) {
+    return undefined;
+  }
+
+  return value.flatMap((item, index) => {
+    const result = schema.safeParse(item);
+    return result.success ? [{ index, value: result.data }] : [];
+  });
+}
+
 function parseCandidateMeta(value: unknown): CandidateMeta | undefined {
   if (typeof value !== "object" || value === null || Array.isArray(value)) {
     return undefined;
@@ -85,8 +104,11 @@ function parseCandidateMeta(value: unknown): CandidateMeta | undefined {
   const status = baseMetaSchema.shape.status.safeParse(raw.status);
   const createdAt = baseMetaSchema.shape.createdAt.safeParse(raw.createdAt);
   const updatedAt = baseMetaSchema.shape.updatedAt.safeParse(raw.updatedAt);
-  const tags = baseMetaSchema.shape.tags.safeParse(raw.tags);
-  const relatedIds = baseMetaSchema.shape.relatedIds.safeParse(raw.relatedIds);
+  const tags = parseCandidateItems(raw.tags, baseMetaSchema.shape.tags.element);
+  const relatedIds = parseCandidateItems(
+    raw.relatedIds,
+    baseMetaSchema.shape.relatedIds.element,
+  );
 
   return {
     ...(id.success ? { id: id.data } : {}),
@@ -94,24 +116,24 @@ function parseCandidateMeta(value: unknown): CandidateMeta | undefined {
     ...(status.success ? { status: status.data } : {}),
     ...(createdAt.success ? { createdAt: createdAt.data } : {}),
     ...(updatedAt.success ? { updatedAt: updatedAt.data } : {}),
-    ...(tags.success ? { tags: tags.data } : {}),
-    ...(relatedIds.success ? { relatedIds: relatedIds.data } : {}),
+    ...(tags ? { tags } : {}),
+    ...(relatedIds ? { relatedIds } : {}),
   };
 }
 
 async function parseJsonRegistry<T>({
   file,
   schema,
-  fallback,
+  itemSchema,
   path: issuePath,
   issues,
 }: {
   file: string;
-  schema: ZodType<T>;
-  fallback: T;
+  schema: ZodType<T[]>;
+  itemSchema: ZodType<T>;
   path: string;
   issues: ContentIssue[];
-}): Promise<T> {
+}): Promise<T[] | undefined> {
   const raw = await readFile(file, "utf8");
   let value: unknown;
 
@@ -125,7 +147,7 @@ async function parseJsonRegistry<T>({
       issuePath,
       error instanceof Error ? error.message : "Invalid JSON",
     );
-    return fallback;
+    return undefined;
   }
 
   const result = schema.safeParse(value);
@@ -141,7 +163,13 @@ async function parseJsonRegistry<T>({
       issue.message,
     );
   }
-  return fallback;
+  if (!Array.isArray(value)) {
+    return undefined;
+  }
+  return value.flatMap((item) => {
+    const itemResult = itemSchema.safeParse(item);
+    return itemResult.success ? [itemResult.data] : [];
+  });
 }
 
 async function readMeta(
@@ -336,8 +364,8 @@ function validateGlobalIntegrity({
   issues,
 }: {
   candidates: readonly ContentCandidate[];
-  tags: readonly RegistryTag[];
-  reservations: readonly Reservation[];
+  tags: readonly RegistryTag[] | undefined;
+  reservations: readonly Reservation[] | undefined;
   issues: ContentIssue[];
 }) {
   addDuplicateIssues(
@@ -358,15 +386,17 @@ function validateGlobalIntegrity({
     issues,
   );
 
-  const knownTags = new Set(tags.map((tag) => tag.id));
-  const reservedIds = new Set(
-    reservations.map((reservation) => reservation.id),
-  );
-  const reservedSlugs = new Set(
-    reservations.map(
-      (reservation) => `${reservation.kind}:${reservation.slug}`,
-    ),
-  );
+  const knownTags = tags ? new Set(tags.map((tag) => tag.id)) : undefined;
+  const reservedIds = reservations
+    ? new Set(reservations.map((reservation) => reservation.id))
+    : undefined;
+  const reservedSlugs = reservations
+    ? new Set(
+        reservations.map(
+          (reservation) => `${reservation.kind}:${reservation.slug}`,
+        ),
+      )
+    : undefined;
   const candidatesById = new Map<string, ContentCandidate>();
   for (const candidate of candidates) {
     if (candidate.meta?.id && !candidatesById.has(candidate.meta.id)) {
@@ -380,7 +410,7 @@ function validateGlobalIntegrity({
       continue;
     }
 
-    if (meta.id && reservedIds.has(meta.id)) {
+    if (meta.id && reservedIds?.has(meta.id)) {
       addIssue(
         issues,
         "CONTENT_RESERVED_CONFLICT",
@@ -389,7 +419,7 @@ function validateGlobalIntegrity({
         `Content id "${meta.id}" is reserved`,
       );
     }
-    if (meta.slug && reservedSlugs.has(`${candidate.kind}:${meta.slug}`)) {
+    if (meta.slug && reservedSlugs?.has(`${candidate.kind}:${meta.slug}`)) {
       addIssue(
         issues,
         "CONTENT_RESERVED_CONFLICT",
@@ -399,8 +429,13 @@ function validateGlobalIntegrity({
       );
     }
 
-    meta.tags?.forEach((tag, index) => {
-      if (!knownTags.has(tag)) {
+    const checkedTags = new Set<string>();
+    meta.tags?.forEach(({ index, value: tag }) => {
+      if (checkedTags.has(tag)) {
+        return;
+      }
+      checkedTags.add(tag);
+      if (knownTags && !knownTags.has(tag)) {
         addIssue(
           issues,
           "CONTENT_TAG_UNKNOWN",
@@ -411,7 +446,12 @@ function validateGlobalIntegrity({
       }
     });
 
-    meta.relatedIds?.forEach((relatedId, index) => {
+    const checkedRelations = new Set<string>();
+    meta.relatedIds?.forEach(({ index, value: relatedId }) => {
+      if (checkedRelations.has(relatedId)) {
+        return;
+      }
+      checkedRelations.add(relatedId);
       const relationPath = `relatedIds.${index}`;
       if (meta.id && relatedId === meta.id) {
         addIssue(
@@ -460,17 +500,17 @@ export async function loadContentRepository({
   definitions: readonly ContentDomainDefinition[];
 }): Promise<ContentRepository> {
   const issues: ContentIssue[] = [];
-  const tagRegistry = await parseJsonRegistry({
+  const tagRegistry = await parseJsonRegistry<RegistryTag>({
     file: path.join(root, "tags.json"),
     schema: tagRegistrySchema,
-    fallback: [],
+    itemSchema: tagRegistrySchema.element,
     path: "tags",
     issues,
   });
-  const reservations = await parseJsonRegistry({
+  const reservations = await parseJsonRegistry<Reservation>({
     file: path.join(root, "reserved-ids.json"),
     schema: reservationRegistrySchema,
-    fallback: [],
+    itemSchema: reservationRegistrySchema.element,
     path: "reservations",
     issues,
   });
@@ -505,6 +545,9 @@ export async function loadContentRepository({
 
   if (issues.length > 0) {
     throw new ContentValidationError(issues);
+  }
+  if (!tagRegistry || !reservations) {
+    throw new Error("Content registry unavailable without a validation issue");
   }
 
   const entries = candidates
