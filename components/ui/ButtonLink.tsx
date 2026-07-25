@@ -1,8 +1,11 @@
-import type { ComponentPropsWithoutRef, MouseEvent } from "react";
+import type { ComponentPropsWithoutRef } from "react";
 
 export type ButtonLinkVariant = "primary" | "secondary" | "quiet";
 
-type ButtonLinkProps = Omit<ComponentPropsWithoutRef<"a">, "href"> & {
+type ButtonLinkProps = Omit<
+  ComponentPropsWithoutRef<"a">,
+  "href" | "onClick"
+> & {
   href: string;
   variant?: ButtonLinkVariant;
   disabled?: boolean;
@@ -13,18 +16,8 @@ export function ButtonLink({
   variant = "primary",
   disabled = false,
   className = "",
-  onClick,
   ...props
 }: ButtonLinkProps) {
-  function handleClick(event: MouseEvent<HTMLAnchorElement>) {
-    if (disabled) {
-      event.preventDefault();
-      return;
-    }
-
-    onClick?.(event);
-  }
-
   return (
     <a
       {...props}
@@ -33,7 +26,6 @@ export function ButtonLink({
       tabIndex={disabled ? -1 : props.tabIndex}
       data-variant={variant}
       className={`button-link button-link--${variant} ${className}`.trim()}
-      onClick={handleClick}
     />
   );
 }
