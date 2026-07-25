@@ -1,4 +1,5 @@
 import { once } from "node:events";
+import { request } from "node:http";
 import { createServer } from "node:net";
 import { spawn } from "node:child_process";
 import { chromium } from "@playwright/test";
@@ -31,13 +32,42 @@ async function waitUntilReady(origin, child) {
   throw new Error("Production server did not become ready.");
 }
 
+async function requestWithHost(origin, pathname, host) {
+  return new Promise((resolve, reject) => {
+    const outgoing = request(
+      new URL(pathname, origin),
+      { headers: { host } },
+      (response) => {
+        response.setEncoding("utf8");
+        let body = "";
+        response.on("data", (chunk) => {
+          body += chunk;
+        });
+        response.on("end", () => {
+          resolve({ body, status: response.statusCode });
+        });
+      },
+    );
+    outgoing.on("error", reject);
+    outgoing.end();
+  });
+}
+
 const port = await availablePort();
 const origin = `http://127.0.0.1:${port}`;
-const child = spawn("pnpm", ["start", "--port", String(port)], {
-  cwd: process.cwd(),
-  env: { ...process.env, NEXT_TELEMETRY_DISABLED: "1" },
-  stdio: ["ignore", "pipe", "pipe"],
-});
+const child = spawn(
+  "pnpm",
+  ["start", "--hostname", "127.0.0.1", "--port", String(port)],
+  {
+    cwd: process.cwd(),
+    env: {
+      ...process.env,
+      NEXT_TELEMETRY_DISABLED: "1",
+      POLARIS_INTERNAL_ORIGIN: origin,
+    },
+    stdio: ["ignore", "pipe", "pipe"],
+  },
+);
 
 let output = "";
 let browser;
@@ -53,13 +83,25 @@ child.stderr.on("data", (chunk) => {
 try {
   await waitUntilReady(origin, child);
   browser = await chromium.launch({ headless: true });
-  const page = await browser.newPage();
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  const publicResponse = await page.goto(
+    `${origin}/en/engineering/validated-content-graph`,
+  );
+  if (publicResponse?.status() !== 200) {
+    throw new Error(
+      `Public detail: expected 200, received ${publicResponse?.status()}.`,
+    );
+  }
+  if ((await page.locator("html").getAttribute("lang")) !== "en") {
+    throw new Error("Public detail did not retain the English document.");
+  }
   for (const route of ["/en/unknown", "/en/engineering/not-a-real-slug"]) {
     const response = await page.goto(`${origin}${route}`);
 
     if (response?.status() !== 404) {
       throw new Error(
-        `${route}: expected 404, received ${response?.status()}.`,
+        `${route}: expected 404, received ${response?.status()}.\n${output}`,
       );
     }
     if ((await page.locator("html").getAttribute("lang")) !== "en") {
@@ -79,6 +121,70 @@ try {
     ) {
       throw new Error(`${route}: did not retain English recovery.`);
     }
+  }
+  for (const route of [
+    "/fr",
+    "/fr/unknown",
+    "/fr/engineering/validated-content-graph",
+    "/locale-fallback/en",
+    "/global-fallback",
+  ]) {
+    const response = await page.goto(`${origin}${route}`);
+
+    if (response?.status() !== 404) {
+      throw new Error(
+        `${route}: expected 404, received ${response?.status()}.\n${output}`,
+      );
+    }
+    if ((await page.locator("html").getAttribute("lang")) !== "zh-CN") {
+      throw new Error(`${route}: did not use the global Chinese document.`);
+    }
+    if (
+      !(await page
+        .getByRole("heading", { name: "没有找到这个页面" })
+        .isVisible())
+    ) {
+      throw new Error(`${route}: did not render the global 404 heading.`);
+    }
+    if (
+      (await page
+        .getByRole("link", { name: "返回首页" })
+        .getAttribute("href")) !== "/"
+    ) {
+      throw new Error(`${route}: did not retain global recovery.`);
+    }
+  }
+  const spoofedContext = await browser.newContext({
+    javaScriptEnabled: false,
+    extraHTTPHeaders: { "x-polaris-internal-fallback": "1" },
+  });
+  const spoofedPage = await spoofedContext.newPage();
+  const spoofedResponse = await spoofedPage.goto(`${origin}/en/unknown`);
+  if (spoofedResponse?.status() !== 404) {
+    throw new Error(
+      `Spoofed fallback marker: expected 404, received ${spoofedResponse?.status()}.`,
+    );
+  }
+  if (
+    !(await spoofedPage
+      .getByRole("heading", { name: "This page was not found" })
+      .isVisible())
+  ) {
+    throw new Error("Spoofed fallback marker bypassed locale classification.");
+  }
+  await spoofedContext.close();
+  const spoofedHostResponse = await requestWithHost(
+    origin,
+    "/en/unknown",
+    "127.0.0.1:9",
+  );
+  if (
+    spoofedHostResponse.status !== 404 ||
+    !spoofedHostResponse.body.includes("This page was not found")
+  ) {
+    throw new Error(
+      `Untrusted Host changed fallback routing: received ${spoofedHostResponse.status}.\n${output}`,
+    );
   }
   await new Promise((resolve) => setTimeout(resolve, 100));
   if (output.includes("NoFallbackError")) {

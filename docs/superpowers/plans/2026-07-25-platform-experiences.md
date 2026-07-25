@@ -487,9 +487,15 @@ export default async function LocaleLayout({
 `app/(landing)/layout.tsx` imports `../globals.css` and returns `<RootDocument lang="zh-CN">{children}</RootDocument>`. Move the existing Landing, design-system, error, and loading files into that group without changing their public URLs. Enable `experimental: { globalNotFound: true }` in `next.config.ts`. `app/global-not-found.tsx` imports `./globals.css`, returns a complete `RootDocument`, renders the existing Not Found copy, and links to `/`.
 
 Do not disable dynamic-parameter fallback on the locale layout or its detail
-routes. Supported-locale misses must reach `app/[locale]/not-found.tsx`;
-unsupported locales remain guarded by `parseSiteLocale()` and fall through to
-the global Not Found document. This is governed by ADR-011.
+routes. ADR-011 governs the production HTTP contract: validated public detail
+URLs are derived during configuration, Proxy rewrites supported-locale misses
+with status 404 to a static localized fallback, and unsupported locales use the
+static global fallback. Rewrites carry a build-private token that is stable
+across instances, accepted only on the three exact internal paths, and target a
+server-configured, validated loopback origin. Their second Proxy pass preserves
+status 404 without trusting the client `Host`, while direct fallback URLs
+remain private. `app/[locale]/not-found.tsx` and
+`app/global-not-found.tsx` remain defense in depth.
 
 - [ ] **Step 7: Update the root-document unit test**
 

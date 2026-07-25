@@ -28,12 +28,32 @@ for (const [path, title] of publicPages) {
 
 for (const path of [
   "/zh/engineering/draft-validation-notes",
-  "/fr/engineering/validated-content-graph",
   "/en/products/unknown-product",
 ]) {
   test(`${path} is not public`, async ({ page }) => {
     const response = await page.goto(path);
     expect(response?.status()).toBe(404);
+  });
+}
+
+for (const path of [
+  "/fr",
+  "/fr/unknown",
+  "/fr/engineering/validated-content-graph",
+  "/locale-fallback/en",
+  "/global-fallback",
+]) {
+  test(`${path} uses the global Not Found document`, async ({ page }) => {
+    const response = await page.goto(path);
+    expect(response?.status()).toBe(404);
+    await expect(page.locator("html")).toHaveAttribute("lang", "zh-CN");
+    await expect(
+      page.getByRole("heading", { name: "没有找到这个页面" }),
+    ).toBeVisible();
+    await expect(page.getByRole("link", { name: "返回首页" })).toHaveAttribute(
+      "href",
+      "/",
+    );
   });
 }
 

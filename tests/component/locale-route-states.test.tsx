@@ -1,26 +1,15 @@
-import { render, screen } from "@testing-library/react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it } from "vitest";
 import { LocaleNotFound } from "@/components/states/LocaleRouteState";
 
-const useParams = vi.fn();
-
-vi.mock("next/navigation", () => ({
-  useParams: () => useParams(),
-}));
-
 describe("localized route states", () => {
-  beforeEach(() => {
-    useParams.mockReturnValue({ locale: "en" });
-  });
+  it.each([
+    ["zh", "/zh", "返回中文首页"],
+    ["en", "/en", "Return to English Home"],
+  ] as const)("server-renders the %s recovery", (locale, href, action) => {
+    const markup = renderToStaticMarkup(<LocaleNotFound locale={locale} />);
 
-  it("keeps Not Found recovery in the current locale", () => {
-    render(<LocaleNotFound />);
-
-    expect(
-      screen.getByRole("heading", { name: "This page was not found" }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("link", { name: "Return to English Home" }),
-    ).toHaveAttribute("href", "/en");
+    expect(markup).toContain(`href="${href}"`);
+    expect(markup).toContain(action);
   });
 });
