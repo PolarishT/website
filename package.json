@@ -19,6 +19,7 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "audit": "pnpm audit --prod",
+    "evidence:phase2": "node scripts/capture-phase-2-evidence.mjs",
     "check": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm test && pnpm test:e2e && pnpm build && pnpm run audit"
   },
   "dependencies": {

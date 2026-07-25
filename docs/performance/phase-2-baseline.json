@@ -1,0 +1,18 @@
+{
+  "capturedAt": "2026-07-25T05:22:13.002Z",
+  "environment": {
+    "runtime": "v24.18.0",
+    "browser": "149.0.7827.55",
+    "url": "http://127.0.0.1:3102",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    }
+  },
+  "estimates": {
+    "lcpMilliseconds": 20,
+    "cls": 0,
+    "tbtMilliseconds": 0
+  },
+  "note": "Local production Chrome baseline; record only, not a score gate."
+}
