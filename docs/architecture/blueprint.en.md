@@ -187,6 +187,10 @@ A Product describes evolving software and adds demo URLs, architecture, versions
 
 - Server Components are the default; Client Components are used only for interaction, browser APIs, or client state.
 - Next.js official image, font, metadata, error, and loading capabilities are the defaults.
+- Locale routing, prerendering, and 404 fallback follow
+  [ADR-011](../adr/011-locale-routing-and-fallbacks.en.md): public pages are
+  prerendered, while missing paths under a supported locale retain localized
+  recovery.
 - Content initially remains version-controlled; schema and MDX implementation belong to Phase 3.
 - The repository remains a single application; migration triggers are defined by [ADR-003](../adr/003-repository-evolution-strategy.en.md).
 

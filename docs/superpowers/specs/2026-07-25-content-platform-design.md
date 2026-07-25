@@ -252,7 +252,8 @@ Phase 3 增加：
 行为要求：
 
 - `generateStaticParams()` 只返回公开内容的中英文组合。
-- `dynamicParams = false`。
+- 保持动态参数回退开启，使受支持 locale 下的未知路径能够进入本地化
+  `not-found` 边界；公开内容仍由 `generateStaticParams()` 预渲染。
 - 未知 locale、未知 slug 和 draft URL 返回 404。
 - 内容正文通过 `@next/mdx` 作为 Server Component 渲染。
 - 中文内容区域使用 `lang="zh-CN"`，英文内容区域使用 `lang="en"`。

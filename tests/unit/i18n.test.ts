@@ -31,6 +31,13 @@ describe("locale routing", () => {
         "zh",
       ),
     ).toBe("/zh/products/bilingual-content-platform");
+    expect(
+      switchLocaleHref(
+        "/zh/engineering",
+        new URLSearchParams("tag=architecture&stage=active"),
+        "en",
+      ),
+    ).toBe("/en/engineering?tag=architecture");
   });
 
   it("falls back to target Home for unsupported paths", () => {

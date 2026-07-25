@@ -185,6 +185,9 @@ Product 描述持续演进的软件产品，扩展演示地址、架构、版本
 
 - 默认使用 Server Components；只有交互、浏览器 API 或客户端状态需要时使用客户端组件。
 - 默认使用 Next.js 官方图片、字体、metadata、错误和加载边界。
+- Locale 路由、预渲染与 404 回退遵守
+  [ADR-011](../adr/011-locale-routing-and-fallbacks.md)，公开页面预渲染，但受支持
+  locale 的缺失路径必须保留本地化恢复体验。
 - 内容初期保存在版本控制中，具体 schema 与 MDX 实现属于 Phase 3。
 - 当前保持单应用仓库；迁移条件由 [ADR-003](../adr/003-repository-evolution-strategy.md) 定义。
 

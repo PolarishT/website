@@ -463,8 +463,6 @@ import { RootDocument } from "@/components/shell/RootDocument";
 import { parseSiteLocale, siteLocales, toHtmlLang } from "@/lib/i18n";
 import "../globals.css";
 
-export const dynamicParams = false;
-
 export function generateStaticParams() {
   return siteLocales.map((locale) => ({ locale }));
 }
@@ -487,6 +485,11 @@ export default async function LocaleLayout({
 ```
 
 `app/(landing)/layout.tsx` imports `../globals.css` and returns `<RootDocument lang="zh-CN">{children}</RootDocument>`. Move the existing Landing, design-system, error, and loading files into that group without changing their public URLs. Enable `experimental: { globalNotFound: true }` in `next.config.ts`. `app/global-not-found.tsx` imports `./globals.css`, returns a complete `RootDocument`, renders the existing Not Found copy, and links to `/`.
+
+Do not disable dynamic-parameter fallback on the locale layout or its detail
+routes. Supported-locale misses must reach `app/[locale]/not-found.tsx`;
+unsupported locales remain guarded by `parseSiteLocale()` and fall through to
+the global Not Found document. This is governed by ADR-011.
 
 - [ ] **Step 7: Update the root-document unit test**
 

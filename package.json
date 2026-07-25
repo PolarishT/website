@@ -20,9 +20,10 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
+    "test:production-404": "node scripts/check-production-404.mjs",
     "audit": "pnpm audit --prod",
     "evidence:phase2": "node scripts/capture-phase-2-evidence.mjs",
-    "check": "pnpm content:check && pnpm lint && pnpm format:check && pnpm typecheck && pnpm test && pnpm test:e2e && pnpm build && pnpm run audit"
+    "check": "pnpm content:check && pnpm lint && pnpm format:check && pnpm typecheck && pnpm test && pnpm test:e2e && pnpm build && pnpm test:production-404 && pnpm run audit"
   },
   "dependencies": {
     "@mdx-js/loader": "3.1.1",

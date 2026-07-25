@@ -37,6 +37,20 @@ for (const path of [
   });
 }
 
+for (const path of ["/en/unknown", "/en/engineering/not-a-real-slug"]) {
+  test(`${path} keeps the English locale when missing`, async ({ page }) => {
+    const response = await page.goto(path);
+    expect(response?.status()).toBe(404);
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    await expect(
+      page.getByRole("heading", { name: "This page was not found" }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("link", { name: "Return to English Home" }),
+    ).toHaveAttribute("href", "/en");
+  });
+}
+
 for (const viewport of [
   { name: "mobile", width: 390, height: 844 },
   { name: "desktop", width: 1440, height: 1000 },

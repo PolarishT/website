@@ -37,3 +37,4 @@ An Architecture Decision Record (ADR) captures a decision that affects platform 
 | [ADR-008](./008-design-token-first.en.md) | Design Token First | Accepted | 2026-07-24 |
 | [ADR-009](./009-responsive-and-accessible-by-default.en.md) | Responsive and Accessible by Default | Accepted | 2026-07-24 |
 | [ADR-010](./010-layout-system.en.md) | Layout System | Accepted | 2026-07-24 |
+| [ADR-011](./011-locale-routing-and-fallbacks.en.md) | Locale Routing and Fallbacks | Accepted | 2026-07-25 |

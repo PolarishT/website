@@ -12,8 +12,6 @@ import {
   parseContentLocale,
 } from "@/lib/content";
 
-export const dynamicParams = false;
-
 type RouteProps = {
   params: Promise<{ locale: string; slug: string }>;
 };

@@ -4,6 +4,7 @@ import { LanguageSwitcher } from "@/components/shell/LanguageSwitcher";
 import { MobileMenu } from "@/components/shell/MobileMenu";
 import { SiteFooter } from "@/components/shell/SiteFooter";
 import { SiteHeader } from "@/components/shell/SiteHeader";
+import { siteCopy } from "@/lib/i18n";
 import { getSiteNavigation } from "@/lib/site-navigation";
 
 const navigationMocks = vi.hoisted(() => ({
@@ -50,15 +51,34 @@ describe("application shell", () => {
   });
 
   it("switches locale while preserving the current listing and filter", () => {
-    render(<LanguageSwitcher locale="zh" />);
+    render(
+      <LanguageSwitcher
+        locale="zh"
+        targetLabel={siteCopy.zh.language.targetLabel}
+      />,
+    );
 
-    expect(
-      screen.getByRole("link", { name: "Switch to English" }),
-    ).toHaveAttribute("href", "/en/engineering?tag=architecture");
+    const switcher = screen.getByRole("link", {
+      name: "Switch to English",
+    });
+    expect(switcher).toHaveAttribute(
+      "href",
+      "/en/engineering?tag=architecture",
+    );
+    expect(switcher).toHaveAttribute("lang", "en");
   });
 
   it("closes the English mobile menu on Escape and restores trigger focus", () => {
-    render(<MobileMenu locale="en" items={getSiteNavigation("en")} />);
+    render(
+      <MobileMenu
+        items={getSiteNavigation("en")}
+        labels={{
+          ...siteCopy.en.navigation,
+          openText: "Menu",
+          closeText: "Close",
+        }}
+      />,
+    );
 
     const trigger = screen.getByRole("button", { name: "Open navigation" });
     fireEvent.click(trigger);
@@ -78,7 +98,16 @@ describe("application shell", () => {
   });
 
   it("closes the Chinese mobile menu on a second click or navigation selection", () => {
-    render(<MobileMenu locale="zh" items={getSiteNavigation("zh")} />);
+    render(
+      <MobileMenu
+        items={getSiteNavigation("zh")}
+        labels={{
+          ...siteCopy.zh.navigation,
+          openText: "菜单",
+          closeText: "关闭",
+        }}
+      />,
+    );
 
     const trigger = screen.getByRole("button", { name: "打开导航" });
     fireEvent.click(trigger);

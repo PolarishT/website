@@ -252,7 +252,9 @@ Phase 3 adds:
 Requirements:
 
 - `generateStaticParams()` returns only the Chinese and English combinations for public content.
-- `dynamicParams = false`.
+- Dynamic-param fallback remains enabled so unknown paths under a supported
+  locale can reach the localized `not-found` boundary; public content remains
+  prerendered through `generateStaticParams()`.
 - Unknown locales, unknown slugs, and draft URLs return 404.
 - `@next/mdx` renders the content body as a Server Component.
 - Chinese content regions use `lang="zh-CN"`; English regions use `lang="en"`.

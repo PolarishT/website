@@ -37,3 +37,4 @@ Architecture Decision Record（ADR）记录影响平台结构、边界、质量�
 | [ADR-008](./008-design-token-first.md) | Design Token First | Accepted | 2026-07-24 |
 | [ADR-009](./009-responsive-and-accessible-by-default.md) | 默认响应式与可访问 | Accepted | 2026-07-24 |
 | [ADR-010](./010-layout-system.md) | 布局系统 | Accepted | 2026-07-24 |
+| [ADR-011](./011-locale-routing-and-fallbacks.md) | Locale 路由与回退 | Accepted | 2026-07-25 |

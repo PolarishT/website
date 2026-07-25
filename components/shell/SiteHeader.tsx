@@ -50,9 +50,19 @@ export function SiteHeader({ locale }: { locale: SiteLocale }) {
                 />
               }
             >
-              <LanguageSwitcher locale={locale} />
+              <LanguageSwitcher
+                locale={locale}
+                targetLabel={copy.language.targetLabel}
+              />
             </Suspense>
-            <MobileMenu locale={locale} items={navigation} />
+            <MobileMenu
+              items={navigation}
+              labels={{
+                ...copy.navigation,
+                openText: locale === "zh" ? "菜单" : "Menu",
+                closeText: locale === "zh" ? "关闭" : "Close",
+              }}
+            />
           </div>
         </div>
       </Container>

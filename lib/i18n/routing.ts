@@ -25,11 +25,15 @@ export function switchLocaleHref(
 
   const suffix = match[1] ?? "";
   const target = `${localeHome(targetLocale)}${suffix}`;
-  const isListing = /^\/(engineering|research|products)$/.test(suffix);
-  if (!isListing) return target;
+  const listing = suffix.match(/^\/(engineering|research|products)$/)?.[1];
+  if (!listing) return target;
 
   const next = new URLSearchParams();
-  for (const key of ["tag", "stage"] as const) {
+  const allowedKeys =
+    listing === "engineering"
+      ? (["tag"] as const)
+      : (["tag", "stage"] as const);
+  for (const key of allowedKeys) {
     const value = searchParams.get(key);
     if (value) next.set(key, value);
   }
