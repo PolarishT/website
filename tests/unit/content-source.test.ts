@@ -80,6 +80,7 @@ describe("localized MDX source", () => {
       "external image srcSet",
       `${valid}\n<img src="/images/local.png" srcSet="http://example.com/image.png 2x" />\n`,
     ],
+    ["bare image srcSet", `${valid}\n<img src="/images/local.png" srcSet />\n`],
     [
       "non-local reference image",
       `${valid}\n![bad][external]\n\n[external]: https://example.com/image.png\n`,
@@ -92,6 +93,7 @@ describe("localized MDX source", () => {
       "link ping attribute",
       `${valid}\n<a href="/safe" ping="https://example.com/track">bad</a>\n`,
     ],
+    ["bare link title", `${valid}\n<a href="/safe" title>bad</a>\n`],
     [
       "table background attribute",
       `${valid}\n<table background="https://example.com/image.png"><tbody><tr><td>x</td></tr></tbody></table>\n`,
@@ -153,6 +155,21 @@ describe("localized MDX source", () => {
     const result = await parseLocaleSource(await sourceFile(source), "en");
     expect(result.issues).toEqual([]);
     expect(result.source?.locale).toBe("en");
+  });
+
+  it.each([
+    [
+      "link",
+      `${valid}\n[safe][target]\n\n[target]: /safe\n[target]: http://example.com\n`,
+    ],
+    [
+      "image",
+      `${valid}\n![safe][target]\n\n[target]: /images/safe.png\n[target]: https://example.com/image.png\n`,
+    ],
+  ])("keeps the safe first duplicate %s definition", async (_, source) => {
+    const result = await parseLocaleSource(await sourceFile(source), "en");
+    expect(result.issues).toEqual([]);
+    expect(result.source).toBeDefined();
   });
 
   it("reports invalid frontmatter without throwing", async () => {

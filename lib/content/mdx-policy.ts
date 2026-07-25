@@ -52,6 +52,10 @@ const allowedAttributesByElement = new Map<string, ReadonlySet<string>>([
   ["ul", noAttributes],
 ]);
 const safeElements = new Set(allowedAttributesByElement.keys());
+const booleanAttributesByElement = new Map<string, ReadonlySet<string>>([
+  ["details", new Set(["open"])],
+  ["ol", new Set(["reversed"])],
+]);
 const forbiddenElements = new Set(["script", "style", "iframe"]);
 const forbiddenAttributes = new Set([
   "classname",
@@ -182,6 +186,15 @@ export async function validateMdxSource(
                     ?.has(normalizedAttributeName)
                 ) {
                   issue(`MDX attribute is not allowed: ${attributeName}`);
+                } else if (
+                  attribute.value === null &&
+                  !booleanAttributesByElement
+                    .get(name)
+                    ?.has(normalizedAttributeName)
+                ) {
+                  issue(
+                    `MDX attribute requires a string value: ${attributeName}`,
+                  );
                 }
                 if (
                   name === "a" &&
