@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 vi.mock("next/font/google", () => ({
   Geist: () => ({ variable: "--font-geist-sans" }),
   Geist_Mono: () => ({ variable: "--font-geist-mono" }),
+  Newsreader: () => ({ variable: "--font-newsreader" }),
 }));
 
 vi.mock("@vercel/analytics/next", () => ({
@@ -31,5 +32,15 @@ describe("RootLayout", () => {
     expect(markup.indexOf("page-content")).toBeLessThan(
       markup.indexOf('data-testid="analytics"'),
     );
+  });
+
+  it("adds the Newsreader font variable to the document root", () => {
+    const markup = renderToStaticMarkup(
+      <RootLayout>
+        <main>page-content</main>
+      </RootLayout>,
+    );
+
+    expect(markup).toContain("--font-newsreader");
   });
 });

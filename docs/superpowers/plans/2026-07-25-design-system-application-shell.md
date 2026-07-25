@@ -74,15 +74,17 @@
 - Create: `components/ui/StatusPanel.tsx`
 - Create: `tests/component/ui-primitives.test.tsx`
 - Modify: `app/globals.css`
+- Modify: `app/layout.tsx`
+- Modify: `tests/unit/layout.test.tsx`
 - Modify: `docs/roadmap/implementation-roadmap.md`
 - Modify: `docs/roadmap/implementation-roadmap.en.md`
 
 **Interfaces:**
 
-- Consumes: Tailwind CSS 4 import、Geist 字体变量、已批准的明暗色与 motion 值。
+- Consumes: Tailwind CSS 4 import、Geist 与 Newsreader 字体变量、已批准的明暗色与 motion 值。
 - Produces: `Container(props)`, `ButtonLink({ href, variant, disabled })`, `Surface({ as, shadow })`, `StatusPanel({ kind, eyebrow, title, description, actions })`，供全部后续任务使用。
 
-- [ ] **Step 1: Write the failing primitive tests**
+- [ ] **Step 1: Write the failing primitive and font tests**
 
 创建 `tests/component/ui-primitives.test.tsx`：
 
@@ -157,15 +159,23 @@ describe("UI primitives", () => {
 });
 ```
 
+在 `tests/unit/layout.test.tsx` 的 `next/font/google` mock 中加入：
+
+```tsx
+Newsreader: () => ({ variable: "--font-newsreader" }),
+```
+
+并增加对 `RootLayout` 静态标记的断言，确认其包含 `--font-newsreader`。
+
 - [ ] **Step 2: Run the primitive tests to verify RED**
 
 Run:
 
 ```bash
-pnpm test -- tests/component/ui-primitives.test.tsx
+pnpm test -- tests/component/ui-primitives.test.tsx tests/unit/layout.test.tsx
 ```
 
-Expected: FAIL because `@/components/ui/*` modules do not exist.
+Expected: FAIL because `@/components/ui/*` modules do not exist and `RootLayout` has not yet loaded Newsreader.
 
 - [ ] **Step 3: Implement the four UI primitives**
 
@@ -323,7 +333,21 @@ export function StatusPanel({
 }
 ```
 
-- [ ] **Step 4: Replace the global visual foundation**
+- [ ] **Step 4: Load Newsreader in the pre-shell RootLayout**
+
+在 `app/layout.tsx` 中从 `next/font/google` 导入 `Newsreader`，并创建：
+
+```tsx
+const newsreader = Newsreader({
+  variable: "--font-newsreader",
+  subsets: ["latin"],
+  display: "swap",
+});
+```
+
+将 `newsreader.variable` 加到现有 `<html>` 的 `className`，保留当前 pre-shell 布局结构。
+
+- [ ] **Step 5: Replace the global visual foundation**
 
 将 `app/globals.css` 完整替换为：
 
@@ -554,7 +578,7 @@ body {
 }
 ```
 
-- [ ] **Step 5: Mark Phase 2 active in both Roadmaps**
+- [ ] **Step 6: Mark Phase 2 active in both Roadmaps**
 
 在中文 Roadmap 的 Phase 2 下将：
 
@@ -580,13 +604,13 @@ body {
 **Status:** In progress
 ```
 
-- [ ] **Step 6: Verify GREEN and the token boundary**
+- [ ] **Step 7: Verify GREEN and the token boundary**
 
 Run:
 
 ```bash
-pnpm exec prettier --write app/globals.css components/ui tests/component/ui-primitives.test.tsx
-pnpm test -- tests/component/ui-primitives.test.tsx
+pnpm exec prettier --write app/globals.css app/layout.tsx components/ui tests/component/ui-primitives.test.tsx tests/unit/layout.test.tsx
+pnpm test -- tests/component/ui-primitives.test.tsx tests/unit/layout.test.tsx
 pnpm lint
 pnpm typecheck
 rg -n '#[0-9a-fA-F]{3,8}' components/ui --glob '*.tsx'
@@ -595,13 +619,13 @@ git diff --check
 
 Expected:
 
-- Primitive tests、lint、typecheck、diff check exit 0。
+- Primitive and layout tests、lint、typecheck、diff check exit 0。
 - Hex scan has no output in the new UI primitives. The starter page is replaced in Task 4, where the scan expands to all application TSX.
 
-- [ ] **Step 7: Commit the visual foundation**
+- [ ] **Step 8: Commit the visual foundation**
 
 ```bash
-git add app/globals.css components/ui tests/component/ui-primitives.test.tsx docs/roadmap/implementation-roadmap.md docs/roadmap/implementation-roadmap.en.md
+git add app/globals.css app/layout.tsx components/ui tests/component/ui-primitives.test.tsx tests/unit/layout.test.tsx docs/roadmap/implementation-roadmap.md docs/roadmap/implementation-roadmap.en.md
 git diff --cached --check
 git commit -m "feat: establish design tokens and ui primitives"
 ```
@@ -956,7 +980,7 @@ Run:
 pnpm test -- tests/unit/layout.test.tsx
 ```
 
-Expected: FAIL because RootLayout does not yet render the approved shell or Newsreader variable.
+Expected: FAIL because RootLayout does not yet render the approved shell contract.
 
 - [ ] **Step 7: Integrate fonts and the shell in RootLayout**
 
