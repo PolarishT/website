@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { ContentDetail } from "@/components/content/ContentDetail";
+import { JsonLd } from "@/components/content/JsonLd";
 
 const entry = {
   kind: "article" as const,
@@ -49,5 +50,16 @@ describe("ContentDetail", () => {
     expect(
       screen.getByRole("link", { name: "Related research" }),
     ).toHaveAttribute("href", "/en/research/example");
+  });
+
+  it("neutralizes script-breaking characters in JSON-LD", () => {
+    const { container } = render(
+      <JsonLd data={{ name: "</script><script>alert(1)</script>" }} />,
+    );
+    const script = container.querySelector("script");
+    expect(script).toHaveAttribute("type", "application/ld+json");
+    expect(script?.innerHTML).toBe(
+      '{"name":"\\u003c/script>\\u003cscript>alert(1)\\u003c/script>"}',
+    );
   });
 });

@@ -15,6 +15,12 @@ export {
   localizeEntry,
 } from "./queries";
 export {
+  buildContentMetadata,
+  buildSitemapEntries,
+  buildStructuredData,
+} from "./seo";
+export { getSiteUrl } from "./site-url";
+export {
   contentKinds,
   contentLocales,
   publicationStatuses,

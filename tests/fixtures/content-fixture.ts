@@ -1,6 +1,13 @@
 import { mkdir, mkdtemp, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
+import type { ArticleMeta } from "@/features/engineering";
+import { localizeEntry } from "@/lib/content/queries";
+import type {
+  ContentLocale,
+  ContentRepository,
+  ParsedContentEntry,
+} from "@/lib/content/types";
 
 export type FixtureEntry = {
   directory: "articles" | "research" | "products";
@@ -164,4 +171,95 @@ export function createValidCycleEntries(): FixtureEntry[] {
       },
     },
   ];
+}
+
+const localeSource = (locale: ContentLocale) => ({
+  locale,
+  file: `${locale}.mdx`,
+  frontmatter: {
+    title:
+      locale === "zh"
+        ? "构建可校验的内容关系图"
+        : "Building a Validated Content Graph",
+    description: locale === "zh" ? "示例摘要" : "Example summary",
+    seo: {
+      title: locale === "zh" ? "内容关系图" : "Content graph",
+      description: locale === "zh" ? "搜索摘要" : "Search summary",
+    },
+  },
+  body: locale === "zh" ? "## 正文" : "## Body",
+});
+
+const articleEntry: ParsedContentEntry<ArticleMeta> = {
+  kind: "article",
+  directory: "content/articles/validated-content-graph",
+  metaFile: "content/articles/validated-content-graph/meta.json",
+  meta: {
+    schemaVersion: 1,
+    id: "article:validated-content-graph",
+    slug: "validated-content-graph",
+    status: "published",
+    createdAt: "2026-07-25",
+    updatedAt: "2026-07-25",
+    tags: ["content-platform"],
+    relatedIds: [],
+    category: "architecture",
+    readingMinutes: 8,
+    technologies: ["TypeScript"],
+    technicalContext: { zh: "示例。", en: "Example." },
+  },
+  sources: { zh: localeSource("zh"), en: localeSource("en") },
+};
+
+function baseEntry(
+  kind: "research" | "product" | "article",
+  id: string,
+  slug: string,
+  status: "published" | "draft",
+): ParsedContentEntry {
+  return {
+    kind,
+    directory: `content/${kind}/${slug}`,
+    metaFile: `content/${kind}/${slug}/meta.json`,
+    meta: {
+      schemaVersion: 1,
+      id,
+      slug,
+      status,
+      createdAt: "2026-07-25",
+      updatedAt: "2026-07-25",
+      tags: ["content-platform"],
+      relatedIds: [],
+    },
+    sources: { zh: localeSource("zh"), en: localeSource("en") },
+  };
+}
+
+export function validRepository(): ContentRepository {
+  const publicEntries: ParsedContentEntry[] = [
+    articleEntry,
+    baseEntry("research", "research:example", "example", "published"),
+    baseEntry("product", "product:example", "example", "published"),
+  ];
+  const draft = baseEntry(
+    "article",
+    "article:draft-validation-notes",
+    "draft-validation-notes",
+    "draft",
+  );
+  const all = [...publicEntries, draft];
+  return {
+    all,
+    publicEntries,
+    byId: new Map(all.map((entry) => [entry.meta.id, entry])),
+    tags: new Map([
+      ["content-platform", { zh: "内容平台", en: "Content platform" }],
+    ]),
+  };
+}
+
+export function localizedArticle(locale: ContentLocale) {
+  return localizeEntry(articleEntry, locale) as ReturnType<
+    typeof localizeEntry
+  > & { meta: ArticleMeta };
 }

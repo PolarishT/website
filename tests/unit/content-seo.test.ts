@@ -1,0 +1,65 @@
+import { describe, expect, it } from "vitest";
+import {
+  buildContentMetadata,
+  buildSitemapEntries,
+  buildStructuredData,
+} from "@/lib/content/seo";
+import { getSiteUrl } from "@/lib/content/site-url";
+import {
+  localizedArticle,
+  validRepository,
+} from "@/tests/fixtures/content-fixture";
+
+describe("content SEO", () => {
+  it("defaults locally and requires HTTPS on Vercel production", () => {
+    expect(getSiteUrl({}).href).toBe("http://localhost:3000/");
+    expect(() =>
+      getSiteUrl({
+        VERCEL_ENV: "production",
+        NEXT_PUBLIC_SITE_URL: "http://example.com",
+      }),
+    ).toThrow("SITE_URL_INVALID");
+    expect(
+      getSiteUrl({
+        VERCEL_ENV: "production",
+        NEXT_PUBLIC_SITE_URL: "https://example.com",
+      }).href,
+    ).toBe("https://example.com/");
+  });
+
+  it("builds locale-specific canonical and bidirectional alternates", () => {
+    const metadata = buildContentMetadata(
+      localizedArticle("en"),
+      new URL("https://example.com"),
+    );
+    expect(metadata.alternates?.canonical).toBe(
+      "https://example.com/en/engineering/validated-content-graph",
+    );
+    expect(metadata.alternates?.languages).toEqual({
+      "zh-CN": "https://example.com/zh/engineering/validated-content-graph",
+      en: "https://example.com/en/engineering/validated-content-graph",
+      "x-default": "https://example.com/zh/engineering/validated-content-graph",
+    });
+  });
+
+  it("emits two sitemap URLs per public entry and no draft", () => {
+    const entries = buildSitemapEntries(
+      validRepository(),
+      new URL("https://example.com"),
+    );
+    expect(entries).toHaveLength(6);
+    expect(
+      entries.some((entry) => entry.url.includes("draft-validation-notes")),
+    ).toBe(false);
+  });
+
+  it("maps content kinds without inventing commercial fields", () => {
+    const json = buildStructuredData(
+      localizedArticle("zh"),
+      new URL("https://example.com"),
+    );
+    expect(json["@type"]).toBe("TechArticle");
+    expect(json).not.toHaveProperty("aggregateRating");
+    expect(json).not.toHaveProperty("offers");
+  });
+});

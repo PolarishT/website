@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { SiteFooter } from "@/components/shell/SiteFooter";
 import { SiteHeader } from "@/components/shell/SiteHeader";
 import { SkipLink } from "@/components/shell/SkipLink";
+import { getSiteUrl } from "@/lib/content";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -23,6 +24,7 @@ const newsreader = Newsreader({
 });
 
 export const metadata: Metadata = {
+  metadataBase: getSiteUrl(),
   title: "Polaris｜工程、研究与产品",
   description: "Polaris 的个人技术平台，记录工程实践、研究探索与产品构建。",
 };

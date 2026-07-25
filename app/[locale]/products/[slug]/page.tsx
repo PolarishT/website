@@ -1,9 +1,13 @@
 import { notFound } from "next/navigation";
 import { ContentDetail } from "@/components/content/ContentDetail";
+import { JsonLd } from "@/components/content/JsonLd";
 import { getProductBySlug, loadProductBody } from "@/features/products";
 import {
+  buildContentMetadata,
+  buildStructuredData,
   getProjectContentRepository,
   getRelatedContent,
+  getSiteUrl,
   getStaticContentParams,
   parseContentLocale,
 } from "@/lib/content";
@@ -18,6 +22,16 @@ export async function generateStaticParams() {
     .map(({ locale, slug }) => ({ locale, slug }));
 }
 
+export async function generateMetadata({ params }: RouteProps) {
+  const { locale: localeParam, slug } = await params;
+  const locale = parseContentLocale(localeParam);
+  if (!locale) notFound();
+  const repository = await getProjectContentRepository();
+  const entry = getProductBySlug(repository, slug, locale);
+  if (!entry) notFound();
+  return buildContentMetadata(entry, getSiteUrl());
+}
+
 export default async function ProductDetail({ params }: RouteProps) {
   const { locale: localeParam, slug } = await params;
   const locale = parseContentLocale(localeParam);
@@ -29,5 +43,10 @@ export default async function ProductDetail({ params }: RouteProps) {
     loadProductBody(slug, locale),
     Promise.resolve(getRelatedContent(repository, entry.meta.id, locale)),
   ]);
-  return <ContentDetail entry={entry} related={related} Body={Body} />;
+  return (
+    <>
+      <JsonLd data={buildStructuredData(entry, getSiteUrl())} />
+      <ContentDetail entry={entry} related={related} Body={Body} />
+    </>
+  );
 }
