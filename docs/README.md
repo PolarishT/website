@@ -16,6 +16,7 @@ Blueprint 与 ADR 解释“为什么”，Engineering Handbook 规定“必须�
 - [架构决策记录](./adr/README.md)
 - [工程手册](./engineering/handbook.md)
 - [依赖维护流程](./engineering/dependency-maintenance.md)
+- [内容作者指南](./content/authoring-guide.md)
 - [实施路线图](./roadmap/implementation-roadmap.md)
 
 ## 当前状态

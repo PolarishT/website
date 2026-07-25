@@ -16,6 +16,7 @@ The Blueprint and ADRs explain “why,” the Engineering Handbook defines “ho
 - [Architecture Decision Records](./adr/README.en.md)
 - [Engineering Handbook](./engineering/handbook.en.md)
 - [Dependency Maintenance Process](./engineering/dependency-maintenance.en.md)
+- [Content Authoring Guide](./content/authoring-guide.en.md)
 - [Implementation Roadmap](./roadmap/implementation-roadmap.en.md)
 
 ## Current Status

@@ -153,7 +153,9 @@ Establish a unified visual language, responsive layout, and accessible shell for
 
 ## Phase 3 — Content Platform
 
-**Status:** Not started
+**Status:** Complete
+
+**Completion note:** Delivered the bilingual MDX pipeline, schema and global validation, stable-ID relations, draft isolation, SEO, sitemap, JSON-LD, bilingual examples for all three domains, automated tests, and Chinese and English author guides.
 
 ### Goal
 

@@ -153,7 +153,9 @@ pnpm audit --prod
 
 ## Phase 3 — Content Platform
 
-**状态：** Not started
+**状态：** Complete
+
+**完成说明：** 已交付双语 MDX 管线、schema 与全局校验、稳定 ID 关联、草稿隔离、SEO、sitemap 与 JSON-LD、三类双语示例、自动化测试和中英文作者指南。
 
 ### 目标
 

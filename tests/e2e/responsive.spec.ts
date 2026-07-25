@@ -14,7 +14,16 @@ for (const viewport of [
       height: viewport.height,
     });
 
-    for (const path of ["/", "/design-system"]) {
+    for (const path of [
+      "/",
+      "/design-system",
+      "/zh/engineering/validated-content-graph",
+      "/en/engineering/validated-content-graph",
+      "/zh/research/retrieval-quality-evaluation",
+      "/en/research/retrieval-quality-evaluation",
+      "/zh/products/bilingual-content-platform",
+      "/en/products/bilingual-content-platform",
+    ]) {
       await page.goto(path);
       const sizes = await page.evaluate(() => ({
         clientWidth: document.documentElement.clientWidth,
