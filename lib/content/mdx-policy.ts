@@ -2,42 +2,56 @@ import { compile } from "@mdx-js/mdx";
 import { visit } from "unist-util-visit";
 import type { ContentIssue } from "./errors";
 
-const safeElements = new Set([
-  "a",
-  "blockquote",
-  "br",
-  "code",
-  "details",
-  "div",
-  "em",
-  "figcaption",
-  "figure",
-  "h1",
-  "h2",
-  "h3",
-  "h4",
-  "hr",
-  "img",
-  "kbd",
-  "li",
-  "mark",
-  "ol",
-  "p",
-  "pre",
-  "section",
-  "span",
-  "strong",
-  "sub",
-  "summary",
-  "sup",
-  "table",
-  "tbody",
-  "td",
-  "th",
-  "thead",
-  "tr",
-  "ul",
+const noAttributes = new Set<string>();
+const allowedAttributesByElement = new Map<string, ReadonlySet<string>>([
+  ["a", new Set(["href", "title"])],
+  ["blockquote", noAttributes],
+  ["br", noAttributes],
+  ["code", noAttributes],
+  ["details", new Set(["open"])],
+  ["div", noAttributes],
+  ["em", noAttributes],
+  ["figcaption", noAttributes],
+  ["figure", noAttributes],
+  ["h1", noAttributes],
+  ["h2", noAttributes],
+  ["h3", noAttributes],
+  ["h4", noAttributes],
+  ["hr", noAttributes],
+  [
+    "img",
+    new Set([
+      "alt",
+      "decoding",
+      "height",
+      "loading",
+      "src",
+      "srcset",
+      "title",
+      "width",
+    ]),
+  ],
+  ["kbd", noAttributes],
+  ["li", new Set(["value"])],
+  ["mark", noAttributes],
+  ["ol", new Set(["reversed", "start", "type"])],
+  ["p", noAttributes],
+  ["pre", noAttributes],
+  ["section", noAttributes],
+  ["span", noAttributes],
+  ["strong", noAttributes],
+  ["sub", noAttributes],
+  ["summary", noAttributes],
+  ["sup", noAttributes],
+  ["table", noAttributes],
+  ["tbody", noAttributes],
+  ["td", new Set(["colspan", "headers", "rowspan"])],
+  ["th", new Set(["abbr", "colspan", "headers", "rowspan", "scope"])],
+  ["thead", noAttributes],
+  ["tr", noAttributes],
+  ["ul", noAttributes],
 ]);
+const safeElements = new Set(allowedAttributesByElement.keys());
 const forbiddenElements = new Set(["script", "style", "iframe"]);
 const forbiddenAttributes = new Set([
   "classname",
@@ -86,10 +100,10 @@ export async function validateMdxSource(
             tree,
             "definition",
             (node: { identifier?: unknown; url?: unknown }) => {
-              definitions.set(
-                String(node.identifier ?? ""),
-                String(node.url ?? ""),
-              );
+              const identifier = String(node.identifier ?? "");
+              if (!definitions.has(identifier)) {
+                definitions.set(identifier, String(node.url ?? ""));
+              }
             },
           );
 
@@ -152,15 +166,22 @@ export async function validateMdxSource(
                 const normalizedAttributeName = attributeName.toLowerCase();
                 const attributeValue =
                   typeof attribute.value === "string" ? attribute.value : "";
-                if (
+                const isForbiddenAttribute =
                   attributeType === "mdxJsxExpressionAttribute" ||
                   normalizedAttributeName.startsWith("on") ||
                   forbiddenAttributes.has(normalizedAttributeName) ||
-                  typeof attribute.value === "object"
-                ) {
+                  (attribute.value !== null &&
+                    typeof attribute.value === "object");
+                if (isForbiddenAttribute) {
                   issue(
                     `MDX attribute is not allowed: ${attributeName || attributeType}`,
                   );
+                } else if (
+                  !allowedAttributesByElement
+                    .get(name)
+                    ?.has(normalizedAttributeName)
+                ) {
+                  issue(`MDX attribute is not allowed: ${attributeName}`);
                 }
                 if (
                   name === "a" &&

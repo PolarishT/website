@@ -70,6 +70,10 @@ describe("localized MDX source", () => {
       "insecure reference link",
       `${valid}\n[bad][external]\n\n[external]: http://example.com\n`,
     ],
+    [
+      "insecure first duplicate reference link",
+      `${valid}\n[bad][target]\n\n[target]: http://example.com\n[target]: /safe\n`,
+    ],
     ["non-local image", `${valid}\n![bad](https://example.com/image.png)\n`],
     ["protocol-relative image", `${valid}\n![bad](//example.com/image.png)\n`],
     [
@@ -79,6 +83,18 @@ describe("localized MDX source", () => {
     [
       "non-local reference image",
       `${valid}\n![bad][external]\n\n[external]: https://example.com/image.png\n`,
+    ],
+    [
+      "non-local first duplicate reference image",
+      `${valid}\n![bad][target]\n\n[target]: https://example.com/image.png\n[target]: /images/safe.png\n`,
+    ],
+    [
+      "link ping attribute",
+      `${valid}\n<a href="/safe" ping="https://example.com/track">bad</a>\n`,
+    ],
+    [
+      "table background attribute",
+      `${valid}\n<table background="https://example.com/image.png"><tbody><tr><td>x</td></tr></tbody></table>\n`,
     ],
     ["level-one heading", valid.replace("## 正文", "# 正文")],
     ["JSX level-one heading", `${valid}\n<h1>Another title</h1>\n`],
@@ -102,6 +118,41 @@ describe("localized MDX source", () => {
     const result = await parseLocaleSource(await sourceFile(source), "zh");
     expect(result.issues).toEqual([]);
     expect(result.source).toBeDefined();
+  });
+
+  it("accepts every explicitly supported JSX attribute", async () => {
+    const source = `${valid}
+<a href="/engineering/example" title="Example">link</a>
+<details open><summary>Details</summary></details>
+<img
+  alt="Example"
+  decoding="async"
+  height="100"
+  loading="lazy"
+  src="/images/example.png"
+  srcSet="/images/example.png 1x, /images/example@2x.png 2x"
+  title="Example"
+  width="100"
+/>
+<ol reversed start="2" type="A">
+  <li value="2">Second</li>
+</ol>
+<table>
+  <thead>
+    <tr>
+      <th abbr="Name" colSpan="1" headers="name" rowSpan="1" scope="col">Name</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td colSpan="1" headers="name" rowSpan="1">Example</td>
+    </tr>
+  </tbody>
+</table>
+`;
+    const result = await parseLocaleSource(await sourceFile(source), "en");
+    expect(result.issues).toEqual([]);
+    expect(result.source?.locale).toBe("en");
   });
 
   it("reports invalid frontmatter without throwing", async () => {
