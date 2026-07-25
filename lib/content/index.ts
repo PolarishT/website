@@ -6,6 +6,15 @@ export {
   type ContentIssue,
   type ContentIssueCode,
 } from "./errors";
+export {
+  buildListingHref,
+  filterLocalizedEntries,
+  getTagOptions,
+  resolveListingFilters,
+  type FilterOption,
+  type ListingFilters,
+  type RawSearchParams,
+} from "./discovery";
 export { getProjectContentRepository } from "./project-repository";
 export {
   getAllContent,

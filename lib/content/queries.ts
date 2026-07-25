@@ -50,15 +50,39 @@ export function getRelatedContent(
   repository: ContentRepository,
   id: string,
   locale: ContentLocale,
+  limit = 3,
 ) {
   const source = repository.byId.get(id);
   if (!source) return [];
-  return source.meta.relatedIds.flatMap((relatedId) => {
-    const target = repository.byId.get(relatedId);
-    return target && target.meta.status !== "draft"
-      ? [localizeEntry(target, locale)]
-      : [];
-  });
+  const sourceTags = new Set(source.meta.tags);
+
+  return repository.publicEntries
+    .filter((candidate) => candidate.meta.id !== id)
+    .map((candidate) => ({
+      candidate,
+      sharedTags: candidate.meta.tags.filter((tag) => sourceTags.has(tag))
+        .length,
+      sameKind: candidate.kind === source.kind ? 1 : 0,
+      explicitRelation: source.meta.relatedIds.includes(candidate.meta.id)
+        ? 1
+        : 0,
+    }))
+    .filter(
+      ({ sharedTags, sameKind, explicitRelation }) =>
+        sharedTags > 0 || sameKind > 0 || explicitRelation > 0,
+    )
+    .sort(
+      (left, right) =>
+        right.sharedTags - left.sharedTags ||
+        right.sameKind - left.sameKind ||
+        right.explicitRelation - left.explicitRelation ||
+        right.candidate.meta.updatedAt.localeCompare(
+          left.candidate.meta.updatedAt,
+        ) ||
+        left.candidate.meta.id.localeCompare(right.candidate.meta.id),
+    )
+    .slice(0, limit)
+    .map(({ candidate }) => localizeEntry(candidate, locale));
 }
 
 export function getStaticContentParams(repository: ContentRepository) {

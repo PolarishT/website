@@ -240,20 +240,45 @@ function baseEntry(
   slug: string,
   status: "published" | "draft",
 ): ParsedContentEntry {
+  const baseMeta = {
+    schemaVersion: 1 as const,
+    id,
+    slug,
+    status,
+    createdAt: "2026-07-25",
+    updatedAt: "2026-07-25",
+    tags: ["content-platform"],
+    relatedIds: [],
+  };
+  const domainMeta =
+    kind === "article"
+      ? {
+          category: "architecture",
+          readingMinutes: 5,
+          technologies: ["TypeScript"],
+          technicalContext: { zh: "示例。", en: "Example." },
+        }
+      : kind === "research"
+        ? {
+            stage: "active",
+            timeline: [],
+            experiments: [],
+            references: [],
+            conclusions: { zh: [], en: [] },
+          }
+        : {
+            stage: "alpha",
+            architecture: { zh: "示例架构。", en: "Example architecture." },
+            versions: [],
+            capabilities: [],
+            limitations: [],
+          };
+
   return {
     kind,
     directory: `content/${kind}/${slug}`,
     metaFile: `content/${kind}/${slug}/meta.json`,
-    meta: {
-      schemaVersion: 1,
-      id,
-      slug,
-      status,
-      createdAt: "2026-07-25",
-      updatedAt: "2026-07-25",
-      tags: ["content-platform"],
-      relatedIds: [],
-    },
+    meta: { ...baseMeta, ...domainMeta },
     sources: {
       zh: domainLocaleSource(kind, "zh"),
       en: domainLocaleSource(kind, "en"),

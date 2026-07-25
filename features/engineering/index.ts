@@ -4,4 +4,8 @@ export {
   type ArticleMeta,
 } from "./content-schema";
 export { loadArticleBody } from "./body";
-export { getAllArticles, getArticleBySlug } from "./queries";
+export {
+  getAllArticles,
+  getArticleBySlug,
+  getFilteredArticles,
+} from "./queries";

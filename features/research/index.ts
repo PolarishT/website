@@ -4,4 +4,8 @@ export {
   type ResearchMeta,
 } from "./content-schema";
 export { loadResearchBody } from "./body";
-export { getAllResearch, getResearchBySlug } from "./queries";
+export {
+  getAllResearch,
+  getFilteredResearch,
+  getResearchBySlug,
+} from "./queries";

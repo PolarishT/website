@@ -394,7 +394,7 @@ it("loads the checked-in content and excludes the complete bilingual draft", asy
   expect(getStaticContentParams(repository)).toHaveLength(6);
 });
 
-it("projects locale-specific fields and resolves the public cycle", async () => {
+it("projects locale-specific fields and ranks public related content", async () => {
   const repository = await getProjectContentRepository();
   const article = getContentBySlug(
     repository,
@@ -404,7 +404,12 @@ it("projects locale-specific fields and resolves the public cycle", async () => 
   );
   expect(article?.frontmatter.title).toBe("Building a Validated Content Graph");
   expect(article?.href).toBe("/en/engineering/validated-content-graph");
-  expect(getRelatedContent(repository, article!.meta.id, "en")[0]?.kind).toBe(
-    "research",
-  );
+  expect(
+    getRelatedContent(repository, article!.meta.id, "en").map(
+      (entry) => entry.meta.id,
+    ),
+  ).toEqual([
+    "product:bilingual-content-platform",
+    "research:retrieval-quality-evaluation",
+  ]);
 });

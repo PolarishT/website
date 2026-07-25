@@ -1,3 +1,7 @@
+import {
+  filterLocalizedEntries,
+  type ListingFilters,
+} from "@/lib/content/discovery";
 import { getAllContent, getContentBySlug } from "@/lib/content/queries";
 import type {
   ContentLocale,
@@ -27,4 +31,12 @@ export function getArticleBySlug(
     slug,
     locale,
   ) as LocalizedContentEntry<ArticleMeta> | null;
+}
+
+export function getFilteredArticles(
+  repository: ContentRepository,
+  locale: ContentLocale,
+  filters: ListingFilters,
+) {
+  return filterLocalizedEntries(getAllArticles(repository, locale), filters);
 }
