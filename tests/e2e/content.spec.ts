@@ -172,3 +172,45 @@ test("Research supports shareable stage filtering and a real timeline", async ({
   ).toBeVisible();
   await expect(page.getByText("Inconclusive")).toBeVisible();
 });
+
+test("Products applies shareable tag and stage filters", async ({ page }) => {
+  await page.goto("/en/products?tag=content-platform&stage=alpha");
+  await expect(page).toHaveURL("/en/products?tag=content-platform&stage=alpha");
+  await expect(
+    page.getByRole("link", { name: "Bilingual Content Platform Reference" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "Content platform", exact: true }),
+  ).toHaveAttribute("aria-current", "true");
+  await expect(page.getByRole("link", { name: "Alpha" })).toHaveAttribute(
+    "aria-current",
+    "true",
+  );
+
+  await page.goto("/en/products?tag=content-platform&stage=stable");
+  await expect(
+    page.getByRole("heading", { name: "No matching content" }),
+  ).toBeVisible();
+});
+
+test("Product remains complete without an online Demo", async ({ page }) => {
+  await page.goto("/en/products/bilingual-content-platform");
+  await expect(
+    page.getByRole("heading", {
+      level: 1,
+      name: "Bilingual Content Platform Reference",
+    }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Demo unavailable" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Capabilities" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Limitations", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "Open product demo" }),
+  ).toHaveCount(0);
+});

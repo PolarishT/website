@@ -2,6 +2,7 @@ import { mkdir, mkdtemp, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import type { ArticleMeta } from "@/features/engineering";
+import type { ProductMeta } from "@/features/products";
 import type { ResearchMeta } from "@/features/research";
 import { localizeEntry } from "@/lib/content/queries";
 import type {
@@ -308,9 +309,36 @@ function baseEntry(
         : {
             stage: "alpha",
             architecture: { zh: "示例架构。", en: "Example architecture." },
-            versions: [],
-            capabilities: [],
-            limitations: [],
+            versions: [
+              {
+                version: "foundation-1",
+                releasedAt: "2026-07-25",
+                notes: {
+                  zh: "建立内容平台基线。",
+                  en: "Establish the content platform baseline.",
+                },
+              },
+            ],
+            capabilities: [
+              {
+                id: "validation",
+                title: { zh: "校验", en: "Validation" },
+                description: {
+                  zh: "校验双语内容。",
+                  en: "Validates bilingual content.",
+                },
+              },
+            ],
+            limitations: [
+              {
+                id: "reference-only",
+                title: { zh: "仅供参考", en: "Reference only" },
+                description: {
+                  zh: "不是线上服务。",
+                  en: "Not an online service.",
+                },
+              },
+            ],
           };
 
   return {
@@ -365,5 +393,15 @@ export function localizedResearchFixture(locale: ContentLocale) {
   if (!entry) throw new Error("Research fixture is missing");
   return localizeEntry(entry, locale) as ReturnType<typeof localizeEntry> & {
     meta: ResearchMeta;
+  };
+}
+
+export function localizedProductFixture(locale: ContentLocale) {
+  const entry = validRepository().publicEntries.find(
+    (candidate) => candidate.kind === "product",
+  );
+  if (!entry) throw new Error("Product fixture is missing");
+  return localizeEntry(entry, locale) as ReturnType<typeof localizeEntry> & {
+    meta: ProductMeta;
   };
 }

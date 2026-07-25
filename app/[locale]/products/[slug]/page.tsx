@@ -1,7 +1,10 @@
 import { notFound } from "next/navigation";
-import { ContentDetail } from "@/components/content/ContentDetail";
 import { JsonLd } from "@/components/content/JsonLd";
-import { getProductBySlug, loadProductBody } from "@/features/products";
+import {
+  getProductBySlug,
+  loadProductBody,
+  ProductDetail,
+} from "@/features/products";
 import {
   buildContentMetadata,
   buildStructuredData,
@@ -9,6 +12,7 @@ import {
   getRelatedContent,
   getSiteUrl,
   getStaticContentParams,
+  getTagOptions,
   parseContentLocale,
 } from "@/lib/content";
 
@@ -31,7 +35,7 @@ export async function generateMetadata({ params }: RouteProps) {
   return buildContentMetadata(entry, getSiteUrl());
 }
 
-export default async function ProductDetail({ params }: RouteProps) {
+export default async function ProductDetailPage({ params }: RouteProps) {
   const { locale: localeParam, slug } = await params;
   const locale = parseContentLocale(localeParam);
   if (!locale) notFound();
@@ -42,10 +46,21 @@ export default async function ProductDetail({ params }: RouteProps) {
     loadProductBody(slug, locale),
     Promise.resolve(getRelatedContent(repository, entry.meta.id, locale)),
   ]);
+  const tagMap = new Map(
+    getTagOptions(repository, locale).map((option) => [
+      option.id,
+      option.label,
+    ]),
+  );
   return (
     <>
       <JsonLd data={buildStructuredData(entry, getSiteUrl())} />
-      <ContentDetail entry={entry} related={related} Body={Body} />
+      <ProductDetail
+        entry={entry}
+        related={related}
+        tags={entry.meta.tags.map((id) => tagMap.get(id) ?? id)}
+        Body={Body}
+      />
     </>
   );
 }
