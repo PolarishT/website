@@ -8,8 +8,53 @@ const baseURL = `http://127.0.0.1:${port}`;
 const visualDirectory = "docs/visual-evidence/phase-2";
 const performanceDirectory = "docs/performance";
 
+const server = spawn("pnpm", ["start"], {
+  stdio: "inherit",
+  env: { ...process.env, PORT: String(port) },
+});
+
+let serverSpawnError;
+let serverCloseDetails;
+let serverCloseObserved = false;
+let resolveServerClose;
+const serverClosed = new Promise((resolve) => {
+  resolveServerClose = resolve;
+});
+
+server.once("error", (error) => {
+  serverSpawnError = error;
+});
+server.once("close", (code, signal) => {
+  serverCloseDetails = { code, signal };
+  serverCloseObserved = true;
+  resolveServerClose();
+});
+
+function serverFailure() {
+  if (serverSpawnError) {
+    return `Production server failed to spawn: ${serverSpawnError.message}`;
+  }
+
+  if (
+    serverCloseObserved ||
+    server.exitCode !== null ||
+    server.signalCode !== null
+  ) {
+    const { code, signal } = serverCloseDetails ?? {
+      code: server.exitCode,
+      signal: server.signalCode,
+    };
+    return `Production server exited before becoming ready (code: ${code}, signal: ${signal})`;
+  }
+
+  return undefined;
+}
+
 async function waitForServer() {
   for (let attempt = 0; attempt < 60; attempt += 1) {
+    const failure = serverFailure();
+    if (failure) throw new Error(failure);
+
     try {
       const response = await fetch(baseURL);
       if (response.ok) return;
@@ -21,10 +66,31 @@ async function waitForServer() {
   throw new Error(`Production server did not become ready at ${baseURL}`);
 }
 
-const server = spawn("pnpm", ["start"], {
-  stdio: "inherit",
-  env: { ...process.env, PORT: String(port) },
-});
+async function waitForServerClose(timeoutMilliseconds) {
+  let timeout;
+  const closed = await Promise.race([
+    serverClosed.then(() => true),
+    new Promise((resolve) => {
+      timeout = setTimeout(() => resolve(false), timeoutMilliseconds);
+    }),
+  ]);
+  clearTimeout(timeout);
+  return closed;
+}
+
+async function stopServer() {
+  if (serverCloseObserved || serverSpawnError) return;
+
+  if (server.exitCode === null && server.signalCode === null) {
+    server.kill("SIGTERM");
+  }
+  if (await waitForServerClose(5000)) return;
+
+  server.kill("SIGKILL");
+  if (await waitForServerClose(5000)) return;
+
+  throw new Error(`Production server did not stop within 10000ms`);
+}
 
 let browser;
 
@@ -102,6 +168,9 @@ try {
     )}\n`,
   );
 } finally {
-  await browser?.close();
-  server.kill("SIGTERM");
+  try {
+    await browser?.close();
+  } finally {
+    await stopServer();
+  }
 }
