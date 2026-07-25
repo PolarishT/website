@@ -2389,13 +2389,13 @@ Run:
 
 ```bash
 git status --short
-git log --oneline -7
+git log --oneline --reverse d94f3cd..HEAD
 ```
 
 Expected:
 
 - `git status --short` has no output.
-- The seven Phase 2 commits appear in task order:
+- The following seven primary Phase 2 task commits appear in chronological task order:
   1. `feat: establish design tokens and ui primitives`
   2. `feat: add accessible application shell`
   3. `feat: add safe application route states`
@@ -2403,3 +2403,4 @@ Expected:
   5. `feat: add design system reference page`
   6. `test: verify responsive accessible shell`
   7. `docs: complete phase 2 baseline`
+- Reviewed corrective `fix:` commits may interleave with these primary task commits and must remain in history as audit evidence.
