@@ -29,6 +29,8 @@
 
 ## 3. 依赖准入与安全更新
 
+具体更新、override 和漏洞响应步骤见[依赖维护流程](./dependency-maintenance.md)。
+
 新增生产依赖的 Pull Request 必须说明：
 
 - 当前问题和不引入依赖的替代方案。

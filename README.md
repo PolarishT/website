@@ -1,30 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Polaris 个人技术平台
 
-## Getting Started
+> **规范语言：中文。**
+>
+> [English companion](./README.en.md)
 
-First, run the development server:
+本仓库承载 Polaris 的个人技术平台，围绕 Engineering、Research 与 Products 三条主线组织。
+
+## 环境要求
+
+- Node.js `24.18.0`
+- pnpm `11.17.0`
+
+`.nvmrc` 与 `.node-version` 固定 Node 版本，`package.json` 固定 pnpm 版本。
+
+## 本地启动
 
 ```bash
+corepack enable pnpm
+pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+打开 <http://localhost:3000>。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 质量验证
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+pnpm lint
+pnpm format:check
+pnpm typecheck
+pnpm test
+pnpm test:e2e
+pnpm build
+pnpm audit --prod
+```
 
-## Learn More
+`pnpm check` 按相同顺序执行完整本地质量链。首次运行 E2E 前执行：
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+pnpm exec playwright install chromium
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 文档
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [项目文档索引](./docs/README.md)
+- [架构蓝图](./docs/architecture/blueprint.md)
+- [工程手册](./docs/engineering/handbook.md)
+- [实施路线图](./docs/roadmap/implementation-roadmap.md)
+- [依赖维护流程](./docs/engineering/dependency-maintenance.md)

@@ -29,6 +29,8 @@ When rules conflict, priority is: Accepted ADR → this Handbook → implementat
 
 ## 3. Dependency Admission and Security Updates
 
+See the [Dependency Maintenance Process](./dependency-maintenance.en.md) for concrete update, override, and vulnerability-response steps.
+
 A Pull Request that adds a production dependency MUST document:
 
 - The current problem and the alternative without a dependency.

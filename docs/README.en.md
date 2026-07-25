@@ -15,12 +15,14 @@ The Blueprint and ADRs explain “why,” the Engineering Handbook defines “ho
 - [Architecture Blueprint](./architecture/blueprint.en.md)
 - [Architecture Decision Records](./adr/README.en.md)
 - [Engineering Handbook](./engineering/handbook.en.md)
+- [Dependency Maintenance Process](./engineering/dependency-maintenance.en.md)
 - [Implementation Roadmap](./roadmap/implementation-roadmap.en.md)
 
 ## Current Status
 
 - Phase 0 — Architecture Baseline: complete
-- Application implementation: unchanged by this phase
+- Phase 1 — Repository Foundation: complete
+- Application implementation: starter content retained with foundation corrections only
 
 ## Reading Paths
 
