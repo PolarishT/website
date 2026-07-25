@@ -59,7 +59,7 @@ pnpm build
 
 ## Phase 1 — Repository Foundation
 
-**状态：** Not started
+**状态：** In progress
 
 ### 目标
 

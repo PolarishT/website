@@ -59,7 +59,7 @@ Also verify:
 
 ## Phase 1 — Repository Foundation
 
-**Status:** Not started
+**Status:** In progress
 
 ### Goal
 
