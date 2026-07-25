@@ -194,9 +194,10 @@ product:sales-agent
 2. 将目录名改为新的 `slug`，并更新 `meta.json` 的 `id`、`slug`、状态、日期、标签、关联及全部领域字段。
 3. 完成 `zh.mdx` 与 `en.mdx` 的 frontmatter 和非空正文，核对两种语言表达同一组事实。
 4. 如需新标签，先按第 5 节更新 `tags.json`。
-5. 运行 `pnpm content:check`；预期输出内容条目数与公开条目数，且没有校验问题。
-6. 运行 `pnpm check`；它会再次执行内容校验，并完成 lint、格式、类型、测试、E2E、构建与生产依赖审计。
-7. 只提交新的 `meta.json`、`zh.mdx`、`en.mdx`，以及确有需要时同步修改的 `tags.json`；不要提交生成文件。
+5. 如需认领第 9 节保留的 Product ID 或 slug，必须在同一变更中从 `content/reserved-ids.json` 删除对应保留项。
+6. 运行 `pnpm content:check`；预期输出内容条目数与公开条目数，且没有校验问题。
+7. 运行 `pnpm check`；它会再次执行内容校验，并完成 lint、格式、类型、测试、E2E、构建与生产依赖审计。
+8. 提交新的 `meta.json`、`zh.mdx`、`en.mdx`，以及确有需要时同步修改的 `tags.json`；认领保留 Product 时还必须提交 `content/reserved-ids.json`。不要提交生成文件。
 
 ## 11. 错误码与具体修正
 

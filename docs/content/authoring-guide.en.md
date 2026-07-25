@@ -194,9 +194,10 @@ Reservations are not content entities, have no MDX, and do not enter queries, ro
 2. Rename the directory to the new `slug`, then update `id`, `slug`, status, dates, tags, relations, and every domain field in `meta.json`.
 3. Complete the frontmatter and non-empty body in `zh.mdx` and `en.mdx`, confirming that both languages express the same facts.
 4. If a new tag is required, update `tags.json` first as described in section 5.
-5. Run `pnpm content:check`; expect content-entry and public-entry counts with no validation issues.
-6. Run `pnpm check`; it reruns content validation, then linting, formatting, types, tests, E2E, the build, and the production dependency audit.
-7. Commit only the new `meta.json`, `zh.mdx`, and `en.mdx`, plus `tags.json` only when it genuinely needs a synchronized update. Do not commit generated files.
+5. When claiming a Product ID or slug reserved in section 9, remove its reservation from `content/reserved-ids.json` in the same change.
+6. Run `pnpm content:check`; expect content-entry and public-entry counts with no validation issues.
+7. Run `pnpm check`; it reruns content validation, then linting, formatting, types, tests, E2E, the build, and the production dependency audit.
+8. Commit the new `meta.json`, `zh.mdx`, and `en.mdx`, plus `tags.json` only when it genuinely needs a synchronized update. A reserved Product claim MUST also commit `content/reserved-ids.json`. Do not commit generated files.
 
 ## 11. Error Codes and Concrete Corrections
 

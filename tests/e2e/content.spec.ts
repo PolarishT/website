@@ -64,9 +64,43 @@ test("sitemap contains public alternates and no draft", async ({ request }) => {
   const response = await request.get("/sitemap.xml");
   expect(response.ok()).toBe(true);
   const xml = await response.text();
-  expect(xml).toContain("/zh/engineering/validated-content-graph");
-  expect(xml).toContain("/en/engineering/validated-content-graph");
-  expect(xml).toContain('hreflang="zh-CN"');
-  expect(xml).toContain('hreflang="en"');
+  const origin = "http://localhost:3000";
+  const urlEntries = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(
+    (match) => match[1],
+  );
+  const entryFor = (path: string) => {
+    const loc = `${origin}${path}`;
+    const matches = urlEntries.filter((entry) =>
+      entry.includes(`<loc>${loc}</loc>`),
+    );
+    expect(matches, `sitemap entries for ${loc}`).toHaveLength(1);
+    return matches[0]!;
+  };
+
+  for (const [zhPath, enPath] of [
+    [
+      "/zh/engineering/validated-content-graph",
+      "/en/engineering/validated-content-graph",
+    ],
+    [
+      "/zh/research/retrieval-quality-evaluation",
+      "/en/research/retrieval-quality-evaluation",
+    ],
+    [
+      "/zh/products/bilingual-content-platform",
+      "/en/products/bilingual-content-platform",
+    ],
+  ] as const) {
+    for (const path of [zhPath, enPath]) {
+      const entry = entryFor(path);
+      expect(entry).toContain(
+        `<xhtml:link rel="alternate" hreflang="zh-CN" href="${origin}${zhPath}" />`,
+      );
+      expect(entry).toContain(
+        `<xhtml:link rel="alternate" hreflang="en" href="${origin}${enPath}" />`,
+      );
+    }
+  }
+
   expect(xml).not.toContain("draft-validation-notes");
 });
