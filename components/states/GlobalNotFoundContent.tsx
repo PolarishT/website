@@ -2,7 +2,7 @@ import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
 import { StatusPanel } from "@/components/ui/StatusPanel";
 
-export default function NotFound() {
+export function GlobalNotFoundContent() {
   return (
     <Container className="grid min-h-[60vh] place-items-center py-[var(--space-section)]">
       <StatusPanel

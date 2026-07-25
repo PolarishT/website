@@ -1,6 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import Home from "@/app/page";
+import Home from "@/app/(landing)/page";
 
 describe("Home", () => {
   it("presents the approved Chinese title and English supporting line", () => {

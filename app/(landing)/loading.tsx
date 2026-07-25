@@ -1,5 +1,5 @@
-import { Container } from "@/components/ui/Container";
 import { StatusPanel } from "@/components/ui/StatusPanel";
+import { Container } from "@/components/ui/Container";
 
 export default function Loading() {
   return (

@@ -1,8 +1,8 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import ErrorPage from "@/app/error";
-import Loading from "@/app/loading";
-import NotFound from "@/app/not-found";
+import ErrorPage from "@/app/(landing)/error";
+import Loading from "@/app/(landing)/loading";
+import { GlobalNotFoundContent } from "@/components/states/GlobalNotFoundContent";
 
 describe("route states", () => {
   it("announces loading without an invented percentage", () => {
@@ -32,7 +32,7 @@ describe("route states", () => {
   });
 
   it("offers a clear return path for unknown routes", () => {
-    render(<NotFound />);
+    render(<GlobalNotFoundContent />);
 
     expect(
       screen.getByRole("region", { name: "没有找到这个页面" }),

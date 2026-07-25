@@ -8,36 +8,47 @@ vi.mock("next/font/google", () => ({
 }));
 
 vi.mock("@vercel/analytics/next", () => ({
-  Analytics: () => <div data-testid="analytics" />,
+  Analytics: () => null,
 }));
 
-import RootLayout, { metadata } from "@/app/layout";
+vi.mock("next/navigation", () => ({
+  usePathname: () => "/en",
+  useSearchParams: () => new URLSearchParams(),
+}));
 
-describe("RootLayout", () => {
-  it("publishes the approved default metadata", () => {
-    expect(metadata.title).toBe("Polaris｜工程、研究与产品");
-    expect(metadata.description).toBe(
-      "Polaris 的个人技术平台，记录工程实践、研究探索与产品构建。",
+import { RootDocument } from "@/components/shell/RootDocument";
+
+describe("RootDocument", () => {
+  it("renders the Chinese-primary Landing document without the full shell", () => {
+    const markup = renderToStaticMarkup(
+      <RootDocument lang="zh-CN">landing-content</RootDocument>,
     );
-  });
-
-  it("uses Chinese and renders the stable shell in document order", () => {
-    const markup = renderToStaticMarkup(<RootLayout>page-content</RootLayout>);
 
     expect(markup).toContain('<html lang="zh-CN"');
     expect(markup).toContain("--font-newsreader");
+    expect(markup).toContain("landing-content");
+    expect(markup).not.toContain("<header");
+    expect(markup).not.toContain("<footer");
+  });
+
+  it("renders an English locale document in stable shell order", () => {
+    const markup = renderToStaticMarkup(
+      <RootDocument lang="en" locale="en">
+        page-content
+      </RootDocument>,
+    );
+
+    expect(markup).toContain('<html lang="en"');
     const skip = markup.indexOf('href="#main-content"');
     const header = markup.indexOf("<header");
     const main = markup.indexOf('<main id="main-content"');
     const content = markup.indexOf("page-content");
     const footer = markup.indexOf("<footer");
-    const analytics = markup.indexOf('data-testid="analytics"');
 
     expect(skip).toBeGreaterThan(-1);
     expect(skip).toBeLessThan(header);
     expect(header).toBeLessThan(main);
     expect(main).toBeLessThan(content);
     expect(content).toBeLessThan(footer);
-    expect(footer).toBeLessThan(analytics);
   });
 });

@@ -1,16 +1,22 @@
 import Link from "next/link";
+import { Suspense } from "react";
+import { LanguageSwitcher } from "@/components/shell/LanguageSwitcher";
 import { MobileMenu } from "@/components/shell/MobileMenu";
 import { Container } from "@/components/ui/Container";
-import { siteNavigation } from "@/lib/site-navigation";
+import { siteCopy, type SiteLocale } from "@/lib/i18n";
+import { getSiteNavigation } from "@/lib/site-navigation";
 
-export function SiteHeader() {
+export function SiteHeader({ locale }: { locale: SiteLocale }) {
+  const copy = siteCopy[locale];
+  const navigation = getSiteNavigation(locale);
+
   return (
     <header className="sticky top-0 z-50 py-3">
       <Container>
         <div className="relative flex min-h-14 items-center justify-between rounded-full border border-border bg-surface px-3 shadow-[var(--shadow-offset)] sm:px-5">
           <Link
-            href="/"
-            aria-label="Polaris 首页"
+            href={`/${locale}`}
+            aria-label={locale === "zh" ? "Polaris 首页" : "Polaris Home"}
             className="flex min-h-11 items-center gap-2 rounded-full px-2"
           >
             <span
@@ -21,28 +27,33 @@ export function SiteHeader() {
               POLARIS
             </span>
           </Link>
-          <nav aria-label="主导航" className="hidden md:block">
+          <nav aria-label={copy.navigation.label} className="hidden md:block">
             <ul className="flex items-center gap-1">
-              {siteNavigation.map((item) => (
+              {navigation.map((item) => (
                 <li key={item.href}>
-                  <a
+                  <Link
                     href={item.href}
-                    aria-label={item.label}
                     className="flex min-h-11 items-center rounded-full px-4 text-sm font-medium hover:bg-canvas"
                   >
                     {item.label}
-                    <span
-                      aria-hidden="true"
-                      className="ml-1 hidden font-mono text-[0.68rem] text-muted lg:inline"
-                    >
-                      / {item.englishLabel}
-                    </span>
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
           </nav>
-          <MobileMenu items={siteNavigation} />
+          <div className="flex items-center gap-2">
+            <Suspense
+              fallback={
+                <span
+                  aria-hidden="true"
+                  className="inline-flex min-h-11 min-w-11 items-center rounded-full border border-border"
+                />
+              }
+            >
+              <LanguageSwitcher locale={locale} />
+            </Suspense>
+            <MobileMenu locale={locale} items={navigation} />
+          </div>
         </div>
       </Container>
     </header>

@@ -1,7 +1,7 @@
 "use client";
 
-import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
+import { ButtonLink } from "@/components/ui/ButtonLink";
 import { StatusPanel } from "@/components/ui/StatusPanel";
 
 type ErrorPageProps = {

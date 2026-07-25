@@ -1,11 +1,9 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono, Newsreader } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import { Geist, Geist_Mono, Newsreader } from "next/font/google";
 import { SiteFooter } from "@/components/shell/SiteFooter";
 import { SiteHeader } from "@/components/shell/SiteHeader";
 import { SkipLink } from "@/components/shell/SkipLink";
-import { getSiteUrl } from "@/lib/content";
-import "./globals.css";
+import type { HtmlLanguage, SiteLocale } from "@/lib/i18n";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -23,25 +21,23 @@ const newsreader = Newsreader({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  metadataBase: getSiteUrl(),
-  title: "Polaris｜工程、研究与产品",
-  description: "Polaris 的个人技术平台，记录工程实践、研究探索与产品构建。",
-};
-
-export default function RootLayout({
+export function RootDocument({
   children,
-}: Readonly<{
+  lang,
+  locale,
+}: {
   children: React.ReactNode;
-}>) {
+  lang: HtmlLanguage;
+  locale?: SiteLocale;
+}) {
   return (
     <html
-      lang="zh-CN"
+      lang={lang}
       className={`${geistSans.variable} ${geistMono.variable} ${newsreader.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
-        <SkipLink />
-        <SiteHeader />
+        <SkipLink locale={locale ?? "zh"} />
+        {locale ? <SiteHeader locale={locale} /> : null}
         <main
           id="main-content"
           tabIndex={-1}
@@ -49,7 +45,7 @@ export default function RootLayout({
         >
           {children}
         </main>
-        <SiteFooter />
+        {locale ? <SiteFooter locale={locale} /> : null}
         <Analytics />
       </body>
     </html>

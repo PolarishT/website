@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import DesignSystemPage, { metadata } from "@/app/design-system/page";
+import DesignSystemPage, { metadata } from "@/app/(landing)/design-system/page";
 
 describe("DesignSystemPage", () => {
   it("is excluded from indexing", () => {
