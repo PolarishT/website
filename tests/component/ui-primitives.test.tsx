@@ -1,11 +1,24 @@
+import type * as React from "react";
 import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, expectTypeOf, it } from "vitest";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
 import { StatusPanel } from "@/components/ui/StatusPanel";
 import { Surface } from "@/components/ui/Surface";
 
 describe("UI primitives", () => {
+  it("excludes anchor event handler props", () => {
+    expectTypeOf<React.ComponentProps<typeof ButtonLink>>().not.toHaveProperty(
+      "onClick",
+    );
+    expectTypeOf<React.ComponentProps<typeof ButtonLink>>().not.toHaveProperty(
+      "onKeyDown",
+    );
+    expectTypeOf<React.ComponentProps<typeof ButtonLink>>().not.toHaveProperty(
+      "onFocus",
+    );
+  });
+
   it("preserves link semantics and exposes variants", () => {
     const { rerender } = render(
       <ButtonLink href="/#engineering" variant="primary">

@@ -19,6 +19,17 @@ describe("DesignSystemPage", () => {
       "data-variant",
       "primary",
     );
+    expect(screen.getByRole("link", { name: "次要操作" })).toHaveAttribute(
+      "data-variant",
+      "secondary",
+    );
+    expect(screen.getByRole("link", { name: "安静操作" })).toHaveAttribute(
+      "data-variant",
+      "quiet",
+    );
+    expect(screen.getByText("不可用")).toHaveAttribute("aria-disabled", "true");
+    expect(screen.getByText("不可用")).not.toHaveAttribute("href");
+    expect(screen.getByText("不可用")).toHaveAttribute("tabindex", "-1");
     expect(
       screen.getByRole("status", { name: "正在整理页面" }),
     ).toBeInTheDocument();
@@ -31,5 +42,15 @@ describe("DesignSystemPage", () => {
     expect(
       screen.getByRole("region", { name: "没有找到这个页面" }),
     ).toBeInTheDocument();
+    [
+      "正在整理页面",
+      "这里还没有内容",
+      "页面暂时无法完成",
+      "没有找到这个页面",
+    ].forEach((title) => {
+      expect(
+        screen.getByRole("heading", { level: 3, name: title }),
+      ).toBeInTheDocument();
+    });
   });
 });

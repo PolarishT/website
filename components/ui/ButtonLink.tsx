@@ -2,10 +2,10 @@ import type { ComponentPropsWithoutRef } from "react";
 
 export type ButtonLinkVariant = "primary" | "secondary" | "quiet";
 
-type ButtonLinkProps = Omit<
-  ComponentPropsWithoutRef<"a">,
-  "href" | "onClick"
-> & {
+type AnchorProps = ComponentPropsWithoutRef<"a">;
+type AnchorEventHandlerKey = Extract<keyof AnchorProps, `on${string}`>;
+
+type ButtonLinkProps = Omit<AnchorProps, "href" | AnchorEventHandlerKey> & {
   href: string;
   variant?: ButtonLinkVariant;
   disabled?: boolean;
