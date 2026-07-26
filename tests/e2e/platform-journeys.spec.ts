@@ -50,7 +50,7 @@ for (const journey of journeys) {
 }
 
 test("language switch preserves a detail path", async ({ page }) => {
-  await page.goto("/zh/research/retrieval-quality-evaluation");
+  await page.goto("/zh-CN/research/retrieval-quality-evaluation");
   await page.getByRole("link", { name: "Switch to English" }).click();
   await expect(page).toHaveURL("/en/research/retrieval-quality-evaluation");
   await expect(

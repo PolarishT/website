@@ -15,6 +15,7 @@ import {
   getTagOptions,
   parseContentLocale,
 } from "@/lib/content";
+import { localePathSegment } from "@/lib/i18n";
 
 type RouteProps = {
   params: Promise<{ locale: string; slug: string }>;
@@ -24,7 +25,7 @@ export async function generateStaticParams() {
   const repository = await getProjectContentRepository();
   return getStaticContentParams(repository)
     .filter((item) => item.kind === "article")
-    .map(({ locale, slug }) => ({ locale, slug }));
+    .map(({ locale, slug }) => ({ locale: localePathSegment(locale), slug }));
 }
 
 export async function generateMetadata({ params }: RouteProps) {

@@ -1,5 +1,5 @@
 import type { Metadata, MetadataRoute } from "next";
-import type { SiteLocale } from "@/lib/i18n";
+import { localeHome, localeRoute, type SiteLocale } from "@/lib/i18n";
 
 const absolute = (siteUrl: URL, path: string) => new URL(path, siteUrl).href;
 
@@ -14,8 +14,8 @@ export function buildLandingMetadata(siteUrl: URL): Metadata {
     alternates: {
       canonical: url,
       languages: {
-        "zh-CN": absolute(siteUrl, "/zh"),
-        en: absolute(siteUrl, "/en"),
+        "zh-CN": absolute(siteUrl, localeHome("zh")),
+        en: absolute(siteUrl, localeHome("en")),
         "x-default": url,
       },
     },
@@ -77,10 +77,10 @@ export function buildPlatformSitemapEntries(
   siteUrl: URL,
 ): MetadataRoute.Sitemap {
   const pairs = [
-    ["/zh", "/en", 0.9],
-    ["/zh/engineering", "/en/engineering", 0.8],
-    ["/zh/research", "/en/research", 0.8],
-    ["/zh/products", "/en/products", 0.8],
+    [localeHome("zh"), localeHome("en"), 0.9],
+    [localeRoute("zh", "/engineering"), localeRoute("en", "/engineering"), 0.8],
+    [localeRoute("zh", "/research"), localeRoute("en", "/research"), 0.8],
+    [localeRoute("zh", "/products"), localeRoute("en", "/products"), 0.8],
   ] as const;
   return [
     {
@@ -90,8 +90,8 @@ export function buildPlatformSitemapEntries(
       priority: 1,
       alternates: {
         languages: {
-          "zh-CN": absolute(siteUrl, "/zh"),
-          en: absolute(siteUrl, "/en"),
+          "zh-CN": absolute(siteUrl, localeHome("zh")),
+          en: absolute(siteUrl, localeHome("en")),
           "x-default": absolute(siteUrl, "/"),
         },
       },

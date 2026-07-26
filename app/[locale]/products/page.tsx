@@ -14,7 +14,7 @@ import {
   resolveListingFilters,
   type RawSearchParams,
 } from "@/lib/content";
-import { parseSiteLocale } from "@/lib/i18n";
+import { localeRoute, parseSiteLocale } from "@/lib/i18n";
 import { buildLocalizedPageMetadata } from "@/lib/site-seo";
 
 const productStages = [
@@ -34,12 +34,12 @@ type ListingRouteProps = {
 export async function generateMetadata({ params }: ListingRouteProps) {
   const locale = parseSiteLocale((await params).locale);
   if (!locale) notFound();
-  const path = `/${locale}/products`;
+  const path = localeRoute(locale, "/products");
   return buildLocalizedPageMetadata(
     {
       locale,
       path,
-      alternatePath: `/${locale === "zh" ? "en" : "zh"}/products`,
+      alternatePath: localeRoute(locale === "zh" ? "en" : "zh", "/products"),
       title: locale === "zh" ? "产品｜Polaris" : "Products | Polaris",
       description:
         locale === "zh"
@@ -68,7 +68,7 @@ export default async function ProductsListing({
     id,
     label: productStageCopy[locale][id],
   }));
-  const basePath = `/${locale}/products`;
+  const basePath = localeRoute(locale, "/products");
 
   return (
     <CollectionPage

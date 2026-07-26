@@ -19,7 +19,7 @@ vi.mock("next/navigation", () => ({
 
 describe("application shell", () => {
   beforeEach(() => {
-    navigationMocks.pathname.mockReturnValue("/zh/engineering");
+    navigationMocks.pathname.mockReturnValue("/zh-CN/engineering");
     navigationMocks.searchParams.mockReturnValue(
       new URLSearchParams("tag=architecture"),
     );

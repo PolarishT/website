@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { LocaleHome } from "@/components/home/LocaleHome";
 import { getSelectedHomeContent } from "@/features/home";
-import { parseSiteLocale } from "@/lib/i18n";
+import { localeHome, parseSiteLocale } from "@/lib/i18n";
 import { getProjectContentRepository, getSiteUrl } from "@/lib/content";
 import { buildLocalizedPageMetadata } from "@/lib/site-seo";
 
@@ -13,8 +13,8 @@ export async function generateMetadata({ params }: HomePageProps) {
   return buildLocalizedPageMetadata(
     {
       locale,
-      path: `/${locale}`,
-      alternatePath: `/${locale === "zh" ? "en" : "zh"}`,
+      path: localeHome(locale),
+      alternatePath: localeHome(locale === "zh" ? "en" : "zh"),
       title:
         locale === "zh"
           ? "Polaris｜工程、研究与产品"

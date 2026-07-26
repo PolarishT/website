@@ -18,7 +18,7 @@ describe("LocaleHome", () => {
     ).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "探索工程" })).toHaveAttribute(
       "href",
-      "/zh/engineering",
+      "/zh-CN/engineering",
     );
     expect(
       screen.getByRole("heading", { name: "构建可校验的内容关系图" }),

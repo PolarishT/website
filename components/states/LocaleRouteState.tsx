@@ -4,7 +4,12 @@ import { useParams } from "next/navigation";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
 import { StatusPanel } from "@/components/ui/StatusPanel";
-import { parseSiteLocale, siteCopy, type SiteLocale } from "@/lib/i18n";
+import {
+  localeHome,
+  parseSiteLocale,
+  siteCopy,
+  type SiteLocale,
+} from "@/lib/i18n";
 
 function currentLocale(value: string | string[] | undefined): SiteLocale {
   return parseSiteLocale(typeof value === "string" ? value : "") ?? "zh";
@@ -29,7 +34,9 @@ export function LocaleNotFound({
         eyebrow="404 / Not Found"
         title={copy.title}
         description={copy.description}
-        actions={<ButtonLink href={`/${locale}`}>{copy.action}</ButtonLink>}
+        actions={
+          <ButtonLink href={localeHome(locale)}>{copy.action}</ButtonLink>
+        }
       />
     </Container>
   );

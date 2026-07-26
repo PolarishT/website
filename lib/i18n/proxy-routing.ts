@@ -1,4 +1,4 @@
-import { parseSiteLocale } from "./routing";
+import { localeRoute, parseSiteLocale } from "./routing";
 import type { SiteLocale } from "./types";
 
 export type LocalePathAction =
@@ -8,14 +8,14 @@ export type LocalePathAction =
 
 const rootRoutes = new Set(["design-system", "favicon.ico", "sitemap.xml"]);
 const localeEntries = new Set([
-  "/zh",
-  "/zh/engineering",
-  "/zh/research",
-  "/zh/products",
-  "/en",
-  "/en/engineering",
-  "/en/research",
-  "/en/products",
+  localeRoute("zh"),
+  localeRoute("zh", "/engineering"),
+  localeRoute("zh", "/research"),
+  localeRoute("zh", "/products"),
+  localeRoute("en"),
+  localeRoute("en", "/engineering"),
+  localeRoute("en", "/research"),
+  localeRoute("en", "/products"),
 ]);
 
 export function classifyLocalePath(

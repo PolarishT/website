@@ -8,7 +8,7 @@ import {
 
 describe("locale routing", () => {
   it("accepts only supported locales and maps document languages", () => {
-    expect(parseSiteLocale("zh")).toBe("zh");
+    expect(parseSiteLocale("zh-CN")).toBe("zh");
     expect(parseSiteLocale("en")).toBe("en");
     expect(parseSiteLocale("fr")).toBeNull();
     expect(toHtmlLang("zh")).toBe("zh-CN");
@@ -16,10 +16,11 @@ describe("locale routing", () => {
   });
 
   it("preserves supported Home, listing, detail, and listing filters", () => {
+    expect(localeHome("zh")).toBe("/zh-CN");
     expect(localeHome("en")).toBe("/en");
     expect(
       switchLocaleHref(
-        "/zh/research",
+        "/zh-CN/research",
         new URLSearchParams("tag=retrieval&stage=active&unsafe=value"),
         "en",
       ),
@@ -30,10 +31,10 @@ describe("locale routing", () => {
         new URLSearchParams("tag=bilingual"),
         "zh",
       ),
-    ).toBe("/zh/products/bilingual-content-platform");
+    ).toBe("/zh-CN/products/bilingual-content-platform");
     expect(
       switchLocaleHref(
-        "/zh/engineering",
+        "/zh-CN/engineering",
         new URLSearchParams("tag=architecture&stage=active"),
         "en",
       ),

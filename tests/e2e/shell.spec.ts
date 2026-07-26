@@ -31,7 +31,7 @@ test("skip link moves keyboard focus to main content", async ({ page }) => {
 
 test("mobile menu supports button, selection, and Escape", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/zh/engineering/validated-content-graph");
+  await page.goto("/zh-CN/engineering/validated-content-graph");
 
   const trigger = page.getByRole("button", { name: "打开导航" });
   await trigger.click();
@@ -47,19 +47,19 @@ test("mobile menu supports button, selection, and Escape", async ({ page }) => {
     .getByRole("link", {
       name: "工程",
     });
-  await expect(engineeringLink).toHaveAttribute("href", "/zh/engineering");
+  await expect(engineeringLink).toHaveAttribute("href", "/zh-CN/engineering");
   await engineeringLink.evaluate((element) => {
     element.addEventListener("click", (event) => event.preventDefault());
   });
   await engineeringLink.click();
   await expect(trigger).toHaveAttribute("aria-expanded", "false");
-  await expect(page).toHaveURL("/zh/engineering/validated-content-graph");
+  await expect(page).toHaveURL("/zh-CN/engineering/validated-content-graph");
 });
 
 test("localized language switcher is reachable by keyboard", async ({
   page,
 }) => {
-  await page.goto("/zh");
+  await page.goto("/zh-CN");
   const switcher = page.getByRole("link", { name: "Switch to English" });
 
   for (let index = 0; index < 10; index += 1) {
@@ -91,7 +91,7 @@ for (const viewport of [
         applicationControlSelector,
       );
     }
-    await page.goto("/zh/engineering/validated-content-graph");
+    await page.goto("/zh-CN/engineering/validated-content-graph");
     await expectVisibleControlsToMeetTouchTarget(page, shellControlSelector);
   });
 }

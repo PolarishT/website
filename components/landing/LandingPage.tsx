@@ -1,6 +1,7 @@
 import { TrackedLink } from "@/components/analytics/TrackedLink";
 import { Container } from "@/components/ui/Container";
 import { Surface } from "@/components/ui/Surface";
+import { localeHome } from "@/lib/i18n";
 
 export function LandingPage() {
   return (
@@ -35,7 +36,7 @@ export function LandingPage() {
             aria-label="选择站点语言"
           >
             <TrackedLink
-              href="/zh"
+              href={localeHome("zh")}
               eventName="landing_locale_entry"
               eventProperties={{ locale: "zh" }}
               className="button-link button-link--primary"
@@ -43,7 +44,7 @@ export function LandingPage() {
               进入中文站
             </TrackedLink>
             <TrackedLink
-              href="/en"
+              href={localeHome("en")}
               eventName="landing_locale_entry"
               eventProperties={{ locale: "en" }}
               className="button-link button-link--secondary"

@@ -6,13 +6,14 @@ import {
   type ContentRepository,
   type LocalizedContentEntry,
 } from "./types";
+import { localeRoute } from "@/lib/i18n";
 
 function absolute(siteUrl: URL, href: string) {
   return new URL(href, siteUrl).href;
 }
 
 function localizedHref(entry: LocalizedContentEntry, locale: ContentLocale) {
-  return entry.href.replace(/^\/(zh|en)\//, `/${locale}/`);
+  return localeRoute(locale, entry.href.replace(/^\/(zh-CN|en)/, ""));
 }
 
 function alternates(entry: LocalizedContentEntry, siteUrl: URL) {

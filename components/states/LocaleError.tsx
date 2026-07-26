@@ -4,7 +4,7 @@ import { useParams } from "next/navigation";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
 import { StatusPanel } from "@/components/ui/StatusPanel";
-import { parseSiteLocale, siteCopy } from "@/lib/i18n";
+import { localeHome, parseSiteLocale, siteCopy } from "@/lib/i18n";
 
 type LocaleErrorProps = {
   error: Error;
@@ -35,7 +35,7 @@ export default function LocaleError({ reset }: LocaleErrorProps) {
             >
               {copy.retry}
             </button>
-            <ButtonLink href={`/${locale}`}>{copy.action}</ButtonLink>
+            <ButtonLink href={localeHome(locale)}>{copy.action}</ButtonLink>
           </>
         }
       />

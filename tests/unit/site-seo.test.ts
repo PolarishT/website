@@ -12,7 +12,7 @@ describe("platform SEO", () => {
     expect(buildLandingMetadata(siteUrl).alternates).toEqual({
       canonical: "https://polaris.example/",
       languages: {
-        "zh-CN": "https://polaris.example/zh",
+        "zh-CN": "https://polaris.example/zh-CN",
         en: "https://polaris.example/en",
         "x-default": "https://polaris.example/",
       },
@@ -24,7 +24,7 @@ describe("platform SEO", () => {
       {
         locale: "en",
         path: "/en/research",
-        alternatePath: "/zh/research",
+        alternatePath: "/zh-CN/research",
         title: "Research | Polaris",
         description: "Research questions, experiments, and evidence.",
       },
@@ -34,9 +34,9 @@ describe("platform SEO", () => {
       "https://polaris.example/en/research",
     );
     expect(metadata.alternates?.languages).toEqual({
-      "zh-CN": "https://polaris.example/zh/research",
+      "zh-CN": "https://polaris.example/zh-CN/research",
       en: "https://polaris.example/en/research",
-      "x-default": "https://polaris.example/zh/research",
+      "x-default": "https://polaris.example/zh-CN/research",
     });
   });
 
@@ -45,13 +45,13 @@ describe("platform SEO", () => {
       buildPlatformSitemapEntries(siteUrl).map((entry) => entry.url),
     ).toEqual([
       "https://polaris.example/",
-      "https://polaris.example/zh",
+      "https://polaris.example/zh-CN",
       "https://polaris.example/en",
-      "https://polaris.example/zh/engineering",
+      "https://polaris.example/zh-CN/engineering",
       "https://polaris.example/en/engineering",
-      "https://polaris.example/zh/research",
+      "https://polaris.example/zh-CN/research",
       "https://polaris.example/en/research",
-      "https://polaris.example/zh/products",
+      "https://polaris.example/zh-CN/products",
       "https://polaris.example/en/products",
     ]);
   });

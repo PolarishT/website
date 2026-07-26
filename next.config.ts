@@ -26,7 +26,7 @@ const publicDetailPaths = [
         `Content route manifest requires a string slug: ${directory}/${entry.name}/meta.json`,
       );
     }
-    return [`/zh/${route}/${meta.slug}`, `/en/${route}/${meta.slug}`];
+    return [`/zh-CN/${route}/${meta.slug}`, `/en/${route}/${meta.slug}`];
   }),
 );
 const internalFallbackToken = randomUUID();

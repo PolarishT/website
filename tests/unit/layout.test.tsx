@@ -12,7 +12,7 @@ vi.mock("@vercel/analytics/next", () => ({
 }));
 
 vi.mock("next/navigation", () => ({
-  usePathname: () => "/en",
+  usePathname: () => "/zh-CN",
   useSearchParams: () => new URLSearchParams(),
 }));
 
@@ -50,5 +50,16 @@ describe("RootDocument", () => {
     expect(header).toBeLessThan(main);
     expect(main).toBeLessThan(content);
     expect(content).toBeLessThan(footer);
+  });
+
+  it("renders the Chinese locale shell with its public prefix", () => {
+    const markup = renderToStaticMarkup(
+      <RootDocument lang="zh-CN" locale="zh">
+        page-content
+      </RootDocument>,
+    );
+
+    expect(markup).toContain('<html lang="zh-CN"');
+    expect(markup).toContain('href="/zh-CN"');
   });
 });

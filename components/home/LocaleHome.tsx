@@ -4,7 +4,7 @@ import { Container } from "@/components/ui/Container";
 import { StatusPanel } from "@/components/ui/StatusPanel";
 import { Surface } from "@/components/ui/Surface";
 import type { SelectedHomeContent } from "@/features/home";
-import { siteCopy, type SiteLocale } from "@/lib/i18n";
+import { localeRoute, siteCopy, type SiteLocale } from "@/lib/i18n";
 
 const homeCopy = {
   zh: {
@@ -167,7 +167,7 @@ export function LocaleHome({
                     {track.description[locale]}
                   </p>
                   <TrackedLink
-                    href={`/${locale}/${track.id}`}
+                    href={localeRoute(locale, `/${track.id}`)}
                     eventName="home_track_entry"
                     eventProperties={{ locale, domain: track.id }}
                     className="button-link button-link--quiet mt-6"
@@ -235,7 +235,7 @@ export function LocaleHome({
                   headingLevel={3}
                   actions={
                     <ButtonLink
-                      href={`/${locale}/${track.id}`}
+                      href={localeRoute(locale, `/${track.id}`)}
                       variant="secondary"
                     >
                       {copy.trackActions[track.id]}
@@ -264,7 +264,7 @@ export function LocaleHome({
               {tracks.map((track) => (
                 <ButtonLink
                   key={track.id}
-                  href={`/${locale}/${track.id}`}
+                  href={localeRoute(locale, `/${track.id}`)}
                   variant="secondary"
                 >
                   {track.title[locale]}

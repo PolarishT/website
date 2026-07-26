@@ -1,18 +1,32 @@
 import type { HtmlLanguage, SiteLocale } from "./types";
 
+const localeSegment: Record<SiteLocale, "zh-CN" | "en"> = {
+  zh: "zh-CN",
+  en: "en",
+};
+
 const localizedPath =
-  /^\/(?:zh|en)(\/(?:engineering|research|products)(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)?)?\/?$/;
+  /^\/(?:zh-CN|en)(\/(?:engineering|research|products)(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)?)?\/?$/;
 
 export function parseSiteLocale(value: string): SiteLocale | null {
-  return value === "zh" || value === "en" ? value : null;
+  if (value === "zh-CN") return "zh";
+  return value === "en" ? "en" : null;
 }
 
 export function toHtmlLang(locale: SiteLocale): HtmlLanguage {
   return locale === "zh" ? "zh-CN" : "en";
 }
 
-export function localeHome(locale: SiteLocale): `/${SiteLocale}` {
-  return `/${locale}`;
+export function localeHome(locale: SiteLocale): "/zh-CN" | "/en" {
+  return `/${localeSegment[locale]}`;
+}
+
+export function localeRoute(locale: SiteLocale, suffix = "") {
+  return `${localeHome(locale)}${suffix}`;
+}
+
+export function localePathSegment(locale: SiteLocale) {
+  return localeSegment[locale];
 }
 
 export function switchLocaleHref(

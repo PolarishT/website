@@ -14,7 +14,7 @@ import {
   resolveListingFilters,
   type RawSearchParams,
 } from "@/lib/content";
-import { parseSiteLocale } from "@/lib/i18n";
+import { localeRoute, parseSiteLocale } from "@/lib/i18n";
 import { buildLocalizedPageMetadata } from "@/lib/site-seo";
 
 const researchStages = ["planned", "active", "paused", "completed"] as const;
@@ -27,12 +27,12 @@ type ListingRouteProps = {
 export async function generateMetadata({ params }: ListingRouteProps) {
   const locale = parseSiteLocale((await params).locale);
   if (!locale) notFound();
-  const path = `/${locale}/research`;
+  const path = localeRoute(locale, "/research");
   return buildLocalizedPageMetadata(
     {
       locale,
       path,
-      alternatePath: `/${locale === "zh" ? "en" : "zh"}/research`,
+      alternatePath: localeRoute(locale === "zh" ? "en" : "zh", "/research"),
       title: locale === "zh" ? "研究｜Polaris" : "Research | Polaris",
       description:
         locale === "zh"
@@ -61,7 +61,7 @@ export default async function ResearchListing({
     id,
     label: researchStageCopy[locale][id],
   }));
-  const basePath = `/${locale}/research`;
+  const basePath = localeRoute(locale, "/research");
 
   return (
     <CollectionPage

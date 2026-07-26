@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { LanguageSwitcher } from "@/components/shell/LanguageSwitcher";
 import { MobileMenu } from "@/components/shell/MobileMenu";
 import { Container } from "@/components/ui/Container";
-import { siteCopy, type SiteLocale } from "@/lib/i18n";
+import { localeHome, siteCopy, type SiteLocale } from "@/lib/i18n";
 import { getSiteNavigation } from "@/lib/site-navigation";
 
 export function SiteHeader({ locale }: { locale: SiteLocale }) {
@@ -15,7 +15,7 @@ export function SiteHeader({ locale }: { locale: SiteLocale }) {
       <Container>
         <div className="relative flex min-h-14 items-center justify-between rounded-full border border-border bg-surface px-3 shadow-[var(--shadow-offset)] sm:px-5">
           <Link
-            href={`/${locale}`}
+            href={localeHome(locale)}
             aria-label={locale === "zh" ? "Polaris 首页" : "Polaris Home"}
             className="flex min-h-11 items-center gap-2 rounded-full px-2"
           >

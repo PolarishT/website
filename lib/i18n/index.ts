@@ -1,5 +1,7 @@
 export {
   localeHome,
+  localePathSegment,
+  localeRoute,
   parseSiteLocale,
   switchLocaleHref,
   toHtmlLang,

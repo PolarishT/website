@@ -6,6 +6,7 @@ import {
   type LocalizedContentEntry,
   type ParsedContentEntry,
 } from "./types";
+import { localeRoute } from "@/lib/i18n";
 
 export function localizeEntry(
   entry: ParsedContentEntry,
@@ -23,7 +24,7 @@ export function localizeEntry(
     locale,
     frontmatter: entry.sources[locale].frontmatter,
     body: entry.sources[locale].body,
-    href: `/${locale}/${route}/${entry.meta.slug}`,
+    href: localeRoute(locale, `/${route}/${entry.meta.slug}`),
   };
 }
 

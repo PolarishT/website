@@ -18,7 +18,7 @@ describe("Landing", () => {
     );
     expect(screen.getByRole("link", { name: "进入中文站" })).toHaveAttribute(
       "href",
-      "/zh",
+      "/zh-CN",
     );
     expect(
       screen.getByRole("link", { name: "Enter English Site" }),
