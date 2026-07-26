@@ -25,7 +25,7 @@ Blueprint 与 ADR 解释“为什么”，Engineering Handbook 规定“必须�
 - Phase 1 — Repository Foundation：已完成
 - Phase 2 — Design System and Application Shell：已完成
 - Phase 3 — Content Platform：已完成
-- Phase 4 — Platform Experiences：尚未开始
+- Phase 4 — Platform Experiences：已完成
 
 ## 读者路径
 

@@ -1,0 +1,31 @@
+{
+  "capturedAt": "2026-07-26T02:11:56.706Z",
+  "environment": {
+    "runtime": "v24.18.0",
+    "browser": "149.0.7827.55",
+    "url": "http://127.0.0.1:50332"
+  },
+  "routes": [
+    {
+      "path": "/",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "lcpMilliseconds": 44,
+      "cls": 0,
+      "tbtMilliseconds": 0
+    },
+    {
+      "path": "/en/products/bilingual-content-platform",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "lcpMilliseconds": 28,
+      "cls": 0.0001,
+      "tbtMilliseconds": 0
+    }
+  ],
+  "note": "Local production Chrome estimates; record only, not a score gate."
+}
