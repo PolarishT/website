@@ -16,13 +16,21 @@ for (const viewport of [
 
     for (const path of [
       "/",
-      "/design-system",
+      "/zh",
+      "/en",
+      "/zh/engineering",
+      "/en/engineering",
+      "/zh/research",
+      "/en/research",
+      "/zh/products",
+      "/en/products",
       "/zh/engineering/validated-content-graph",
       "/en/engineering/validated-content-graph",
       "/zh/research/retrieval-quality-evaluation",
       "/en/research/retrieval-quality-evaluation",
       "/zh/products/bilingual-content-platform",
       "/en/products/bilingual-content-platform",
+      "/design-system",
     ]) {
       await page.goto(path);
       const sizes = await page.evaluate(() => ({

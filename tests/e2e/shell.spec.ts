@@ -56,6 +56,25 @@ test("mobile menu supports button, selection, and Escape", async ({ page }) => {
   await expect(page).toHaveURL("/zh/engineering/validated-content-graph");
 });
 
+test("localized language switcher is reachable by keyboard", async ({
+  page,
+}) => {
+  await page.goto("/zh");
+  const switcher = page.getByRole("link", { name: "Switch to English" });
+
+  for (let index = 0; index < 10; index += 1) {
+    await page.keyboard.press("Tab");
+    if (
+      await switcher.evaluate((element) => document.activeElement === element)
+    ) {
+      break;
+    }
+  }
+
+  await expect(switcher).toBeFocused();
+  await expect(switcher).toHaveAttribute("href", "/en");
+});
+
 for (const viewport of [
   { name: "mobile", width: 390, height: 844 },
   { name: "desktop navigation", width: 1440, height: 1000 },

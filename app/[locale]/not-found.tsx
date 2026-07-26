@@ -1,1 +1,1 @@
-export { LocaleNotFoundFromParams as default } from "@/components/states/LocaleNotFoundFromParams";
+export { LocaleNotFound as default } from "@/components/states/LocaleRouteState";

@@ -176,13 +176,13 @@ body {
 }
 
 .filter-chip[aria-current="true"] {
-  border-color: var(--text);
-  background: var(--text);
-  color: var(--canvas);
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
 }
 
 .status-pill[data-tone="accent"] {
   border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
   color: var(--accent-text);
 }
 
@@ -196,6 +196,11 @@ body {
 .content-card:hover {
   transform: translate(-1px, -1px);
   box-shadow: 5px 5px 0 var(--border);
+}
+
+.content-prose :where(h1, h2, h3, h4, a, code),
+.content-card :where(h2, p) {
+  overflow-wrap: anywhere;
 }
 
 .landing-foyer::before {
@@ -304,6 +309,9 @@ body {
 }
 
 .content-prose table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
   width: 100%;
   border-collapse: collapse;
 }

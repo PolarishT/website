@@ -71,21 +71,23 @@ for (const path of ["/en/unknown", "/en/engineering/not-a-real-slug"]) {
   });
 }
 
-for (const viewport of [
-  { name: "mobile", width: 390, height: 844 },
-  { name: "desktop", width: 1440, height: 1000 },
+for (const path of [
+  "/",
+  "/zh",
+  "/en",
+  "/en/engineering",
+  "/en/research",
+  "/en/products",
+  "/en/engineering/validated-content-graph",
+  "/en/research/retrieval-quality-evaluation",
+  "/en/products/bilingual-content-platform",
 ]) {
-  test(`content detail passes accessibility and overflow at ${viewport.name}`, async ({
+  test(`${path} has no serious or critical accessibility violations`, async ({
     page,
   }) => {
-    await page.setViewportSize(viewport);
-    await page.goto("/en/research/retrieval-quality-evaluation");
-    const sizes = await page.evaluate(() => ({
-      clientWidth: document.documentElement.clientWidth,
-      scrollWidth: document.documentElement.scrollWidth,
-    }));
-    expect(sizes.scrollWidth).toBeLessThanOrEqual(sizes.clientWidth);
+    await page.goto(path);
     const results = await new AxeBuilder({ page }).analyze();
+
     expect(
       results.violations.filter((item) =>
         ["serious", "critical"].includes(item.impact ?? ""),
