@@ -2,14 +2,14 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 const publicPages = [
-  ["/zh-CN/engineering/validated-content-graph", "构建可校验的内容关系图"],
+  ["/zh/engineering/validated-content-graph", "构建可校验的内容关系图"],
   [
     "/en/engineering/validated-content-graph",
     "Building a Validated Content Graph",
   ],
-  ["/zh-CN/research/retrieval-quality-evaluation", "检索质量评估方法"],
+  ["/zh/research/retrieval-quality-evaluation", "检索质量评估方法"],
   ["/en/research/retrieval-quality-evaluation", "Evaluating Retrieval Quality"],
-  ["/zh-CN/products/bilingual-content-platform", "双语内容平台参考实现"],
+  ["/zh/products/bilingual-content-platform", "双语内容平台参考实现"],
   [
     "/en/products/bilingual-content-platform",
     "Bilingual Content Platform Reference",
@@ -27,7 +27,7 @@ for (const [path, title] of publicPages) {
 }
 
 for (const path of [
-  "/zh-CN/engineering/draft-validation-notes",
+  "/zh/engineering/draft-validation-notes",
   "/en/products/unknown-product",
 ]) {
   test(`${path} is not public`, async ({ page }) => {
@@ -73,7 +73,7 @@ for (const path of ["/en/unknown", "/en/engineering/not-a-real-slug"]) {
 
 for (const path of [
   "/",
-  "/zh-CN",
+  "/zh",
   "/en",
   "/en/engineering",
   "/en/research",
@@ -115,13 +115,13 @@ test("sitemap contains public alternates and no draft", async ({ request }) => {
 
   for (const path of [
     "/",
-    "/zh-CN",
+    "/zh",
     "/en",
-    "/zh-CN/engineering",
+    "/zh/engineering",
     "/en/engineering",
-    "/zh-CN/research",
+    "/zh/research",
     "/en/research",
-    "/zh-CN/products",
+    "/zh/products",
     "/en/products",
   ]) {
     entryFor(path);
@@ -129,15 +129,15 @@ test("sitemap contains public alternates and no draft", async ({ request }) => {
 
   for (const [zhPath, enPath] of [
     [
-      "/zh-CN/engineering/validated-content-graph",
+      "/zh/engineering/validated-content-graph",
       "/en/engineering/validated-content-graph",
     ],
     [
-      "/zh-CN/research/retrieval-quality-evaluation",
+      "/zh/research/retrieval-quality-evaluation",
       "/en/research/retrieval-quality-evaluation",
     ],
     [
-      "/zh-CN/products/bilingual-content-platform",
+      "/zh/products/bilingual-content-platform",
       "/en/products/bilingual-content-platform",
     ],
   ] as const) {

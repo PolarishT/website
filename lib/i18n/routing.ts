@@ -1,15 +1,15 @@
 import type { HtmlLanguage, SiteLocale } from "./types";
 
-const localeSegment: Record<SiteLocale, "zh-CN" | "en"> = {
-  zh: "zh-CN",
+const localeSegment: Record<SiteLocale, "zh" | "en"> = {
+  zh: "zh",
   en: "en",
 };
 
 const localizedPath =
-  /^\/(?:zh-CN|en)(\/(?:engineering|research|products)(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)?)?\/?$/;
+  /^\/(?:zh|en)(\/(?:engineering|research|products)(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)?)?\/?$/;
 
 export function parseSiteLocale(value: string): SiteLocale | null {
-  if (value === "zh-CN") return "zh";
+  if (value === "zh") return "zh";
   return value === "en" ? "en" : null;
 }
 
@@ -17,7 +17,7 @@ export function toHtmlLang(locale: SiteLocale): HtmlLanguage {
   return locale === "zh" ? "zh-CN" : "en";
 }
 
-export function localeHome(locale: SiteLocale): "/zh-CN" | "/en" {
+export function localeHome(locale: SiteLocale): "/zh" | "/en" {
   return `/${localeSegment[locale]}`;
 }
 

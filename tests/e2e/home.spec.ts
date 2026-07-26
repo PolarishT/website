@@ -16,7 +16,7 @@ test("Landing exposes explicit locale entries without redirecting", async ({
   await expect(page).toHaveURL("/");
   await expect(page.getByRole("link", { name: "进入中文站" })).toHaveAttribute(
     "href",
-    "/zh-CN",
+    "/zh",
   );
   await expect(
     page.getByRole("link", { name: "Enter English Site" }),
@@ -24,7 +24,7 @@ test("Landing exposes explicit locale entries without redirecting", async ({
 });
 
 for (const [path, title, track] of [
-  ["/zh-CN", "让判断形成系统。", "探索工程"],
+  ["/zh", "让判断形成系统。", "探索工程"],
   ["/en", "Turn judgment into systems.", "Explore Engineering"],
 ] as const) {
   test(`${path} renders a complete locale Home`, async ({ page }) => {
@@ -36,7 +36,7 @@ for (const [path, title, track] of [
     await expect(page.getByRole("link", { name: track })).toBeVisible();
     await expect(page.locator("html")).toHaveAttribute(
       "lang",
-      path === "/zh-CN" ? "zh-CN" : "en",
+      path === "/zh" ? "zh-CN" : "en",
     );
   });
 }

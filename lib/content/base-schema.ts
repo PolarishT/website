@@ -76,7 +76,7 @@ export const reservationRegistrySchema = z.array(
 );
 
 export function parseContentLocale(value: string): ContentLocale | null {
-  if (value === "zh-CN") return "zh";
+  if (value === "zh") return "zh";
   return contentLocales.includes(value as ContentLocale)
     ? (value as ContentLocale)
     : null;

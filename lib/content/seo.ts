@@ -13,7 +13,7 @@ function absolute(siteUrl: URL, href: string) {
 }
 
 function localizedHref(entry: LocalizedContentEntry, locale: ContentLocale) {
-  return localeRoute(locale, entry.href.replace(/^\/(zh-CN|en)/, ""));
+  return localeRoute(locale, entry.href.replace(/^\/(zh|en)/, ""));
 }
 
 function alternates(entry: LocalizedContentEntry, siteUrl: URL) {

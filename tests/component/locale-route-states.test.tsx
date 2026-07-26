@@ -37,12 +37,12 @@ describe("locale route states", () => {
 
     expect(screen.getByRole("link", { name: "返回中文首页" })).toHaveAttribute(
       "href",
-      "/zh-CN",
+      "/zh",
     );
   });
 
   it("uses the Chinese route parameter for localized loading", () => {
-    useParams.mockReturnValue({ locale: "zh-CN" });
+    useParams.mockReturnValue({ locale: "zh" });
     render(<LocaleLoading />);
 
     expect(

@@ -122,10 +122,9 @@ describe("content SEO", () => {
       "https://example.com/en/engineering/validated-content-graph",
     );
     expect(metadata.alternates?.languages).toEqual({
-      "zh-CN": "https://example.com/zh-CN/engineering/validated-content-graph",
+      "zh-CN": "https://example.com/zh/engineering/validated-content-graph",
       en: "https://example.com/en/engineering/validated-content-graph",
-      "x-default":
-        "https://example.com/zh-CN/engineering/validated-content-graph",
+      "x-default": "https://example.com/zh/engineering/validated-content-graph",
     });
   });
 
@@ -139,7 +138,7 @@ describe("content SEO", () => {
       type: "article",
       title: "内容关系图",
       description: "搜索摘要",
-      url: "https://example.com/zh-CN/engineering/validated-content-graph",
+      url: "https://example.com/zh/engineering/validated-content-graph",
       locale: "zh_CN",
       publishedTime: "2026-07-25",
       modifiedTime: "2026-07-25",

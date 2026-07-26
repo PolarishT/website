@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { classifyLocalePath } from "@/lib/i18n/proxy-routing";
 
 const publicDetails = new Set([
-  "/zh-CN/engineering/validated-content-graph",
+  "/zh/engineering/validated-content-graph",
   "/en/engineering/validated-content-graph",
 ]);
 
@@ -10,16 +10,16 @@ describe("locale proxy routing", () => {
   it.each([
     "/",
     "/design-system",
-    "/zh-CN",
+    "/zh",
     "/en/research",
-    "/zh-CN/engineering/validated-content-graph",
+    "/zh/engineering/validated-content-graph",
   ])("passes governed public routes through: %s", (pathname) => {
     expect(classifyLocalePath(pathname, publicDetails)).toEqual({
       kind: "next",
     });
   });
 
-  it.each(["/en/unknown", "/zh-CN/engineering/draft-entry"])(
+  it.each(["/en/unknown", "/zh/engineering/draft-entry"])(
     "selects a localized fallback for supported-locale misses: %s",
     (pathname) => {
       expect(classifyLocalePath(pathname, publicDetails)).toEqual({

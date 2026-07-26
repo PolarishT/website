@@ -29,7 +29,7 @@ describe("TrackedLink", () => {
     });
     render(
       <TrackedLink
-        href="/zh-CN"
+        href="/zh"
         eventName="landing_locale_entry"
         eventProperties={{ locale: "zh" }}
       >
@@ -41,7 +41,7 @@ describe("TrackedLink", () => {
     }).not.toThrow();
     expect(screen.getByRole("link", { name: "进入中文站" })).toHaveAttribute(
       "href",
-      "/zh-CN",
+      "/zh",
     );
   });
 });

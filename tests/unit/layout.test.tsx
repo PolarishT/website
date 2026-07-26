@@ -12,7 +12,7 @@ vi.mock("@vercel/analytics/next", () => ({
 }));
 
 vi.mock("next/navigation", () => ({
-  usePathname: () => "/zh-CN",
+  usePathname: () => "/zh",
   useSearchParams: () => new URLSearchParams(),
 }));
 
@@ -60,6 +60,6 @@ describe("RootDocument", () => {
     );
 
     expect(markup).toContain('<html lang="zh-CN"');
-    expect(markup).toContain('href="/zh-CN"');
+    expect(markup).toContain('href="/zh"');
   });
 });

@@ -80,6 +80,7 @@ test("reduced motion removes interactive displacement", async ({ browser }) => {
   await page.goto("/");
 
   const primaryAction = page.getByRole("link", { name: "进入中文站" });
+  await expect(primaryAction).toHaveAttribute("href", "/zh");
   await primaryAction.hover();
   const style = await primaryAction.evaluate((element) => {
     const computed = getComputedStyle(element);
@@ -94,7 +95,7 @@ test("reduced motion removes interactive displacement", async ({ browser }) => {
     style.transitionDuration.split(",").every((value) => value.trim() === "0s"),
   ).toBe(true);
 
-  await page.goto("/zh-CN/engineering/validated-content-graph");
+  await page.goto("/zh/engineering/validated-content-graph");
   await page.getByRole("button", { name: "打开导航" }).click();
   const menuMotion = await page
     .getByRole("navigation", { name: "移动导航" })
