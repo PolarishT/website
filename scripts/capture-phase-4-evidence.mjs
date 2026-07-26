@@ -1,6 +1,6 @@
 import { spawn } from "node:child_process";
 import { mkdir, writeFile } from "node:fs/promises";
-import { createServer } from "node:net";
+import { createConnection, createServer } from "node:net";
 import process from "node:process";
 import { chromium } from "@playwright/test";
 
@@ -58,6 +58,7 @@ const captures = [
 ];
 
 const server = spawn("pnpm", ["start"], {
+  detached: true,
   stdio: "inherit",
   env: { ...process.env, PORT: String(port) },
 });
@@ -149,18 +150,104 @@ async function waitForServerClose(timeoutMilliseconds) {
   return closed;
 }
 
-async function stopServer() {
-  if (serverCloseObserved || serverSpawnError) return;
+function serverPortRefusesConnections(timeoutMilliseconds) {
+  return new Promise((resolve, reject) => {
+    const connection = createConnection({ host: "127.0.0.1", port });
+    let settled = false;
+    const timeout = setTimeout(() => {
+      connection.destroy();
+      fail(
+        new Error(
+          `Production server port ${port} did not respond to closure check`,
+        ),
+      );
+    }, timeoutMilliseconds);
 
-  if (server.exitCode === null && server.signalCode === null) {
-    server.kill("SIGTERM");
+    function finish(result) {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timeout);
+      resolve(result);
+    }
+
+    function fail(error) {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timeout);
+      reject(error);
+    }
+
+    connection.once("connect", () => {
+      connection.destroy();
+      finish(false);
+    });
+    connection.once("error", (error) => {
+      if (error.code === "ECONNREFUSED") {
+        finish(true);
+        return;
+      }
+      fail(error);
+    });
+  });
+}
+
+async function waitForServerPortToClose(timeoutMilliseconds) {
+  const deadline = Date.now() + timeoutMilliseconds;
+
+  while (true) {
+    const remainingMilliseconds = deadline - Date.now();
+    if (remainingMilliseconds <= 0) return false;
+    if (
+      await serverPortRefusesConnections(Math.min(500, remainingMilliseconds))
+    ) {
+      return true;
+    }
+
+    const pauseMilliseconds = Math.min(200, deadline - Date.now());
+    if (pauseMilliseconds > 0) {
+      await new Promise((resolve) => setTimeout(resolve, pauseMilliseconds));
+    }
   }
-  if (await waitForServerClose(5000)) return;
+}
 
-  server.kill("SIGKILL");
-  if (await waitForServerClose(5000)) return;
+function signalServerProcessGroup(signal) {
+  if (!server.pid) {
+    throw new Error("Production server has no process-group leader");
+  }
 
-  throw new Error("Production server did not stop within 10000ms");
+  try {
+    process.kill(-server.pid, signal);
+  } catch (error) {
+    if (error.code !== "ESRCH") throw error;
+  }
+}
+
+async function serverStopped(timeoutMilliseconds) {
+  const [parentClosed, portClosed] = await Promise.all([
+    waitForServerClose(timeoutMilliseconds),
+    waitForServerPortToClose(timeoutMilliseconds),
+  ]);
+  return parentClosed && portClosed;
+}
+
+async function stopServer() {
+  if (serverSpawnError) return;
+
+  signalServerProcessGroup("SIGTERM");
+  if (await serverStopped(5000)) {
+    console.log(`Verified production server closure at ${baseURL}`);
+    return;
+  }
+
+  signalServerProcessGroup("SIGKILL");
+  if (await serverStopped(5000)) {
+    console.log(`Verified production server closure at ${baseURL}`);
+    return;
+  }
+
+  throw new Error(
+    "Production server process group did not stop and refuse connections within 10000ms",
+  );
 }
 
 function installMetricsObserver(page) {
