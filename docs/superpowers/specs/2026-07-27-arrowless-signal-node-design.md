@@ -1,23 +1,22 @@
-# Minimal Hero Locator Design
+# Hero Scroll Control Removal
 
 ## Goal
 
-Refine the centered Hero scroll control by removing all internal symbols and presenting it as a minimal geometric locator.
+Remove the centered Hero scroll control completely so the Hero ends cleanly without a bottom-edge affordance.
 
 ## Interaction
 
-- Keep the existing transparent 48 × 48 click target and four corner brackets.
-- Remove both the arrow and the signal point; render no glyph inside the control.
-- At rest, the four blue corner brackets provide the only visible affordance.
-- On hover or keyboard focus, expand the blue center fill and pull the corner brackets inward.
-- Preserve the existing localized accessible name, scroll target, focus outline, and reduced-motion behavior.
+- Remove the scroll-control link and all of its internal visual elements.
+- Remove the associated corner, fill, arrow, signal-point, hover, focus, pulse, and reduced-motion styles.
+- Do not leave an invisible click target or empty interactive element.
+- Preserve the full-height Hero, primary Hero action, Signal Flow animation, and the work-index anchor target.
 
 ## Scope
 
-Only the Hero scroll control markup, styles, and its focused regression test change. Hero layout, content, Signal Flow animation, navigation, and subsequent sections remain unchanged.
+Only the Hero scroll control markup, styles, localized control labels, and its focused regression tests change. Hero layout, content, primary action, Signal Flow animation, navigation, and subsequent sections remain unchanged.
 
 ## Verification
 
-- Confirm no arrow or signal-point element is rendered inside the scroll control.
-- Confirm the geometric locator changes visibly on hover.
+- Confirm no Hero scroll-control link or invisible click target is rendered.
+- Confirm the Hero still fills the first viewport and the primary action still targets the work index.
 - Run lint, type checking, unit tests, and the related Playwright regression suite.
