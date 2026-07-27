@@ -1,27 +1,49 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-test("Landing exposes explicit locale entries without redirecting", async ({
-  page,
-}) => {
-  const response = await page.goto("/");
+for (const { browserLocale, locale, title } of [
+  {
+    browserLocale: "zh-CN",
+    locale: "zh",
+    title: "让判断形成系统。",
+  },
+  {
+    browserLocale: "zh-Hant",
+    locale: "zh",
+    title: "让判断形成系统。",
+  },
+  {
+    browserLocale: "en-AU",
+    locale: "en",
+    title: "Turn judgment into systems.",
+  },
+  {
+    browserLocale: "fr-FR",
+    locale: "en",
+    title: "Turn judgment into systems.",
+  },
+] as const) {
+  test(`root redirects ${browserLocale} to /${locale}`, async ({
+    browser,
+    baseURL,
+  }) => {
+    const context = await browser.newContext({
+      baseURL,
+      locale: browserLocale,
+    });
+    const page = await context.newPage();
 
-  expect(response?.status()).toBe(200);
-  await expect(
-    page.getByRole("heading", {
-      level: 1,
-      name: "把复杂想法，做成可用系统。",
-    }),
-  ).toBeVisible();
-  await expect(page).toHaveURL("/");
-  await expect(page.getByRole("link", { name: "进入中文站" })).toHaveAttribute(
-    "href",
-    "/zh",
-  );
-  await expect(
-    page.getByRole("link", { name: "Enter English Site" }),
-  ).toHaveAttribute("href", "/en");
-});
+    const response = await page.goto("/");
+
+    expect(response?.status()).toBe(200);
+    await expect(page).toHaveURL(new RegExp(`/${locale}$`));
+    await expect(
+      page.getByRole("heading", { level: 1, name: title }),
+    ).toBeVisible();
+
+    await context.close();
+  });
+}
 
 for (const [path, title, track] of [
   ["/zh", "让判断形成系统。", "探索工程"],
@@ -100,6 +122,35 @@ test("Hero composition shifts upward only beyond mobile", async ({ page }) => {
   ).toBeLessThanOrEqual(1);
 });
 
+test("Home gently snaps two content sections unless motion is reduced", async ({
+  page,
+}) => {
+  await page.goto("/zh");
+
+  const readSnapState = async () =>
+    page.evaluate(() => ({
+      documentSnap: getComputedStyle(document.documentElement).scrollSnapType,
+      targets: [
+        ...document.querySelectorAll<HTMLElement>(".home-snap-section"),
+      ].map((target) => ({
+        align: getComputedStyle(target).scrollSnapAlign,
+        marginTop: getComputedStyle(target).scrollMarginTop,
+      })),
+    }));
+
+  const regular = await readSnapState();
+  expect(regular.documentSnap).toBe("y");
+  expect(regular.targets).toHaveLength(2);
+  expect(regular.targets.every(({ align }) => align === "start")).toBe(true);
+  expect(regular.targets.every(({ marginTop }) => marginTop === "112px")).toBe(
+    true,
+  );
+  await expect(page.getByRole("heading", { name: "当前工作" })).toHaveCount(0);
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  expect((await readSnapState()).documentSnap).toBe("none");
+});
+
 for (const viewport of [
   { name: "mobile", width: 390, height: 844 },
   { name: "tablet", width: 768, height: 1024 },
@@ -109,15 +160,14 @@ for (const viewport of [
     page,
   }) => {
     await page.setViewportSize(viewport);
-    await page.goto("/");
+    await page.goto("/zh");
 
     await expect(
       page.getByRole("heading", {
         level: 1,
-        name: "把复杂想法，做成可用系统。",
+        name: "让判断形成系统。",
       }),
     ).toBeVisible();
-    await expect(page.getByText("Ideas into working form.")).toBeVisible();
 
     const results = await new AxeBuilder({ page }).analyze();
     const blockingViolations = results.violations.filter((violation) =>

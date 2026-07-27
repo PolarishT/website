@@ -72,7 +72,6 @@ for (const path of ["/en/unknown", "/en/engineering/not-a-real-slug"]) {
 }
 
 for (const path of [
-  "/",
   "/zh",
   "/en",
   "/en/engineering",

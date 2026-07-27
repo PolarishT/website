@@ -20,7 +20,7 @@ async function expectVisibleControlsToMeetTouchTarget(
 }
 
 test("skip link moves keyboard focus to main content", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/zh");
   await page.keyboard.press("Tab");
 
   const skipLink = page.getByRole("link", { name: "跳到主要内容" });
@@ -70,7 +70,7 @@ for (const viewport of [
   }) => {
     await page.setViewportSize(viewport);
 
-    for (const path of ["/", "/design-system"]) {
+    for (const path of ["/zh", "/design-system"]) {
       await page.goto(path);
       await expectVisibleControlsToMeetTouchTarget(
         page,

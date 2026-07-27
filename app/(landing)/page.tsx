@@ -1,12 +1,11 @@
-import { LandingPage } from "@/components/landing/LandingPage";
-import { getSiteUrl } from "@/lib/content";
-import { buildLandingMetadata } from "@/lib/site-seo";
+import { headers } from "next/headers";
+import { redirect } from "next/navigation";
 
-export const metadata = {
-  metadataBase: getSiteUrl(),
-  ...buildLandingMetadata(getSiteUrl()),
-};
+import { localeHome, selectLocaleFromAcceptLanguage } from "@/lib/i18n";
 
-export default function Landing() {
-  return <LandingPage />;
+export default async function Landing() {
+  const acceptLanguage = (await headers()).get("accept-language");
+  const locale = selectLocaleFromAcceptLanguage(acceptLanguage);
+
+  redirect(localeHome(locale));
 }

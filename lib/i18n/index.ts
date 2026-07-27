@@ -7,6 +7,7 @@ export {
   toHtmlLang,
 } from "./routing";
 export { siteCopy, type SiteCopy } from "./copy";
+export { selectLocaleFromAcceptLanguage } from "./accept-language";
 export {
   siteLocales,
   type HtmlLanguage,

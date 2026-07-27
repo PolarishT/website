@@ -15,7 +15,6 @@ for (const viewport of [
     });
 
     for (const path of [
-      "/",
       "/zh",
       "/en",
       "/zh/engineering",

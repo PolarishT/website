@@ -90,6 +90,10 @@ html {
   background: var(--canvas);
 }
 
+html:has(.home-snap-section) {
+  scroll-snap-type: y proximity;
+}
+
 body {
   min-width: 20rem;
   margin: 0;
@@ -115,6 +119,11 @@ body {
 
 [id] {
   scroll-margin-top: var(--header-offset);
+}
+
+.home-snap-section {
+  scroll-margin-top: var(--header-offset);
+  scroll-snap-align: start;
 }
 
 .surface--shadow {
@@ -235,7 +244,6 @@ body {
   animation: signal-pulse 2.4s ease-out infinite;
 }
 
-.landing-foyer,
 .signal-hero {
   background-image:
     linear-gradient(
@@ -250,15 +258,6 @@ body {
   background-size: var(--grid-size) var(--grid-size);
 }
 
-.landing-foyer::before {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(100deg, var(--canvas) 24%, transparent 78%);
-  content: "";
-}
-
-.landing-map,
 .signal-stage {
   position: relative;
   overflow: hidden;
@@ -275,23 +274,6 @@ body {
     ),
     color-mix(in srgb, var(--surface) 88%, transparent);
   background-size: 1.9rem 1.9rem;
-}
-
-.landing-map::after {
-  position: absolute;
-  right: -10%;
-  bottom: 24%;
-  width: 70%;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--accent));
-  box-shadow: 0 0 0.75rem color-mix(in srgb, var(--accent) 48%, transparent);
-  content: "";
-  transform: rotate(-17deg);
-}
-
-.landing-map > * {
-  position: relative;
-  z-index: 1;
 }
 
 .signal-hero::after {
@@ -684,6 +666,10 @@ body {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  html:has(.home-snap-section) {
+    scroll-snap-type: none;
   }
 
   *,

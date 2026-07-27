@@ -21,9 +21,10 @@ describe("LocaleHome", () => {
     const engineeringLink = screen.getByRole("link", { name: "探索工程" });
     expect(engineeringLink).toHaveAttribute("href", "/zh/engineering");
     expect(engineeringLink).toHaveClass("card-link");
-    expect(
-      screen.getByRole("link", { name: "探索工作索引" }),
-    ).toHaveAttribute("href", "#home-tracks-title");
+    expect(screen.getByRole("link", { name: "探索工作索引" })).toHaveAttribute(
+      "href",
+      "#home-tracks-title",
+    );
     expect(screen.getByTestId("signal-flow")).toHaveAttribute(
       "aria-hidden",
       "true",
@@ -31,6 +32,10 @@ describe("LocaleHome", () => {
     expect(screen.getByText("信号摄取")).toBeInTheDocument();
     expect(screen.getByText("工程 / 研究 / 产品")).toBeInTheDocument();
     expect(screen.queryByText("03 nodes")).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("heading", { name: "当前工作" }),
+    ).not.toBeInTheDocument();
+    expect(container.querySelectorAll(".home-snap-section")).toHaveLength(2);
     expect(screen.getByRole("region", { name: "三条主线" })).toHaveAttribute(
       "data-work-index",
       "true",
@@ -69,6 +74,9 @@ describe("LocaleHome", () => {
     expect(
       screen.getByRole("link", { name: "Explore work index" }),
     ).toHaveAttribute("href", "#home-tracks-title");
+    expect(
+      screen.queryByRole("heading", { name: "Current work" }),
+    ).not.toBeInTheDocument();
   });
 
   it("features one real selection without repeating it into empty tracks", () => {

@@ -28,7 +28,7 @@ function contrastRatio(first: string, second: string) {
 test("dark preference activates the approved canvas", async ({ browser }) => {
   const context = await browser.newContext({ colorScheme: "dark" });
   const page = await context.newPage();
-  await page.goto("/");
+  await page.goto("/en");
 
   const background = await page
     .locator("body")
@@ -43,7 +43,7 @@ for (const colorScheme of ["light", "dark"] as const) {
   }) => {
     const context = await browser.newContext({ colorScheme });
     const page = await context.newPage();
-    await page.goto("/");
+    await page.goto("/en");
 
     const colors = await page.locator("body").evaluate((element) => {
       const selection = getComputedStyle(element, "::selection");
@@ -121,10 +121,10 @@ test("reduced motion removes interactive displacement", async ({ browser }) => {
     viewport: { width: 390, height: 844 },
   });
   const page = await context.newPage();
-  await page.goto("/");
+  await page.goto("/zh");
 
-  const primaryAction = page.getByRole("link", { name: "进入中文站" });
-  await expect(primaryAction).toHaveAttribute("href", "/zh");
+  const primaryAction = page.getByRole("link", { name: "探索工作索引" });
+  await expect(primaryAction).toHaveAttribute("href", "#home-tracks-title");
   await primaryAction.hover();
   const style = await primaryAction.evaluate((element) => {
     const computed = getComputedStyle(element);
@@ -138,8 +138,6 @@ test("reduced motion removes interactive displacement", async ({ browser }) => {
   expect(
     style.transitionDuration.split(",").every((value) => value.trim() === "0s"),
   ).toBe(true);
-
-  await page.goto("/zh");
   const signalMotion = await page
     .locator(".signal-flow__route")
     .first()

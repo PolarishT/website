@@ -13,9 +13,6 @@ const homeCopy = {
     title: "让判断形成系统。",
     description:
       "从工程实践、研究证据到产品构建，持续记录复杂问题如何成为可使用的软件。",
-    current: "当前工作",
-    currentDescription:
-      "围绕可靠的软件基础、可检验的智能系统与真实产品边界，持续推进公开工作。",
     signalKicker: "信号摄取",
     signalDomains: "工程 / 研究 / 产品",
     signalStage: "证据 → 工作形态",
@@ -34,9 +31,6 @@ const homeCopy = {
     title: "Turn judgment into systems.",
     description:
       "From engineering practice and research evidence to products, follow how complex questions become usable software.",
-    current: "Current work",
-    currentDescription:
-      "Advancing dependable foundations, testable intelligent systems, and honest product boundaries through public work.",
     signalKicker: "Signal ingestion",
     signalDomains: "Engineering / Research / Products",
     signalStage: "Evidence → Working form",
@@ -139,7 +133,7 @@ export function LocaleHome({
       <section
         aria-labelledby="home-tracks-title"
         data-work-index="true"
-        className="py-[var(--space-section)]"
+        className="home-snap-section py-[var(--space-section)]"
       >
         <Container>
           <h2
@@ -185,33 +179,8 @@ export function LocaleHome({
       </section>
 
       <section
-        aria-labelledby="current-work-title"
-        className="border-y border-border py-10"
-      >
-        <Container>
-          <Surface className="grid gap-6 p-6 sm:grid-cols-[auto_1fr] sm:items-center sm:p-8">
-            <span
-              aria-hidden="true"
-              className="size-3 rounded-full bg-accent shadow-[0_0_0_0.4rem_color-mix(in_srgb,var(--accent)_18%,transparent)]"
-            />
-            <div>
-              <h2
-                id="current-work-title"
-                className="font-display text-3xl sm:text-4xl"
-              >
-                {copy.current}
-              </h2>
-              <p className="mt-3 max-w-[70ch] leading-7 text-muted">
-                {copy.currentDescription}
-              </p>
-            </div>
-          </Surface>
-        </Container>
-      </section>
-
-      <section
         aria-labelledby="selected-content-title"
-        className="border-y border-border py-[var(--space-section)]"
+        className="home-snap-section border-y border-border py-[var(--space-section)]"
       >
         <Container>
           <h2

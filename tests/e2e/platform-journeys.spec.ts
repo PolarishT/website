@@ -3,7 +3,6 @@ import { expect, test } from "@playwright/test";
 const journeys = [
   {
     locale: "zh",
-    entry: "进入中文站",
     home: "让判断形成系统。",
     tracks: [
       ["探索工程", "工程", "构建可校验的内容关系图"],
@@ -13,7 +12,6 @@ const journeys = [
   },
   {
     locale: "en",
-    entry: "Enter English Site",
     home: "Turn judgment into systems.",
     tracks: [
       [
@@ -29,11 +27,10 @@ const journeys = [
 
 for (const journey of journeys) {
   for (const [trackAction, listingTitle, detailTitle] of journey.tracks) {
-    test(`${journey.locale} Landing to ${listingTitle} detail uses three interactions`, async ({
+    test(`${journey.locale} Home to ${listingTitle} detail uses two interactions`, async ({
       page,
     }) => {
-      await page.goto("/");
-      await page.getByRole("link", { name: journey.entry }).click();
+      await page.goto(`/${journey.locale}`);
       await expect(
         page.getByRole("heading", { level: 1, name: journey.home }),
       ).toBeVisible();
