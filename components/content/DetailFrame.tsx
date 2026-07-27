@@ -1,4 +1,5 @@
 import type { ComponentType, ReactNode } from "react";
+import Link from "next/link";
 import { RelatedContent } from "@/components/content/RelatedContent";
 import { Container } from "@/components/ui/Container";
 import { StatusPill } from "@/components/ui/StatusPill";
@@ -30,6 +31,9 @@ export function DetailFrame({
   domainSections: ReactNode;
 }) {
   const archived = entry.locale === "zh" ? "已归档" : "Archived";
+  const collectionHref = entry.href.split("/").slice(0, -1).join("/");
+  const backLabel =
+    entry.locale === "zh" ? "返回内容索引" : "Back to content index";
 
   return (
     <Container className="py-[var(--space-section)]">
@@ -37,7 +41,14 @@ export function DetailFrame({
         lang={entry.locale === "zh" ? "zh-CN" : "en"}
         className="mx-auto max-w-[72ch]"
       >
-        <Surface as="section" shadow className="p-6 sm:p-8">
+        <Link
+          href={collectionHref}
+          aria-label={backLabel}
+          className="detail-back-link mb-6 inline-flex min-h-11 items-center font-mono text-xs uppercase tracking-[0.12em] text-accent-text"
+        >
+          ← {backLabel}
+        </Link>
+        <Surface as="section" className="detail-surface p-6 sm:p-8">
           <header>
             <p className="font-mono text-xs uppercase tracking-[0.16em] text-accent-text">
               {eyebrow}

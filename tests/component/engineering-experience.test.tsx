@@ -21,6 +21,9 @@ describe("Engineering experience", () => {
     );
 
     expect(screen.getByRole("article")).toHaveAttribute("lang", "en");
+    expect(
+      screen.getByRole("link", { name: "Back to content index" }),
+    ).toHaveAttribute("href", "/en/engineering");
     expect(screen.getByText("8 min read")).toBeInTheDocument();
     expect(screen.getAllByText("Architecture").length).toBeGreaterThan(0);
     expect(screen.getByText("TypeScript")).toBeInTheDocument();

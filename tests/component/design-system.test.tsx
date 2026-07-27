@@ -13,8 +13,13 @@ describe("DesignSystemPage", () => {
     expect(
       screen.getByRole("heading", { level: 1, name: "设计系统检查页" }),
     ).toBeInTheDocument();
-    expect(screen.getByText("Light / Warm Paper")).toBeInTheDocument();
-    expect(screen.getByText("Dark / Deep Ink")).toBeInTheDocument();
+    expect(screen.getByText("Light / Signal Frost")).toBeInTheDocument();
+    expect(screen.getByText("Dark / Deep Navy")).toBeInTheDocument();
+    expect(screen.getByText("Display / Geist Sans")).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "信号流与动效" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/prefers-reduced-motion/)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "主要操作" })).toHaveAttribute(
       "data-variant",
       "primary",

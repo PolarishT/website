@@ -67,4 +67,27 @@ describe("content collection primitives", () => {
       "/en/engineering",
     );
   });
+
+  it("exposes populated results as a technical content index", () => {
+    render(
+      <CollectionPage
+        locale="en"
+        title="Engineering"
+        description="Engineering practice."
+        total={1}
+        filtered={1}
+        clearHref="/en/engineering"
+        filters={null}
+      >
+        <article>Indexed entry</article>
+      </CollectionPage>,
+    );
+
+    expect(
+      screen.getByRole("region", { name: "Content index" }),
+    ).toHaveTextContent("Indexed entry");
+    expect(
+      screen.getByRole("link", { name: "Back to work index" }),
+    ).toHaveAttribute("href", "/en#home-tracks-title");
+  });
 });

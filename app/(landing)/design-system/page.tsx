@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SignalFlow } from "@/components/home/SignalFlow";
 import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { StatusPanel } from "@/components/ui/StatusPanel";
@@ -17,6 +18,7 @@ const colorTokens = [
   "border",
   "accent",
   "accent-text",
+  "signal-secondary",
   "focus",
 ] as const;
 
@@ -28,6 +30,7 @@ const tokenClass = {
   border: "bg-border",
   accent: "bg-accent",
   "accent-text": "bg-accent-text",
+  "signal-secondary": "bg-signal-secondary",
   focus: "bg-focus",
 } as const;
 
@@ -52,8 +55,8 @@ export default function DesignSystemPage() {
         </h2>
         <div className="grid gap-5 lg:grid-cols-2">
           {[
-            ["theme-preview--light", "Light / Warm Paper"],
-            ["theme-preview--dark", "Dark / Deep Ink"],
+            ["theme-preview--light", "Light / Signal Frost"],
+            ["theme-preview--dark", "Dark / Deep Navy"],
           ].map(([themeClass, label]) => (
             <div
               key={label}
@@ -78,13 +81,37 @@ export default function DesignSystemPage() {
         </div>
       </section>
 
+      <section aria-labelledby="motion-title" className="space-y-6">
+        <h2 id="motion-title" className="font-display text-4xl">
+          信号流与动效
+        </h2>
+        <Surface className="grid gap-8 p-6 lg:grid-cols-[1.2fr_0.8fr] lg:p-8">
+          <div className="signal-stage min-h-72">
+            <p className="signal-stage__label">证据 → 工作形态</p>
+            <SignalFlow />
+          </div>
+          <div className="space-y-4 self-center">
+            <p className="font-mono text-xs uppercase tracking-[0.16em] text-accent-text">
+              Motion / Signal Flow
+            </p>
+            <p className="leading-7 text-muted">
+              路径只表达实践、证据与系统之间的方向关系；网格保持静态，扫描与数据包保持低频。
+            </p>
+            <p className="font-mono text-xs leading-6 text-muted">
+              prefers-reduced-motion:
+              路径停止偏移，移动数据包隐藏，信息层级保持完整。
+            </p>
+          </div>
+        </Surface>
+      </section>
+
       <section aria-labelledby="type-title" className="space-y-6">
         <h2 id="type-title" className="font-display text-4xl">
           排版
         </h2>
         <Surface className="space-y-8 p-6 sm:p-8">
           <div>
-            <p className="font-mono text-xs text-muted">Display / Newsreader</p>
+            <p className="font-mono text-xs text-muted">Display / Geist Sans</p>
             <p className="mt-2 font-display text-5xl">复杂想法，可用系统。</p>
           </div>
           <div>
@@ -117,21 +144,19 @@ export default function DesignSystemPage() {
               不可用
             </ButtonLink>
           </div>
-          <div className="rounded-full border border-border bg-surface p-3 shadow-[var(--shadow-offset)]">
+          <div className="border border-border bg-surface p-3">
             <div className="flex min-h-11 items-center justify-between gap-4 px-2">
               <span className="font-mono text-sm tracking-[0.14em]">
                 POLARIS
               </span>
               <span className="text-sm text-muted">
-                胶囊 Header / Capsule Header
+                Signal Header / Brand + Locale
               </span>
             </div>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
             <Surface className="p-6">标准 Surface</Surface>
-            <Surface shadow className="p-6">
-              Offset Shadow Surface
-            </Surface>
+            <Surface className="p-6">Signal Surface</Surface>
           </div>
           <dl className="grid gap-4 font-mono text-sm sm:grid-cols-2 lg:grid-cols-4">
             <div>
@@ -140,15 +165,15 @@ export default function DesignSystemPage() {
             </div>
             <div>
               <dt className="text-muted">Radius</dt>
-              <dd>14–16px / pill</dd>
+              <dd>0–8px / compact</dd>
             </div>
             <div>
               <dt className="text-muted">Shadow</dt>
-              <dd>3px solid offset</dd>
+              <dd>subtle elevation</dd>
             </div>
             <div>
               <dt className="text-muted">Motion</dt>
-              <dd>160ms / 240ms</dd>
+              <dd>160ms / 5.5s signal</dd>
             </div>
           </dl>
         </Surface>

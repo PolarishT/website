@@ -22,7 +22,7 @@ export function LanguageSwitcher({
       hrefLang={toHtmlLang(target)}
       lang={toHtmlLang(target)}
       aria-label={targetLabel}
-      className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-border px-3 font-mono text-xs"
+      className="inline-flex min-h-11 min-w-11 items-center justify-center border border-border px-3 font-mono text-xs transition-colors hover:border-accent hover:text-accent-text"
     >
       {target === "zh" ? "中文" : "EN"}
     </Link>

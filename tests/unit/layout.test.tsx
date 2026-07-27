@@ -4,7 +4,6 @@ import { describe, expect, it, vi } from "vitest";
 vi.mock("next/font/google", () => ({
   Geist: () => ({ variable: "--font-geist-sans" }),
   Geist_Mono: () => ({ variable: "--font-geist-mono" }),
-  Newsreader: () => ({ variable: "--font-newsreader" }),
 }));
 
 vi.mock("@vercel/analytics/next", () => ({
@@ -25,7 +24,8 @@ describe("RootDocument", () => {
     );
 
     expect(markup).toContain('<html lang="zh-CN"');
-    expect(markup).toContain("--font-newsreader");
+    expect(markup).toContain('data-scroll-behavior="smooth"');
+    expect(markup).not.toContain("--font-newsreader");
     expect(markup).toContain("landing-content");
     expect(markup).not.toContain("<header");
     expect(markup).not.toContain("<footer");

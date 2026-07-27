@@ -29,31 +29,17 @@ test("skip link moves keyboard focus to main content", async ({ page }) => {
   await expect(page.locator("#main-content")).toBeFocused();
 });
 
-test("mobile menu supports button, selection, and Escape", async ({ page }) => {
+test("mobile shell keeps navigation focused on locale and context", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/zh/engineering/validated-content-graph");
 
-  const trigger = page.getByRole("button", { name: "打开导航" });
-  await trigger.click();
-  const closeTrigger = page.getByRole("button", { name: "关闭导航" });
-  await expect(closeTrigger).toHaveAttribute("aria-expanded", "true");
-  await page.keyboard.press("Escape");
-  await expect(trigger).toHaveAttribute("aria-expanded", "false");
-  await expect(trigger).toBeFocused();
-
-  await trigger.click();
-  const engineeringLink = page
-    .getByRole("navigation", { name: "移动导航" })
-    .getByRole("link", {
-      name: "工程",
-    });
-  await expect(engineeringLink).toHaveAttribute("href", "/zh/engineering");
-  await engineeringLink.evaluate((element) => {
-    element.addEventListener("click", (event) => event.preventDefault());
-  });
-  await engineeringLink.click();
-  await expect(trigger).toHaveAttribute("aria-expanded", "false");
-  await expect(page).toHaveURL("/zh/engineering/validated-content-graph");
+  await expect(page.locator("header[data-shell='signal']")).toBeVisible();
+  await expect(page.getByRole("button", { name: "打开导航" })).toHaveCount(0);
+  await expect(
+    page.getByRole("link", { name: "返回内容索引" }),
+  ).toHaveAttribute("href", "/zh/engineering");
 });
 
 test("localized language switcher is reachable by keyboard", async ({

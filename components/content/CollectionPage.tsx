@@ -40,7 +40,15 @@ export function CollectionPage({
   return (
     <Container className="py-[var(--space-section)]">
       <header className="max-w-[var(--measure-body)]">
-        <h1 className="font-display text-5xl sm:text-6xl">{title}</h1>
+        <ButtonLink
+          href={`/${locale}#home-tracks-title`}
+          variant="quiet"
+          aria-label={locale === "zh" ? "返回工作索引" : "Back to work index"}
+        >
+          <span aria-hidden="true">←</span>{" "}
+          {locale === "zh" ? "返回工作索引" : "Back to work index"}
+        </ButtonLink>
+        <h1 className="mt-8 font-display text-5xl sm:text-6xl">{title}</h1>
         <p className="mt-5 text-lg leading-8 text-muted">{description}</p>
       </header>
       {filters ? <div className="mt-8">{filters}</div> : null}
@@ -65,7 +73,15 @@ export function CollectionPage({
           />
         </div>
       ) : (
-        <div className="mt-10 grid gap-5 md:grid-cols-2">{children}</div>
+        <div
+          role="region"
+          aria-label={locale === "zh" ? "内容索引" : "Content index"}
+          className={`content-index mt-10 grid gap-0 border border-border ${
+            filtered === 1 ? "md:grid-cols-1" : "md:grid-cols-2"
+          }`}
+        >
+          {children}
+        </div>
       )}
     </Container>
   );

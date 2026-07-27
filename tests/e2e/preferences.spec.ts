@@ -33,7 +33,7 @@ test("dark preference activates the approved canvas", async ({ browser }) => {
   const background = await page
     .locator("body")
     .evaluate((element) => getComputedStyle(element).backgroundColor);
-  expect(background).toBe("rgb(24, 21, 23)");
+  expect(background).toBe("rgb(7, 16, 31)");
   await context.close();
 });
 
@@ -69,6 +69,50 @@ for (const colorScheme of ["light", "dark"] as const) {
     ).toBeGreaterThanOrEqual(4.5);
     await context.close();
   });
+
+  test(`signal hover states keep readable foregrounds in ${colorScheme} mode`, async ({
+    browser,
+  }) => {
+    const context = await browser.newContext({ colorScheme });
+    const page = await context.newPage();
+    await page.goto("/en");
+
+    const primaryAction = page.getByRole("link", {
+      name: "Explore work index",
+    });
+    await primaryAction.hover();
+    await page.waitForTimeout(250);
+    const primaryColors = await primaryAction.evaluate((element) => {
+      const style = getComputedStyle(element);
+      return { foreground: style.color, background: style.backgroundColor };
+    });
+    expect(
+      contrastRatio(primaryColors.foreground, primaryColors.background),
+    ).toBeGreaterThanOrEqual(4.5);
+
+    const selectedCard = page
+      .getByRole("region", { name: "Selected content" })
+      .getByRole("article")
+      .first();
+    await selectedCard.hover();
+    await page.waitForTimeout(250);
+    const selectedLink = selectedCard.getByRole("link");
+    const cardColors = await selectedCard.evaluate((element) => {
+      const style = getComputedStyle(element);
+      return { foreground: style.color, background: style.backgroundColor };
+    });
+    const linkColors = await selectedLink.evaluate((element) => {
+      const style = getComputedStyle(element);
+      return { foreground: style.color, background: style.backgroundColor };
+    });
+    expect(
+      contrastRatio(cardColors.foreground, cardColors.background),
+    ).toBeGreaterThanOrEqual(4.5);
+    expect(
+      contrastRatio(linkColors.foreground, linkColors.background),
+    ).toBeGreaterThanOrEqual(4.5);
+    await context.close();
+  });
 }
 
 test("reduced motion removes interactive displacement", async ({ browser }) => {
@@ -95,18 +139,17 @@ test("reduced motion removes interactive displacement", async ({ browser }) => {
     style.transitionDuration.split(",").every((value) => value.trim() === "0s"),
   ).toBe(true);
 
-  await page.goto("/zh/engineering/validated-content-graph");
-  await page.getByRole("button", { name: "打开导航" }).click();
-  const menuMotion = await page
-    .getByRole("navigation", { name: "移动导航" })
-    .evaluate((element) => {
-      const computed = getComputedStyle(element);
-      return {
-        animationDuration: computed.animationDuration,
-        transform: computed.transform,
-      };
-    });
-  expect(menuMotion.animationDuration).toBe("0s");
-  expect(menuMotion.transform).toBe("none");
+  await page.goto("/zh");
+  const signalMotion = await page
+    .locator(".signal-flow__route")
+    .first()
+    .evaluate((element) => ({
+      animationDuration: getComputedStyle(element).animationDuration,
+    }));
+  expect(signalMotion.animationDuration).toBe("0s");
+  await expect(page.locator(".signal-flow__packet")).toHaveCSS(
+    "display",
+    "none",
+  );
   await context.close();
 });

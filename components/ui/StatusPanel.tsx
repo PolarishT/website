@@ -42,7 +42,6 @@ export function StatusPanel({
   return (
     <Surface
       as="section"
-      shadow
       role={roleByKind[kind]}
       aria-labelledby={headingId}
       aria-live={kind === "loading" ? "polite" : undefined}

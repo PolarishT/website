@@ -3,6 +3,7 @@ import { TrackedLink } from "@/components/analytics/TrackedLink";
 import { Container } from "@/components/ui/Container";
 import { StatusPanel } from "@/components/ui/StatusPanel";
 import { Surface } from "@/components/ui/Surface";
+import { SignalFlow } from "@/components/home/SignalFlow";
 import type { SelectedHomeContent } from "@/features/home";
 import { localeRoute, siteCopy, type SiteLocale } from "@/lib/i18n";
 
@@ -15,11 +16,13 @@ const homeCopy = {
     current: "当前工作",
     currentDescription:
       "围绕可靠的软件基础、可检验的智能系统与真实产品边界，持续推进公开工作。",
+    signalKicker: "信号摄取",
+    signalDomains: "工程 / 研究 / 产品",
+    signalStage: "证据 → 工作形态",
+    signalLegend: ["实践", "证据", "系统"],
+    signalAction: "探索工作索引",
     tracks: "三条主线",
     selected: "精选内容",
-    explore: "继续探索",
-    exploreDescription:
-      "从完整列表继续阅读，按自己的路径理解判断、证据与实现。",
     trackActions: {
       engineering: "探索工程",
       research: "探索研究",
@@ -34,11 +37,13 @@ const homeCopy = {
     current: "Current work",
     currentDescription:
       "Advancing dependable foundations, testable intelligent systems, and honest product boundaries through public work.",
+    signalKicker: "Signal ingestion",
+    signalDomains: "Engineering / Research / Products",
+    signalStage: "Evidence → Working form",
+    signalLegend: ["Practice", "Evidence", "System"],
+    signalAction: "Explore work index",
     tracks: "Three tracks",
     selected: "Selected content",
-    explore: "Keep exploring",
-    exploreDescription:
-      "Continue through the complete collections and follow judgment, evidence, and implementation in your own order.",
     trackActions: {
       engineering: "Explore Engineering",
       research: "Explore Research",
@@ -96,19 +101,86 @@ export function LocaleHome({
 
   return (
     <>
-      <section className="relative overflow-hidden py-[var(--space-section)]">
-        <Container className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
-          <div className="space-y-6">
+      <section className="signal-hero relative overflow-hidden border-b border-border">
+        <div className="signal-scan" aria-hidden="true" />
+        <Container className="signal-hero__layout relative grid min-h-[34rem] gap-0 lg:grid-cols-[1.02fr_0.98fr]">
+          <div className="signal-hero__column flex flex-col justify-center py-[var(--space-section)] lg:pr-12">
             <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent-text">
               {copy.eyebrow}
             </p>
-            <h1 className="max-w-[12ch] font-display text-[clamp(3.5rem,8vw,7rem)] leading-[0.94] tracking-[-0.035em]">
+            <h1 className="mt-8 max-w-[10ch] font-display text-[clamp(3.5rem,8vw,7rem)] leading-[0.9] tracking-[-0.065em]">
               {copy.title}
             </h1>
+            <p className="mt-8 max-w-[48ch] text-lg leading-8 text-muted">
+              {copy.description}
+            </p>
+            <ButtonLink href="#home-tracks-title" className="mt-8 w-fit">
+              {copy.signalAction}
+            </ButtonLink>
           </div>
-          <p className="max-w-[48ch] text-lg leading-8 text-muted lg:pb-2">
-            {copy.description}
-          </p>
+          <div className="signal-hero__column signal-visual flex flex-col justify-center py-10 lg:pl-10">
+            <div className="mb-5 flex justify-between font-mono text-[0.68rem] uppercase tracking-[0.14em] text-muted">
+              <span>{copy.signalKicker}</span>
+              <span>{copy.signalDomains}</span>
+            </div>
+            <div className="signal-stage">
+              <p className="signal-stage__label">{copy.signalStage}</p>
+              <SignalFlow />
+              <div className="signal-stage__legend" aria-hidden="true">
+                {copy.signalLegend.map((label) => (
+                  <span key={label}>{label}</span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      <section
+        aria-labelledby="home-tracks-title"
+        data-work-index="true"
+        className="py-[var(--space-section)]"
+      >
+        <Container>
+          <h2
+            id="home-tracks-title"
+            className="font-display text-4xl sm:text-5xl"
+          >
+            {copy.tracks}
+          </h2>
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
+            {tracks.map((track) => (
+              <Surface
+                as="article"
+                key={track.id}
+                aria-labelledby={`track-${track.id}-title`}
+                className="flex min-h-72 flex-col justify-between p-6"
+              >
+                <p className="font-mono text-xs text-accent-text">
+                  {track.index}
+                </p>
+                <div>
+                  <h3
+                    id={`track-${track.id}-title`}
+                    className="font-display text-4xl"
+                  >
+                    {track.title[locale]}
+                  </h3>
+                  <p className="mt-4 leading-7 text-muted">
+                    {track.description[locale]}
+                  </p>
+                  <TrackedLink
+                    href={localeRoute(locale, `/${track.id}`)}
+                    eventName="home_track_entry"
+                    eventProperties={{ locale, domain: track.id }}
+                    className="card-link button-link button-link--quiet mt-6"
+                  >
+                    {copy.trackActions[track.id]}
+                  </TrackedLink>
+                </div>
+              </Surface>
+            ))}
+          </div>
         </Container>
       </section>
 
@@ -138,50 +210,6 @@ export function LocaleHome({
       </section>
 
       <section
-        aria-labelledby="home-tracks-title"
-        className="py-[var(--space-section)]"
-      >
-        <Container>
-          <h2
-            id="home-tracks-title"
-            className="font-display text-4xl sm:text-5xl"
-          >
-            {copy.tracks}
-          </h2>
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
-            {tracks.map((track) => (
-              <Surface
-                as="article"
-                shadow
-                key={track.id}
-                className="flex min-h-72 flex-col justify-between p-6"
-              >
-                <p className="font-mono text-xs text-accent-text">
-                  {track.index}
-                </p>
-                <div>
-                  <h3 className="font-display text-4xl">
-                    {track.title[locale]}
-                  </h3>
-                  <p className="mt-4 leading-7 text-muted">
-                    {track.description[locale]}
-                  </p>
-                  <TrackedLink
-                    href={localeRoute(locale, `/${track.id}`)}
-                    eventName="home_track_entry"
-                    eventProperties={{ locale, domain: track.id }}
-                    className="button-link button-link--quiet mt-6"
-                  >
-                    {copy.trackActions[track.id]}
-                  </TrackedLink>
-                </div>
-              </Surface>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      <section
         aria-labelledby="selected-content-title"
         className="border-y border-border py-[var(--space-section)]"
       >
@@ -200,7 +228,7 @@ export function LocaleHome({
                   as="article"
                   key={track.id}
                   data-home-featured={selectedCount === 1 || undefined}
-                  className={`flex min-h-72 flex-col justify-between p-6 ${
+                  className={`content-card flex min-h-72 flex-col justify-between p-6 ${
                     selectedCount === 1
                       ? "lg:col-start-1 lg:row-start-1 lg:row-span-2 lg:min-h-full"
                       : ""
@@ -219,7 +247,7 @@ export function LocaleHome({
                     <ButtonLink
                       href={entry.href}
                       variant="secondary"
-                      className="mt-6"
+                      className="card-link mt-6"
                     >
                       {entry.frontmatter.title}
                     </ButtonLink>
@@ -244,33 +272,6 @@ export function LocaleHome({
                 />
               );
             })}
-          </div>
-        </Container>
-      </section>
-
-      <section
-        aria-labelledby="explore-title"
-        className="py-[var(--space-section)]"
-      >
-        <Container className="grid gap-8 lg:grid-cols-[0.7fr_1.3fr]">
-          <h2 id="explore-title" className="font-display text-4xl sm:text-5xl">
-            {copy.explore}
-          </h2>
-          <div>
-            <p className="max-w-[60ch] text-lg leading-8 text-muted">
-              {copy.exploreDescription}
-            </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              {tracks.map((track) => (
-                <ButtonLink
-                  key={track.id}
-                  href={localeRoute(locale, `/${track.id}`)}
-                  variant="secondary"
-                >
-                  {track.title[locale]}
-                </ButtonLink>
-              ))}
-            </div>
           </div>
         </Container>
       </section>

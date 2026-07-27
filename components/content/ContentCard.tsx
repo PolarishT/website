@@ -16,16 +16,14 @@ export function ContentCard({
   tagLabels: readonly string[];
 }) {
   return (
-    <Surface
-      as="article"
-      shadow
-      className="content-card flex h-full flex-col p-6"
-    >
+    <Surface as="article" className="content-card flex h-full flex-col p-6">
       <p className="font-mono text-xs uppercase tracking-[0.16em] text-accent-text">
         {eyebrow}
       </p>
       <h2 className="mt-4 font-display text-3xl leading-tight">
-        <Link href={entry.href}>{entry.frontmatter.title}</Link>
+        <Link className="card-link" href={entry.href}>
+          {entry.frontmatter.title}
+        </Link>
       </h2>
       <p className="mt-4 flex-1 leading-7 text-muted">
         {entry.frontmatter.description}

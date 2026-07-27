@@ -6,7 +6,7 @@ import { localeHome } from "@/lib/i18n";
 export function LandingPage() {
   return (
     <section className="landing-foyer relative isolate grid min-h-dvh items-center overflow-hidden py-[var(--space-section)]">
-      <Container className="relative grid gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
+      <Container className="relative grid gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:items-center">
         <div className="space-y-8">
           <p
             lang="en"
@@ -15,13 +15,13 @@ export function LandingPage() {
             Polaris / Personal Technology Platform
           </p>
           <div className="space-y-4">
-            <h1 className="max-w-[11ch] font-display text-[clamp(3.25rem,9vw,7.5rem)] leading-[0.92] tracking-[-0.035em]">
+            <h1 className="max-w-[10ch] font-display text-[clamp(3.25rem,9vw,7.5rem)] font-semibold leading-[0.9] tracking-[-0.065em]">
               把复杂想法，
               <span className="text-accent-text">做成可用系统。</span>
             </h1>
             <p
               lang="en"
-              className="font-display text-2xl italic text-muted sm:text-3xl"
+              className="font-mono text-sm uppercase tracking-[0.12em] text-muted sm:text-base"
             >
               Ideas into working form.
             </p>
@@ -54,10 +54,7 @@ export function LandingPage() {
             </TrackedLink>
           </div>
         </div>
-        <Surface
-          shadow
-          className="landing-map grid min-h-80 content-between gap-8 p-6 sm:p-8"
-        >
+        <Surface className="landing-map grid min-h-96 content-between gap-8 p-6 sm:p-8">
           <p className="font-mono text-xs uppercase tracking-[0.16em] text-accent-text">
             01 — 03
           </p>
